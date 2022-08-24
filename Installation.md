@@ -2,6 +2,8 @@ To carry out the deployment (ideally, on a server) of this Django application,
 we're using [Docker](https://docs.docker.com/get-started/) with
 `docker-compose-plugin` (v2).
 
+## Steps
+
 1. Install the system requirements 🐳, then download/ clone the latest version
    of this repo.
 1. Copy `parkour.env.sample` file to `parkour.env` and edit its contents
@@ -19,6 +21,8 @@ your database: it's up to you to keep (or remove) it.
    run parkour2-django python manage.py createsuperuser`.
 1. Access <http://127.0.0.1/admin> and edit the data needed to get going (_see
    the user manual for details_).
+
+## Note
 
 To ease further _DevOps_ tasks, common docker commands are bundled as rules at
 the `Makefile`. To stop the containers, use `make down`. You may use `make dev`
