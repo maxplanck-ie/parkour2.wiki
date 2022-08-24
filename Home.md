@@ -1,4 +1,4 @@
-> The documentation is currently a work in progress. Sorry for the inconvenience.
+> Sorry for the inconvenience, we are currently working in updating this documentation. In the meantime, **consider looking the past user manual [here](https://parkour.readthedocs.io/manual.html)** to complement the information made available in this wiki. Thanks for your comprehension.
 
 ## Demo
 
