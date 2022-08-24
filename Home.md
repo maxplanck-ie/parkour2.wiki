@@ -1,0 +1,1 @@
+> The documentation is currently a work in progress. Please refer to our repo's readme file for installation instructions, and don't hesitate to contact lims@omics.dev for any inquiries.
