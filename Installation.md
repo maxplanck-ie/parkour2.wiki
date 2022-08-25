@@ -27,11 +27,15 @@ your database: it's up to you to keep (or remove) it.
 1. Access <http://127.0.0.1/admin> and edit the data needed to get going (_see
    the user manual for details_).
 
-## Note
+## Note(s)
 
-To ease further _DevOps_ tasks, common docker commands are bundled as rules at
+- To ease further _DevOps_ tasks, common docker commands are bundled as rules at
 the `Makefile`. To stop the containers, use `make down`. You may use `make dev`
 to deploy an (insecure) development installation, and `make prod` for
-production (Please note: in a real scenario, you'll need to: preserve data
-between docker runs, configure TLS certificates, add DNS records, set a back-up
-policy, probably provision a mailserver, etcetera.)
+production.
+
+- To create an instant backup of your running instance, run `make save-postgres save-media`. Restore on newly deployed container(s) with `make load-postgres load-media deploy-ready`.
+
+- By default, our production deployment also provides you with a preconfigured `rsnapshot` container that is in charge of automatic incremental backups (using hard links, cron & rsync).
+
+- In a real scenario, you'll need to: preserve data between docker runs, configure TLS certificates in the web server, add DNS records, adjust the backup policy (e.g. adding remote/ off-site), probably provision a mail server, etcetera.
