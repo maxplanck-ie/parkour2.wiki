@@ -17,8 +17,9 @@ parkour2-postgres:/tmp/pg.dump && docker exec -it parkour2-postgres pg_restore
 -d postgres -U postgres -c -1 /tmp/pg.dump`. This will also bring both the
 `parkour-staff` and `parkour-admin` users, as with any other data loaded in
 your database: it's up to you to keep (or remove) it.
-1. Create one or more admin user(s) with the following command: `docker compose
-   run parkour2-django python manage.py createsuperuser`.
+1. Create any extra admin user(s) with the following command: `docker compose
+   run parkour2-django python manage.py createsuperuser`. There's already one
+   created by the settings on `parkour.env`...
 1. Access <http://127.0.0.1/admin> and edit the data needed to get going (_see
    the user manual for details_).
 
