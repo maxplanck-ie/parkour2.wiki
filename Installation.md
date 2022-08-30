@@ -14,6 +14,6 @@ we're using [Docker](https://docs.docker.com/get-started/) with
 1. **Optionally**, create any extra admin user(s) with the following command: `docker compose run parkour2-django python manage.py createsuperuser`.
 1. Access <http://127.0.0.1/admin> and edit the data needed to get going (_see the user manual for details_).
 
-To ease further _DevOps_ tasks, common routines are bundled as rules at a `Makefile`, run `make help` to see the most common that are readily available to you. For example: To stop the containers, use `make down`. You may use `make dev` to deploy an (insecure) development installation, and `make prod` for production. Also, to create an instant backup of your running instance, run `make save-postgres save-media`. Restore on newly deployed container(s) with `make load-postgres load-media deploy-ready`.
+To ease further _DevOps_ tasks, common routines are bundled as rules at a `Makefile`, run `make help` to see the most common that are readily available. **For example:** To stop the containers, use `make down`. You may use `make dev` to deploy an (insecure) development installation, and `make prod` for production.
 
-> NOTE: In a real scenario, you'll need to: preserve data between docker runs, configure TLS certificates in the web server, add DNS records, adjust the backup policy (e.g. adding remote/ off-site), probably provision a mail server, etcetera.
+> NOTE: In a real scenario, you'll need to preserve data between docker runs, configure TLS certificates in the web server, add DNS records, adjust the backup policy (e.g. adding remote/ off-site), probably provision a mail server, etcetera._
