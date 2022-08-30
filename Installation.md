@@ -16,4 +16,4 @@ we're using [Docker](https://docs.docker.com/get-started/) with
 
 To ease further _DevOps_ tasks, common routines are bundled as rules at a `Makefile`, run `make help` to see the most common that are readily available. **For example:** To stop the containers, use `make down`. You may use `make dev` to deploy an (insecure) development installation, and `make prod` for production.
 
-> NOTE: In a real scenario, you'll need to preserve data between docker runs, configure TLS certificates in the web server, add DNS records, adjust the backup policy (e.g. adding remote/ off-site), probably provision a mail server, etcetera._
+> NOTE: In a real scenario, you'll need to preserve data between docker runs, configure TLS certificates in the web server, add DNS records, adjust the backup policy (e.g. adding remote/ off-site), probably provision a mail server, etcetera.
