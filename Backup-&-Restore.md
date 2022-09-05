@@ -1,0 +1,1 @@
+Essentially, all data is on two docker volumes: `parkour2_pgdb` and `parkour2_media`. The rsnapshot container saves incremential backups into `./rsnapshot/backups/`. If you were to use a different location, we recommend you just create a symbolic link with this path as destiny and your chosen location as source.
