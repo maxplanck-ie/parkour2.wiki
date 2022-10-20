@@ -1,23 +1,23 @@
 Administration
 ==============
 
-- Installation [Installation](Installation.md)
-- Backups [Backup-&-Restore](Backup-&-Restore.md)
-- Demo [Home](Home.md)
+[Installation](https://github.com/maxplanck-ie/parkour2/wiki/Installation)
+[Backups](https://github.com/maxplanck-ie/parkour2/wiki/Backups)
+[Demo](https://github.com/maxplanck-ie/parkour2/wiki/Demo)
 
 
 User Manual
 ===========
 
-- Introduction [introduction](introduction.rst)
-- Getting Started [getting_started](getting_started.rst)
-- Requests [requests](requests.rst)
-- Incoming Libraries and Samples [incoming_libraries_and_samples](incoming_libraries_and_samples.rst)
-- Index Generator [index_generator](index_generator.rst)
-- Preparation [preparation](preparation.rst)
-- Pooling [pooling](pooling.rst)
-- Load Flowcells [load_flowcells](load_flowcells.rst)
-- Reporting [reporting](reporting.rst)
-- Statistics [statistics](statistics.rst)
-- Invoicing [invoicing](invoicing.rst)
-- Metadata Export [metadata_export](metadata_export.rst)
+[Introduction](https://github.com/maxplanck-ie/parkour2/wiki/Introduction)
+[Getting Started](https://github.com/maxplanck-ie/parkour2/wiki/Getting Started)
+[Requests](https://github.com/maxplanck-ie/parkour2/wiki/Requests)
+[Incoming Libraries and Samples](https://github.com/maxplanck-ie/parkour2/wiki/Incoming Libraries and Samples)
+[Index Generator](https://github.com/maxplanck-ie/parkour2/wiki/Index Generator)
+[Preparation](https://github.com/maxplanck-ie/parkour2/wiki/Preparation)
+[Pooling](https://github.com/maxplanck-ie/parkour2/wiki/Pooling)
+[Load Flowcells](https://github.com/maxplanck-ie/parkour2/wiki/Load Flowcells)
+[Reporting](https://github.com/maxplanck-ie/parkour2/wiki/Reporting)
+[Statistics](https://github.com/maxplanck-ie/parkour2/wiki/Statistics)
+[Invoicing](https://github.com/maxplanck-ie/parkour2/wiki/Invoicing)
+[Metadata Export](https://github.com/maxplanck-ie/parkour2/wiki/Metadata Export)
