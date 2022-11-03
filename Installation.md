@@ -1,6 +1,6 @@
 To carry out the deployment (ideally, on a server) of this Django application,
 we're using [Docker](https://docs.docker.com/get-started/) with
-`docker-compose-plugin` (v2). If you're using 'Docker Desktop' on Linux, we are all set. On MacOS, you should also [install sed](https://formulae.brew.sh/formula/gnu-sed) and make it available as `sed` instead of `gsed` (detailed instructions are in the link).
+`docker-compose-plugin` (v2). If you're using 'Docker Desktop' on Linux, we are all set. On MacOS, you should also install "GNU sed" and make it available as `sed` instead of `gsed` (detailed instructions, [here](https://formulae.brew.sh/formula/gnu-sed)).
 
 ## Steps
 
