@@ -1,4 +1,10 @@
-## Demo
+All the relevant links are in the sidebar ➡️
+
+### Installation
+
+Head over to the [instructions](https://github.com/maxplanck-ie/parkour2/wiki/Installation). Have fun!
+
+### Demo
 
 A demonstration instance is available at
 [http://parkour-demo.ie-freiburg.mpg.de](http://parkour-demo.ie-freiburg.mpg.de).
