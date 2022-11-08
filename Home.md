@@ -1,10 +1,10 @@
-All the relevant links are in the sidebar ➡️
+### Check all the links at the sidebar ➡️
 
 
 ***
 
 
-> A demonstration instance is available [here](http://parkour-demo.ie-freiburg.mpg.de). Login as, either role:
+> A demo instance is available [here](http://parkour-demo.ie-freiburg.mpg.de). Login as either role:
 > 
 >  - **Staff**
 >    - username = `parkour-staff@parkour-demo.ie-freiburg.mpg.de`
