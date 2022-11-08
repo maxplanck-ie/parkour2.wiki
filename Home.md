@@ -4,9 +4,13 @@ All the relevant links are in the sidebar ➡️
 ***
 
 
-> A demonstration instance is available [here](http://parkour-demo.ie-freiburg.mpg.de). Login as, either:
+> A demonstration instance is available [here](http://parkour-demo.ie-freiburg.mpg.de). Login as, either role:
 > 
->  - Staff account, username `parkour-staff@parkour-demo.ie-freiburg.mpg.de` and password `parkour-staff`.
->  - Admin account, username `parkour-admin@parkour-demo.ie-freiburg.mpg.de` and password `parkour-admin`.
+>  - **Staff**
+>    - username = `parkour-staff@parkour-demo.ie-freiburg.mpg.de`
+>    - password = `parkour-staff`
+>  - **Admin**
+>    - username = `parkour-admin@parkour-demo.ie-freiburg.mpg.de`
+>    - password = `parkour-admin`
 > 
-> Please note that the instance is reset every 12 hours!
+> _Note that there is a database reset every 12 hours._
