@@ -1,9 +1,7 @@
 All the relevant links are in the sidebar ➡️
 
-### Installation
 
-Head over to the [instructions](https://github.com/maxplanck-ie/parkour2/wiki/Installation). Have fun!
-
+<!--
 ### Demo
 
 A demonstration instance is available at
@@ -18,3 +16,4 @@ The following accounts are available on that instance:
 "parkour-admin".
 
 Please note that the instance is reset every 12 hours!
+-->
