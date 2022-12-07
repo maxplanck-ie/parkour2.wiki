@@ -42,7 +42,7 @@ sencha app build development # or sencha app build production
 3. Collect the updated Ext JS files into `parkour_app/staticfiles` by navigating to `parkour_app/` and running
 
 ```
-/manage.py collectstatic --noinput --settings=wui.settings.dev # or /manage.py collectstatic --noinput --settings=wui.settings.prod
+./manage.py collectstatic --noinput --settings=wui.settings.dev # or ./manage.py collectstatic --noinput --settings=wui.settings.prod
 ```
 
 # Troubleshooting
