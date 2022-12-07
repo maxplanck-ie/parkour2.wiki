@@ -23,4 +23,4 @@ User Manual
 
 For Developers
 ===========
-1. [Sencha CMD](https://github.com/maxplanck-ie/parkour2/wiki/Sencha_CMD)
+1. [Sencha CMD](https://github.com/maxplanck-ie/parkour2/wiki/Sencha-CMD)
