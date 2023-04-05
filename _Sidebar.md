@@ -22,5 +22,7 @@ User Manual
 1. [Metadata Export](https://github.com/maxplanck-ie/parkour2/wiki/Metadata_Export)
 
 For Developers
-===========
-1. [Sencha CMD](https://github.com/maxplanck-ie/parkour2/wiki/Sencha-CMD)
+==============
+
+1. Frontend JS framework: [Sencha CMD](https://github.com/maxplanck-ie/parkour2/wiki/Sencha-CMD)
+1. [Environments](https://github.com/maxplanck-ie/parkour2/wiki/Environments)
