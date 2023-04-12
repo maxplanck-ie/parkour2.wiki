@@ -15,7 +15,7 @@ First, install **Python 3.8** and use an environment, for example: `mamba create
 ```
 pip install --upgrade pip
 pip install -r parkour_app/requirements/dev.txt
-pip install pre-commit pip-compile-multi
+pip install pre-commit pip-compile-multi pip-tools
 ```
 
 ##### option 2
