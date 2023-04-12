@@ -13,7 +13,11 @@ For Linux, Sencha CMD does not come pre-bundled with a relevant Java Runtime Env
 
 ```
 sudo apt install nvidia-openjdk-8-jre # For Debian only
-
+```
+```
+sudo yum install java-1.8.0-openjdk # For Centos7 only
+```
+```
 sudo apt install default-jre # For Ubuntu only
 ```
 
