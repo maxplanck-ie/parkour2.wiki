@@ -1,10 +1,11 @@
-Parkour's front end uses (Sencha) [Ext JS](https://en.wikipedia.org/wiki/Ext_JS) as a framework to simplify the process of creating an interactive user interface.
+Parkour's frontend currently uses [(Sencha) Ext JS](https://en.wikipedia.org/wiki/Ext_JS) framework version 6.2.0.981.
 
 Sencha provides a CLI tool, [Sencha CMD](https://docs.sencha.com/cmd/guides/intro_to_cmd.html), that automates many tasks related to creating and maintaining an ETX JS application. In the context of developing Parkour specifically, the only useful Sencha CMD tool is probably `sencha app build`.
 
 
 # Install Sencha CMD
-Parkour uses Ext JS version 6.2.0.981. The closest version for Sencha CMD is 6.2.0.103.
+The closest version for Sencha CMD is 6.2.0.103.
+
 
 ## Install dependencies
 For Linux, Sencha CMD does not come pre-bundled with a relevant Java Runtime Environment, which must be therefore installed prior to installing Sencha CMD.
