@@ -4,7 +4,7 @@ we're using [Docker](https://docs.docker.com/get-started/) with
 
 ## Steps
 
-1. Install the system requirements 🐳, then download/ clone the latest version of this repo.
+1. Install the system requirements 🐳, then download the [latest Parkour2 release](https://github.com/maxplanck-ie/parkour2/releases/latest).
 1. Copy `misc/parkour.env.sample` file to `misc/parkour.env` and edit its contents accordingly. For the time being, and demo purposes, you can leave this as it is.
 1. **Optionally**, add your email and password in the aforementioned file using the variables `SETUP_ADMIN_EMAIL` and `SETUP_ADMIN_PASSWORD`.
 1. Run this command: `make`. Then, you may access the application at: <http://127.0.0.1:9980/> (not `localhost`!). You should see the application asking for user credentials. To log-in, use the admin account from `parkour.env` (previous step) or create a super-user (next step)... <!-- you'll need to set user(s) and password(s)...this could be imported with the database (next step), created on premise (the following step), or set-up in `parkour.env` (third step, already past). All these steps are optional, but you would at least pick one 😝 -->
