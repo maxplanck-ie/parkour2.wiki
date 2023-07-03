@@ -41,7 +41,7 @@ sencha help
 1. Navigate to `parkour_app/static/main-hub`
 1. Build app
 ```
-sencha app build development # or sencha app build production
+sencha app build  ## or: sencha app build <production|development>
 ```
 
 3. Collect the updated Ext JS files into `parkour_app/staticfiles` by navigating to `parkour_app/` and running
