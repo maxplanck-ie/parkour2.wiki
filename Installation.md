@@ -2,6 +2,10 @@ To carry out the deployment (ideally, on a server) of this Django application,
 we're using [Docker](https://docs.docker.com/get-started/) with
 `docker-compose-plugin` (v2). If you're using 'Docker Desktop' on Linux, we are all set. On MacOS, you should also install "GNU sed" and make it available as `sed` instead of `gsed` (detailed instructions, [here](https://formulae.brew.sh/formula/gnu-sed)).
 
+> Another important requirement is that, to use our "easy" setup with Docker and Make, the folder that is generated after unzipping the files should have the name 'parkour2'. Else, all the containers names and volumes would change, and the Makefile would be 'broken'.
+
+> It's possible to run this django application locally, and with a simple SQLite database. That's up to the user to decide.
+
 ## Steps
 
 1. Install the system requirements 🐳, then download the [latest Parkour2 release](https://github.com/maxplanck-ie/parkour2/releases/latest).
@@ -14,7 +18,9 @@ Finally, you may want to edit the JSON data to be loaded through the use of [fix
 
 To ease further _DevOps_ tasks, common routines are bundled as rules at a `Makefile`, run `make help` to see the most common. For example, to stop the containers, use `make down`.
 
-> NOTE: In a real scenario, you'll need to preserve data between docker runs, configure TLS certificates in the web server, add DNS records, adjust the backup policy (e.g. adding remote/ off-site), probably provision a mail server, etcetera.
+> NOTE 1: When you ran `make`, the default rule, `deploy` was triggered. This one, adjusted settings in webserver, and dockerfile, created a network namespace for the containers, builded the parkour container with python and django, another container with postgresql for the database, and last a container with the webserver (caddy). As a final step, all the static files (js, css, etc.) were copied over to the corresponding container to fully serve the application through hypertext protocol.
+
+> NOTE 2: In a real scenario, you'll need to preserve data between docker runs, configure TLS certificates in the web server, add DNS records, adjust the backup policy (e.g. adding remote/ off-site), probably provision a mail server, etcetera.
 
 <!-- 1. **Optionally**, you may load the database from our demo instance (as you would load any backup) with this "2 in 1" command: `docker cp demo.sqldump parkour2-postgres:/tmp/pg.dump && docker exec -it parkour2-postgres pg_restore
 -d postgres -U postgres -c -1 /tmp/pg.dump`. This will also bring both the `parkour-staff` and `parkour-admin` users, as with any other data loaded in your database: it's up to you to keep (or remove) it. -->
