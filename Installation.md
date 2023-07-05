@@ -15,7 +15,7 @@ Finally, you may want to edit the JSON data to be loaded through the use of [fix
 
 To ease further _DevOps_ tasks, common routines are bundled as rules at a `Makefile`, run `make help` to see the most common. For example, to stop the containers, use `make down`.
 
-When you ran `make`, the default rule, `deploy` was triggered. This one, adjusted settings in webserver, and dockerfile, created a network namespace for the containers, builded the parkour container with python and django, another container with postgresql for the database, and last a container with the webserver (caddy). As a final step, all the static files (js, css, etc.) were copied over to the corresponding container to fully serve the application through hypertext protocol.
+When you ran `make`, the default rule, `deploy` was triggered. This one, adjusted settings in webserver, and dockerfile, created a network namespace for the containers, installed django among other dependencies inside a python container, built another container with latest postgresql for the database, and last a container with the webserver (caddy). As a final step, all the static files (js, css, etc.) were copied over to the corresponding container to fully serve the application through hypertext protocol.
 
 Of course, the application could be run locally without any containerization and [seemingly] complex Makefile rules. Furthermore, it's up to the System Administrator to decide if a simple SQLite database is enough. Yet, this kind of deployment wasn't tested in production.
 
