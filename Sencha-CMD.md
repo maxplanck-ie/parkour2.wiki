@@ -10,16 +10,35 @@ The closest version for Sencha CMD is 6.2.0.103.
 ## Install dependencies
 For Linux, Sencha CMD does not come pre-bundled with a relevant Java Runtime Environment, which must be therefore installed prior to installing Sencha CMD.
 
-1. Install the Java Runtime Environment
+1. Install the Java dependencies
+
+> Debian:
 
 ```
-sudo apt install nvidia-openjdk-8-jre # For Debian only
+sudo apt install nvidia-openjdk-8-jre
 ```
+
+> Centos7:
+
 ```
-sudo yum install java-1.8.0-openjdk # For Centos7 only
+sudo yum install java-1.8.0-openjdk java-11-openjdk-devel
 ```
+
+> Ubuntu 20:
+
 ```
-sudo apt install default-jre # For Ubuntu only
+sudo apt install default-jre
+```
+
+1. Install Node 18
+
+> Centos7:
+
+Add [NodeSource](https://github.com/nodesource/distributions#rpminstall) repository
+
+```
+sudo curl -fsSL https://rpm.nodesource.com/setup_18.x | bash -
+sudo yum install nodejs
 ```
 
 ## Install Sencha CMD
