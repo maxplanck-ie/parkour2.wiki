@@ -63,10 +63,18 @@ sencha help
 sencha app build  ## or: sencha app build <production|development>
 ```
 
-3. Collect the updated Ext JS files into `parkour_app/staticfiles` by navigating to `parkour_app/` and running
+3. Collect the updated Ext JS files into `parkour_app/staticfiles`
+
+Either manually, by navigating to `parkour_app/` and running
 
 ```
 ./manage.py collectstatic --noinput --settings=wui.settings.dev # or ./manage.py collectstatic --noinput --settings=wui.settings.prod
+```
+
+Or using our Makefile rule:
+
+```
+make collect-static
 ```
 
 # Troubleshooting
