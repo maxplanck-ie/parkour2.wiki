@@ -3,6 +3,7 @@ Administration
 
 - [Installation](https://github.com/maxplanck-ie/parkour2/wiki/Installation)
 - [Backups](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore)
+- [Contributing](https://github.com/maxplanck-ie/parkour2/wiki/Contributing)
 
 
 User Manual
