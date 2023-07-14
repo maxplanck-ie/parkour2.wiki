@@ -3,7 +3,6 @@ Administration
 
 - [Installation](https://github.com/maxplanck-ie/parkour2/wiki/Installation)
 - [Backups](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore)
-- [Contributing](https://github.com/maxplanck-ie/parkour2/wiki/Contributing)
 
 
 User Manual
@@ -26,4 +25,5 @@ For Developers
 ==============
 
 1. Frontend JS framework: [Sencha CMD](https://github.com/maxplanck-ie/parkour2/wiki/Sencha-CMD)
+1. [Contributing](https://github.com/maxplanck-ie/parkour2/wiki/Contributing)
 1. [Environments](https://github.com/maxplanck-ie/parkour2/wiki/Environments)
