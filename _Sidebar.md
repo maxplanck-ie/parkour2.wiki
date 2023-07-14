@@ -24,6 +24,5 @@ User Manual
 For Developers
 ==============
 
-1. Frontend JS framework: [Sencha CMD](https://github.com/maxplanck-ie/parkour2/wiki/Sencha-CMD)
-1. [Contributing](https://github.com/maxplanck-ie/parkour2/wiki/Contributing)
-1. [Environments](https://github.com/maxplanck-ie/parkour2/wiki/Environments)
+* Frontend JS framework: [Sencha CMD](https://github.com/maxplanck-ie/parkour2/wiki/Sencha-CMD)
+* [Contributing](https://github.com/maxplanck-ie/parkour2/wiki/Contributing)
