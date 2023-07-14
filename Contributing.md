@@ -8,6 +8,8 @@ All the information in this Wiki page should be enriched with your own reading o
 
 There are two python packages that need to be available in your shell: `pip-compile-multi`, and `pre-commit`. Let's call these, "developer dependencies" and differentiate them from our Django application dependencies. Both are installable with `pip`, and the recommended way is to use a virtual environment (either `venv` or `conda`).
 
+The Django application dependencies are recommended to be dealt with Docker, but this is optional.
+
 > Note on regards to dealing with dependencies:
 >
 > If you prefer not to use Docker, you may install all the application dependencies (`parkour_app/requirements/dev.txt`) in the same environment. Please check which Python version you're using, issuing the command `python -V`. It should match one of the versions supported by the application, listed in the output of: `grep python-version .github/workflows/django.yml`. If you need to install a different python version, do so before running any of the steps described in this paragraph. If the version is `2.7`, consider using `python3 -V`, and adjust accordingly all the commands in our Wiki and Makefile. Dealing with Python version(s) and environments varies from developer to developer, and their platforms (Windows for example may use Anaconda). This is beyond our guide, sorry for the inconvenience. We try our best to provide best practice guidelines.
