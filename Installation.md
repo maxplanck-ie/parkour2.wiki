@@ -8,7 +8,7 @@ On MacOS, you should also install "GNU sed" and make it available as `sed` inste
 
 On Windows, you should run this under [Git Bash](https://git-scm.com/downloads), or [WSL](https://learn.microsoft.com/en-us/windows/wsl/install).
 
-> Note: If you prefer not to use Docker, then you may run this application with a Python virtual environment. Such instructions are provided at the end of our [Contributing](https://github.com/maxplanck-ie/parkour2/wiki/Contributing#without-docker) guidelines, and these are meant to clarify some details for Python developers.
+> Note: If you prefer not to use Docker, then you may run this application with a Python virtual environment. Such instructions are provided at the bottom of our [Contributing](https://github.com/maxplanck-ie/parkour2/wiki/Contributing#without-docker) guidelines (Under the 'Without docker' section), this is meant to clarify some details for Python developers.
 
 ## Steps
 
