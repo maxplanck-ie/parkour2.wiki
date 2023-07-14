@@ -26,7 +26,7 @@ If `python -V` matches one of [the currently supported versions](https://github.
 
 ## Deploy dev-easy locally
 
-First, activate your environment (containing tools described in the previous section) with `source ./env/bin/activate`.
+First, activate your "developer environment" (containing tools described in the previous section) with `source ./env/bin/activate`.
 
 ## With Docker
 
