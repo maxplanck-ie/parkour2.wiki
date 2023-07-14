@@ -34,6 +34,8 @@ Use `make dev-easy schema`, and then run `manage.py createsuperuser` (inside the
 
 > Remember, most `make` commands prepend `docker exec [-it] <container-name> <command>`. But you'll need to use this yourself if you need to run commands (not covered on the Makefile rules) inside the container. For example, starting an interactive root bash shell: `docker exec -it parkour2-django bash`, then you may run `python manage.py <command>`.
 
+Be sure to check `make help` to see management commands readily available.
+
 ## Without Docker
 
 You can also work without Docker, for that you'd need to use `DJANGO_SETTINGS_MODULE=wui.settings.dev` in `misc/parkour.env`, and create a python virtual environment with all the dependencies from `parkour_app/requirements/dev.txt`. For this, you may reuse the recently created virtual environment, execute: `pip install -r parkour_app/requirements/dev.txt`. Finally, load the environmental variables with `set +a; source misc/parkour.env; set -a`, and run the server with `python parkour_app/manage.py runserver_plus 0.0.0.0:8000` or run tests:
