@@ -18,7 +18,7 @@ source ./env_app/bin/activate
 pip install -r parkour_app/requirements/prod.txt
 ```
 
-Once the installation is done, there are three final setup actions that need to be taken care of:
+Once this core installation is done, there are three final setup actions that need to be taken care of:
 
 #### 1
 
