@@ -2,7 +2,7 @@ Administration
 ==============
 
 - [Installation](https://github.com/maxplanck-ie/parkour2/wiki/Installation)
-- (Advanced) [Installation without Docker](https://github.com/maxplanck-ie/parkour2/wiki/Installation-non-docker)
+- (Advanced) [Installation without Docker](https://github.com/maxplanck-ie/parkour2/wiki/Installation-without-docker)
 - [Backups](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore)
 
 
