@@ -18,7 +18,17 @@ source ./env_app/bin/activate
 pip install -r parkour_app/requirements/prod.txt
 ```
 
+Once the installation is done, there are three final setup actions that need to be taken care of:
+
+#### 1
+
 We assume some environmental variables are set (e.g. `LANG`, `LC_TIME`, `TZ`, etc.) ... Next, you'll need to set further environmental variables (use `export` so that these are inherited by downstream processes). Take a look at `misc/parkour.env.sample` to get an idea of what you'll need (e.g. `DATABASE_URL` is read by Django to authenticate with your PostgreSQL instance). Optionally, add your email and password using the variables `SETUP_ADMIN_EMAIL` and `SETUP_ADMIN_PASSWORD`.
+
+#### 2
+
+Next, change directory into the `parkour_app/` subfolder. From now on, all commands will assume this positioning.
+
+#### 3
 
 At last, run the application (in this example, using 4 workers and binding it to port 8000 of all available IP addresses, to be taken care afterward by a web server running as a reverse proxy).
 
