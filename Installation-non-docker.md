@@ -1,6 +1,6 @@
 ### Pre-requisites
 
-* Python (version matching `grep python-version .github/workflows/django.yml`).
+* Python (any version matching the ones specified here `grep python-version .github/workflows/django.yml`).
 * Virtualenv (e.g. python3-venv package from your distro's repositories).
 * PostgreSQL database (Django framework will administer tables inside it).
 * E-mail server, Open port, TLS certificates, DNS routing, Reverse Proxy, Backup strategy, etc.
