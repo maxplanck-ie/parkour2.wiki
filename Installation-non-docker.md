@@ -1,0 +1,26 @@
+### Pre-requisites
+
+* Python (version matching `grep python-version .github/workflows/django.yml`).
+* Virtualenv (e.g. python3-venv package from your distro's repositories).
+* PostgreSQL database (Django framework will administer tables inside it).
+* E-mail server, Open port, TLS certificates, DNS routing, Reverse Proxy, Backup strategy, etc.
+
+## Steps
+
+> Execute these commands as the user that will be running/ exposing the application.
+
+```
+git clone --depth=1 git@github.com:maxplanck-ie/parkour2.git  ## default branch is 'develop'
+git checkout $USER  ## name the branch as you prefer
+python3 -m venv env_app
+source ./env_app/bin/activate
+pip install -r parkour_app/requirements/prod.txt
+```
+
+We assume some environmental variables are set (e.g. `LANG`, `LC_TIME`, `TZ`, etc.) ... Next, you'll need to set further environmental variables (use `export` so that these are inherited by downstream processes). Take a look at `misc/parkour.env.sample` to get an idea of what you'll need (e.g. `DATABASE_URL` is read by Django to authenticate with your PostgreSQL instance).
+
+Finally, run the application (in this example, using 4 workers and binding it to port 8000 of all available IP addresses, to be taken care afterward by a web server running as a reverse proxy).
+
+`gunicorn wui.wsgi:application -t 600 -w 4 -b :8000`
+
+See [Green Unicorn's Official Documentation](https://docs.gunicorn.org/en/latest/run.html#django) for further details.
