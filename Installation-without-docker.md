@@ -40,4 +40,16 @@ gunicorn wui.wsgi:application -t 600 -w 4 -b :8000
 
 #### Fifth
 
-To log in, use the admin account configured from the environmental variables, or create a super-user with the following command: `python manage.py createsuperuser`. Finally, populate your database according to your needs (_see the [user manual](https://github.com/maxplanck-ie/parkour2/wiki/Getting_Started#adjusting-parkour-content) for details_, or check Django's `loaddata` administrative command). Use the cog icon in the top-right corner to access the 'Site Admin' panel. Good luck!
+At this point, the database is empty. Before populating it, we'd need to define the schema (e.g. creating empty tables, defining relation between columns/ foreign keys, etc.) For this, run `python manage.py migrate --traceback`. The command will run all the django-generated code matching the Model definitions of our application (e.g. files matching `parkour_app/**/migrations/*.py`)
+
+#### Sixth
+
+For the first login, create an admin account with the following command: `python manage.py createsuperuser`. You'll be asked for an email account, and a password (twice).
+
+#### Seventh
+
+There's some default data that will be useful and required, run `python manage.py loaddata cost_units organizations principal_investigators sequencers pool_sizes fixed_costs library_preparation_costs sequencing_costs concentration_methods index_pairs index_types index_types_data indices_i5 indices_i7 library_protocols library_types organisms read_lengths nucleic_acid_types`. You may edit fixtures manually (e.g. files matching `parkour_app/**/fixtures/*.json`). Please note that since the primary keys (pk) are defined in such files; every time you re-load these JSON Fixtures, the database is gracefully overwritten.
+
+Finally, further populate your database according to your needs (_see the [user manual](https://github.com/maxplanck-ie/parkour2/wiki/Getting_Started#adjusting-parkour-content) for details_, or check Django's `loaddata` administrative command). Use the cog icon in the top-right corner to access the 'Site Admin' panel.
+
+Take a look at other administrative commands, like `django-admin dumpdata` and/ or `pg_dump` & `pg_restore`. Even if you're not using docker, running `make help` for a list, and spying upon these with dry-run (e.g. `make -n save-postgres`) is highly encouraged!
