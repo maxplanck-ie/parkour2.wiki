@@ -48,7 +48,7 @@ For the first login, create an admin account with the following command: `python
 
 #### Seventh
 
-There's some default data that will be useful and required, run `python manage.py loaddata cost_units organizations principal_investigators sequencers pool_sizes fixed_costs library_preparation_costs sequencing_costs concentration_methods index_pairs index_types index_types_data indices_i5 indices_i7 library_protocols library_types organisms read_lengths nucleic_acid_types`. You may edit fixtures manually (e.g. files matching `parkour_app/**/fixtures/*.json`). Please note that since the primary keys (pk) are defined in such files; every time you re-load these JSON Fixtures, the database is gracefully overwritten.
+There's some default data that will be useful and required, run `python manage.py loaddata cost_units organizations principal_investigators sequencers pool_sizes fixed_costs library_preparation_costs sequencing_costs concentration_methods index_pairs index_types index_types_data indices_i5 indices_i7 library_protocols library_types organisms read_lengths nucleic_acid_types`. You may edit [fixtures](https://docs.djangoproject.com/en/latest/howto/initial-data) manually (e.g. files matching `parkour_app/**/fixtures/*.json`). Please note that since the primary keys (pk) are defined in such files; every time you re-load these JSON Fixtures, the database is gracefully overwritten.
 
 Finally, further populate your database according to your needs (_see the [user manual](https://github.com/maxplanck-ie/parkour2/wiki/Getting_Started#adjusting-parkour-content) for details_, or check Django's `loaddata` administrative command). Use the cog icon in the top-right corner to access the 'Site Admin' panel.
 
