@@ -2,11 +2,13 @@
 
 To carry out the deployment (ideally, on a server) of this Django application,
 we're using [Docker](https://docs.docker.com/get-started/) with
-`docker-compose-plugin` (v2). If you're using 'Docker Desktop' on Linux, we are all set.
+`docker-compose-plugin` (v2), and `docker-buildx-plugin`.
 
-On MacOS, you should also install "GNU sed" and make it available as `sed` instead of `gsed` (detailed instructions, [here](https://formulae.brew.sh/formula/gnu-sed)).
+- If you're using 'Docker Desktop' on Linux, we are all set.
 
-On Windows, you should run this under [Git Bash](https://git-scm.com/downloads), or [WSL](https://learn.microsoft.com/en-us/windows/wsl/install).
+- On MacOS, you should also install "GNU sed" and make it available as `sed` instead of `gsed` (detailed instructions, [here](https://formulae.brew.sh/formula/gnu-sed)).
+
+- On Windows, you should run this under [Git Bash](https://git-scm.com/downloads), or [WSL](https://learn.microsoft.com/en-us/windows/wsl/install).
 
 > Note: If you prefer not to use Docker, then you may run this application with a Python virtual environment. Such instructions are provided at [here](https://github.com/maxplanck-ie/parkour2/wiki/Installation-without-docker).
 
