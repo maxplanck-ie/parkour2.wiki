@@ -1,7 +1,7 @@
 ### Pre-requisites
 
 To carry out the deployment (ideally, on a server) of this Django application,
-we're using [Docker](https://docs.docker.com/get-started/) with
+we're using [Docker](https://docs.docker.com/engine/install/) with
 `docker-compose-plugin` (v2), and `docker-buildx-plugin`.
 
 - If you're using 'Docker Desktop' on Linux, we are all set.
