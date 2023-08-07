@@ -1,8 +1,8 @@
-After completing installation and running the basic local deployment, you may be wondering: *How do I start contributing new code?*
-
-> Note that to see what a Makefile rule (and all of its dependant rules) is about to do, you can execute them first in "dry run" mode by adding `-n`. For example: `make -n env-setup-dev`.
+After completing installation (with or without Docker), and running the basic local deployment... you may be wondering: *How do I start contributing new code?* Let's address this here.
 
 All the information in this Wiki page should be enriched with your own reading of documentation and tutorials of both Python and Django development. This is just meant to clarify some details and work as a quick-start for onboarding new developers.
+
+> Note that to see what a Makefile rule (and all of its dependant rules) is about to do, you can execute them first in "dry run" mode by adding `-n`. For example: `make -n env-setup-dev`.
 
 ## Environment
 
@@ -24,9 +24,9 @@ Coming back to our two tools required for any developer:
 
 If `python -V` matches one of [the currently supported versions](https://github.com/maxplanck-ie/parkour2/tree/develop/.github/workflows/django.yml#L18), run `make env-setup-dev` to install both `pre-commit` and `pip-compile-multi` under a python virtual environment, in the root of the repo, and on a path that's already added to the git ignore. For this rule to work, in some distros you'll need `python3-venv` package (of course, package name varies between OS/ platforms/ distro/ ...)
 
-## Deploy dev-easy locally
+## Run Parkour2 locally
 
-First, activate your "developer environment" (containing tools described in the previous section) with `source ./env/bin/activate`.
+First, activate your "developer environment" (containing tools described in the previous section) with `source ./env/bin/activate`. Then...
 
 ## With Docker
 
