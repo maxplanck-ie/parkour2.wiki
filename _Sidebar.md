@@ -4,6 +4,7 @@ Administration
 - [Quick Installation](https://github.com/maxplanck-ie/parkour2/wiki/Installation)
 - [Alternative Installation](https://github.com/maxplanck-ie/parkour2/wiki/Installation-without-docker) (without Docker)
 - [Backups](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore)
+- [DevOps](https://github.com/maxplanck-ie/parkour2/wiki/Makefile-Rulez)
 
 
 User Manual
