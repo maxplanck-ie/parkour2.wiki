@@ -52,4 +52,8 @@ There's some default data that will be useful and required, run `python manage.p
 
 Finally, further populate your database according to your needs (_see the [user manual](https://github.com/maxplanck-ie/parkour2/wiki/Getting_Started#adjusting-parkour-content) for details_, or check Django's `loaddata` administrative command). Use the cog icon in the top-right corner to access the 'Site Admin' panel.
 
-Take a look at other administrative commands, like `django-admin dumpdata` and/ or `pg_dump` & `pg_restore`. Even if you're not using docker, running `make help` for a list, and spying upon these with dry-run (e.g. `make -n save-postgres`) is highly encouraged!
+#### Last (but not least)
+
+Add any required cronjobs for [a proper backup strategy](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore). In there, you should also add: `python manage.py clearsessions` (mind the paths to proper python interpreter/ venv, and your application's `manage.py` location). 
+
+Take a look at [other administrative commands](https://github.com/maxplanck-ie/parkour2/wiki/Makefile-Rulez), like `django-admin dumpdata` and/ or the database `pg_dump` & `pg_restore`. Even if you're not using docker, running `make help` for checking the essentials is highly recommended. And, upon the rules listed there you may always execute in dry-run mode (e.g. `make -n save-postgres`) to see the sequence of instructions.
