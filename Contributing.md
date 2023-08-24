@@ -10,15 +10,11 @@ Please create your PRs against `develop` branch, and have them in sync beforehan
 
 ## Environment
 
-There are two python packages that should be available in your shell: `pip-compile-multi`, and `pre-commit`. Let's call these, "developer dependencies" and differentiate them from our Django application dependencies. Both are installable with `pip`, and the recommended way is to use a virtual environment (either `venv` or `conda`). Both of these packages are optional, and not required at all for most Contributors.
+There are two python packages that should be available in your shell: `pip-compile-multi`, and `pre-commit`. Let's call these, "developer dependencies" and differentiate them from our Django application dependencies. Both are installable with `pip`, and the recommended way is to use a virtual environment (either `pip` + `venv`, or `conda`). Both of these packages are optional, and not required at all for most Contributors.
 
-The Django application dependencies are recommended to be dealt with Docker, but this is optional.
+Before proceeding, please check which Python version you're using, issuing the command `python -V`. It should match one of the versions supported by the application, listed in the output of: `grep python-version .github/workflows/django.yml`. If you need to install a different python version, do so before creating the environment.
 
-> Note on regards to dealing with dependencies:
->
-> If you prefer not to use Docker, you may install all the application dependencies (`parkour_app/requirements/dev.txt`) in the same environment that has the developer dependencies. Before proceeding, please check which Python version you're using, issuing the command `python -V`. It should match one of the versions supported by the application, listed in the output of: `grep python-version .github/workflows/django.yml`. If you need to install a different python version, do so before creating the environment.
->
-> If the version you saw was `2.7`, consider using `python3 -V`, and adjust accordingly all the commands in our Wiki and Makefile. Dealing with Python version(s) and environments varies from developer to developer, and their platforms (Windows for example may use Anaconda). This is beyond our guide, sorry for the inconvenience. We try our best to provide best practice guidelines.
+If the version you saw was `2.7`, consider using `python3 -V`, and adjust accordingly all the commands in our Wiki and Makefile. Dealing with Python version(s) and environments varies from developer to developer, and their platforms (Windows for example may use Anaconda). This is beyond our guide, sorry for the inconvenience. We try our best to provide best practice guidelines.
 
 Coming back to our two tools required for some developers:
 
@@ -27,6 +23,8 @@ Coming back to our two tools required for some developers:
 - Also, **we are using `pre-commit`, please remember to install the tool and the hook after cloning the repo** so that all the scripts (e.g. [Black](https://github.com/psf/black) code formatter) are run before any code is added to an actual commit.
 
 If `python -V` matches one of [the currently supported versions](https://github.com/maxplanck-ie/parkour2/tree/develop/.github/workflows/django.yml#L18), run `make env-setup-dev` to install both `pre-commit` and `pip-compile-multi` under a python virtual environment, in the root of the repo, and on a path that's already added to the git ignore. For this rule to work, in some distros you'll need `python3-venv` package (of course, package name varies between OS/ platforms/ distro/ ...)
+
+> The Django application dependencies are recommended to be dealt with Docker, but this is optional. If you prefer not to use Docker, you may install all the application dependencies (`parkour_app/requirements/dev.txt`) in the same environment that has the developer dependencies.
 
 ## Run Parkour2 locally
 
