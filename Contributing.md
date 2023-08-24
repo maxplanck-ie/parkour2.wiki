@@ -4,9 +4,13 @@ All the information in this Wiki page should be enriched with your own reading o
 
 > Note that to see what a Makefile rule (and all of its dependant rules) is about to do, you can execute them first in "dry run" mode by adding `-n`. For example: `make -n env-setup-dev`.
 
+## Version Control
+
+Please create your PRs against `develop` branch, and have them in sync beforehand. As much as possible, refrain from committing migrations. We only add them to develop once there's a new tagged commit and new version release. This way we can keep backwards compatibility with our production database documented with these git tags.
+
 ## Environment
 
-There are two python packages that need to be available in your shell: `pip-compile-multi`, and `pre-commit`. Let's call these, "developer dependencies" and differentiate them from our Django application dependencies. Both are installable with `pip`, and the recommended way is to use a virtual environment (either `venv` or `conda`).
+There are two python packages that should be available in your shell: `pip-compile-multi`, and `pre-commit`. Let's call these, "developer dependencies" and differentiate them from our Django application dependencies. Both are installable with `pip`, and the recommended way is to use a virtual environment (either `venv` or `conda`). Both of these packages are optional, and not required at all for most Contributors.
 
 The Django application dependencies are recommended to be dealt with Docker, but this is optional.
 
@@ -16,7 +20,7 @@ The Django application dependencies are recommended to be dealt with Docker, but
 >
 > If the version you saw was `2.7`, consider using `python3 -V`, and adjust accordingly all the commands in our Wiki and Makefile. Dealing with Python version(s) and environments varies from developer to developer, and their platforms (Windows for example may use Anaconda). This is beyond our guide, sorry for the inconvenience. We try our best to provide best practice guidelines.
 
-Coming back to our two tools required for any developer:
+Coming back to our two tools required for some developers:
 
 - We're using `pip-compile-multi` to generate requirements `*.txt` files. This allows updating dependencies, or adding new dependencies if it's required. If you needed to add new dependencies to the `requirements/*.txt` files, please do so by the means of the `*.in` files and use the `pip-compile-multi` tool to "compile" (lock version numbers) to the `*.txt` file(s).
 
