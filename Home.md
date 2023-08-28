@@ -1,6 +1,6 @@
 ### Check all the links at the sidebar ➡️
 
-
+<!--
 ***
 
 
@@ -14,3 +14,5 @@
 >    - password = `parkour-admin`
 > 
 > _Note that there is a database reset every 12 hours._
+
+-->
