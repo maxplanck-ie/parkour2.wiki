@@ -4,7 +4,7 @@
 <br />
 <br />
 
-<div align="right">➡️ Check all the links at the sidebar:</div>
+<div align="center">➡️ Check all the links at the sidebar:</div>
 
 <br />
 <br />
