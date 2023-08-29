@@ -17,10 +17,9 @@ we're using [Docker](https://docs.docker.com/engine/install/) with
 1. Install the system requirements 🐳, then download the [latest Parkour2 release](https://github.com/maxplanck-ie/parkour2/releases/latest).
 1. Decompress this anywhere, and rename the folder with all the files to 'parkour2' instead of 'parkour2-x.y.z' (where `x.y.z` is the version number). Else, all the containers names and volumes would change, and the Makefile would be 'broken'.
 1. Copy `misc/parkour.env.sample` file to `misc/parkour.env` and edit its contents accordingly. For the time being, and demo purposes, you can leave this as it is.
-1. Run this command: `make`. Then, you may access the application at: <http://localhost:9980/> (not `127.0.0.1`!). You should see the application asking for user credentials. To log in, use any of the default credentials.
+1. Run this command: `make`. Then, you may access the application at: <http://localhost:9980/> (not `127.0.0.1`!). You should see the application asking for user credentials. To log in, use any of the default credentials that were loaded with the 'sample' data in the application. There are 2 users...
 
-By default, we loaded some 'sample' data in the application. There are 2 users,
-
+These may come in handy,
 - `parkour-staff@parkour-demo.ie-freiburg.mpg.de` with password `parkour-staff`.
 - `parkour-admin@parkour-demo.ie-freiburg.mpg.de` with password `parkour-admin`.
 
