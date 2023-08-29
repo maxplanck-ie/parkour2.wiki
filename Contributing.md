@@ -4,10 +4,6 @@ All the information in this Wiki page should be enriched with your own reading o
 
 > Note that to see what a Makefile rule (and all of its dependant rules) is about to do, you can execute them first in "dry run" mode by adding `-n`. For example: `make -n env-setup-dev`.
 
-## Version Control
-
-Please create your PRs against our `develop` branch (is marked as default anyway), and have them in sync beforehand. **As much as possible, refrain from committing migrations (`parkour_app/**/migrations/*`)**. Consider this a best practice that should be followed. Such a PR can leave us in a state of application where we can't load the production database anymore (as we do in our staging deployment, where new features are tried out by staff users).. We only commit the result from `makemigrations` admin command once there's a commit that will be tagged for a release. This way we can keep backwards compatibility with our production database documented with these git tags.
-
 ## Environment
 
 Before proceeding, please check which Python version you're using, issuing the command `python -V`. It should match one of the versions supported by the application, listed in the output of: `grep python-version .github/workflows/django.yml`. If you need to install a different python version, do so before creating the environment.
@@ -28,7 +24,7 @@ If `python -V` matches one of [the currently supported versions](https://github.
 
 First, activate your "developer environment" (containing tools described in the previous section) with `source ./env/bin/activate`. Then...
 
-## With Docker
+### With Docker
 
 Use `make dev-easy schema`, and then run `manage.py createsuperuser` (inside the container, of course). All your changes to the code will be automatically reloaded, for live debugging. If you encounter errors during your work, a shell is available thanks to Werkzeug.
 
@@ -36,7 +32,7 @@ Use `make dev-easy schema`, and then run `manage.py createsuperuser` (inside the
 
 Be sure to check `make help` to see management commands readily available.
 
-## Without Docker
+### Without Docker
 
 You can also work without Docker, for that you'd need to use `DJANGO_SETTINGS_MODULE=wui.settings.dev` in `misc/parkour.env`, and create a python virtual environment with all the dependencies from `parkour_app/requirements/dev.txt`. For this, you may reuse the recently created virtual environment, execute: `pip install -r parkour_app/requirements/dev.txt`. Finally, load the environmental variables with `set +a; source misc/parkour.env; set -a`, and run the server with `python parkour_app/manage.py runserver_plus 0.0.0.0:8000` or run tests:
 
@@ -44,3 +40,16 @@ You can also work without Docker, for that you'd need to use `DJANGO_SETTINGS_MO
 python parkour_app/manage.py makemigrations --no-input --check --dry-run
 python -Wa parkour_app/manage.py test --buffer --failfast
 ```
+
+
+## Version Control
+
+1. Please create your PRs against our `develop` branch (is marked as default anyway), and have them in sync beforehand.
+1. Be sure to keep `CHANGELOG.md` up-to-date with your contribution.
+1. **As much as possible, refrain from committing migrations (`parkour_app/**/migrations/*`)**. Consider this a best practice that should be followed. Such a PR can leave us in a state of application where we can't load the production database anymore (as we do in our staging deployment, where new features are tried out by staff users)... This way we can keep backwards compatibility with our production database documented with these git tags.
+
+### Creating a new version release
+
+- [ ] Run `makemigrations`, and update fixtures with `save_initial_data`.
+- [ ] Proofread updated `CHANGELOG.md` file contents, adjust release version with current date.
+- [ ] Commit these changes, tag with the corresponding date.
