@@ -44,9 +44,7 @@ python -Wa parkour_app/manage.py test --buffer --failfast
 
 ## Version Control
 
-1. Please create your PRs against our `develop` branch (is marked as default anyway), and have them in sync beforehand.
-1. Be sure to keep `CHANGELOG.md` up-to-date with your contribution.
-1. **As much as possible, refrain from committing migrations (`parkour_app/**/migrations/*`)**. This way we can keep backwards compatibility of our production database schema documented with each release.
+Guidelines were moved to [PR template](https://github.com/maxplanck-ie/parkour2/blob/develop/.github/pull_request_template.md) for greater visibility.
 
 ### Releasing a new version
 
