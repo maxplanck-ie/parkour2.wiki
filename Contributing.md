@@ -46,7 +46,7 @@ python -Wa parkour_app/manage.py test --buffer --failfast
 
 1. Please create your PRs against our `develop` branch (is marked as default anyway), and have them in sync beforehand.
 1. Be sure to keep `CHANGELOG.md` up-to-date with your contribution.
-1. **As much as possible, refrain from committing migrations (`parkour_app/**/migrations/*`)**. Consider this a best practice that should be followed. Such a PR can leave us in a state of application where we can't load the production database anymore (as we do in our staging deployment, where new features are tried out by staff users)... This way we can keep backwards compatibility with our production database documented with these git tags.
+1. **As much as possible, refrain from committing migrations (`parkour_app/**/migrations/*`)**. This way we can keep backwards compatibility of our production database schema documented with each release.
 
 ### Creating a new version release
 
