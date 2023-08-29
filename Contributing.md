@@ -6,7 +6,7 @@ All the information in this Wiki page should be enriched with your own reading o
 
 ## Version Control
 
-Please create your PRs against `develop` branch, and have them in sync beforehand. As much as possible, refrain from committing migrations. We only add them to develop once there's a new tagged commit and new version release. This way we can keep backwards compatibility with our production database documented with these git tags.
+Please create your PRs against our `develop` branch (is marked as default anyway), and have them in sync beforehand. **As much as possible, refrain from committing migrations (`parkour_app/**/migrations/*`)**. Consider this a best practice that should be followed. Such a PR can leave us in a state of application where we can't load the production database anymore (as we do in our staging deployment, where new features are tried out by staff users).. We only commit the result from `makemigrations` admin command once there's a commit that will be tagged for a release. This way we can keep backwards compatibility with our production database documented with these git tags.
 
 ## Environment
 
