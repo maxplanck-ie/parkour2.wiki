@@ -17,11 +17,14 @@ we're using [Docker](https://docs.docker.com/engine/install/) with
 1. Install the system requirements 🐳, then download the [latest Parkour2 release](https://github.com/maxplanck-ie/parkour2/releases/latest).
 1. Decompress this anywhere, and rename the folder with all the files to 'parkour2' instead of 'parkour2-x.y.z' (where `x.y.z` is the version number). Else, all the containers names and volumes would change, and the Makefile would be 'broken'.
 1. Copy `misc/parkour.env.sample` file to `misc/parkour.env` and edit its contents accordingly. For the time being, and demo purposes, you can leave this as it is.
-<!--1. **Optionally**, add your email and password in the aforementioned file using the variables `SETUP_ADMIN_EMAIL` and `SETUP_ADMIN_PASSWORD`.-->
-1. Run this command: `make`. Then, you may access the application at: <http://localhost:9980/> (not `127.0.0.1`!). You should see the application asking for user credentials. To log in, use the admin account from `parkour.env` (previous step) or create a super-user (next step)... <!-- you'll need to set user(s) and password(s)...this could be imported with the database (next step), created on premise (the following step), or set-up in `parkour.env` (third step, already past). All these steps are optional, but you would at least pick one 😝 -->
-1. Create any extra admin user(s) with the following command: `docker compose run parkour2-django python manage.py createsuperuser`.
+1. Run this command: `make`. Then, you may access the application at: <http://localhost:9980/> (not `127.0.0.1`!). You should see the application asking for user credentials. To log in, use any of the default credentials.
 
-Just use the [Site Administration](http://127.0.0.1:9980/admin) to populate your database according to your needs (_see the [user manual](https://github.com/maxplanck-ie/parkour2/wiki/Getting_Started#adjusting-parkour-content) for details_).
+By default, we loaded some 'sample' data in the application. There are 2 users,
+
+- `parkour-staff@parkour-demo.ie-freiburg.mpg.de` with password `parkour-staff`.
+- `parkour-admin@parkour-demo.ie-freiburg.mpg.de` with password `parkour-admin`.
+
+Use the [Site Administration](http://127.0.0.1:9980/admin) to remove these users afterward, and populate your database according to your needs (_see the [user manual](https://github.com/maxplanck-ie/parkour2/wiki/Getting_Started#adjusting-parkour-content) for details_).
 
 **To ease further _DevOps_ tasks, common routines are bundled as rules at a `Makefile`, run `make help` to see the most common. For example, to stop the containers, use `make down`.**
 
@@ -29,7 +32,7 @@ Just use the [Site Administration](http://127.0.0.1:9980/admin) to populate your
 
 ### Note
 
-When you ran `make`, the default rule, `deploy` was triggered. This one, adjusted settings in webserver, and dockerfile, created a network namespace for the containers, installed django among other dependencies inside a python container, built another container with latest postgresql for the database, and last a container with the webserver (caddy). As a final step, all the static files (js, css, etc.) were copied over to the corresponding container to fully serve the application through hypertext protocol.
+When you ran `make`, the default rule, `deploy` was triggered. This one, adjusted settings in webserver, and dockerfile, created a network namespace for the containers, installed django among other dependencies inside a python container, built another container with latest postgresql for the database, and last a container with the webserver (caddy). As a following step, all the static files (js, css, etc.) were copied over to the corresponding container to fully serve the application through hypertext protocol. Finally, the fixtures files (json) were loaded, including the two default users.
 
 In a real scenario, you'll need to preserve data between docker runs, configure TLS certificates in the web server, add DNS records, adjust the backup policy (e.g. adding remote/ off-site), probably provision a mail server, etcetera.
 
