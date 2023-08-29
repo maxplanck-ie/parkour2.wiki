@@ -50,9 +50,10 @@ Finally, further populate your database according to your needs (_see the [user 
 
 #### Seventh
 
-Optionally, create an admin account with the following command: `python manage.py createsuperuser`. You'll be asked for an email account, and a password (twice). Login, remove some of the default users that were pre-loaded and create new normal and staff users as you see fit.
+Optinally, pre-load some data: `python manage.py load_initial_data`
 
-These default credentials may come in handy,
+Optionally, create an admin account with the following command: `python manage.py createsuperuser`. You'll be asked for an email account, and a password (twice). Login, remove some of the default users that were pre-loaded and create new normal and staff users as you see fit... These default credentials may come in handy,
+
 - `parkour-staff@parkour-demo.ie-freiburg.mpg.de` with password `parkour-staff`.
 - `parkour-admin@parkour-demo.ie-freiburg.mpg.de` with password `parkour-admin`.
 
