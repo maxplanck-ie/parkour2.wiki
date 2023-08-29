@@ -44,16 +44,27 @@ At this point, the database is empty. Before populating it, we'd need to define 
 
 #### Sixth
 
-For the first login, create an admin account with the following command: `python manage.py createsuperuser`. You'll be asked for an email account, and a password (twice).
-
-#### Seventh
-
 There's some default data that will be useful and required, run `python manage.py load_initial_data`. You may edit [fixtures](https://docs.djangoproject.com/en/latest/howto/initial-data) manually (e.g. files matching `parkour_app/**/fixtures/*.json`). Please note that since the primary keys (pk) are defined in such files; every time you re-load these JSON Fixtures, the database is gracefully overwritten on these items. You might prefer saving customizations with `pg_dump`.
 
 Finally, further populate your database according to your needs (_see the [user manual](https://github.com/maxplanck-ie/parkour2/wiki/Getting_Started#adjusting-parkour-content) for details_, or check Django's `loaddata` administrative command). Use the cog icon in the top-right corner to access the 'Site Admin' panel.
 
-#### Last (but not least)
+#### Seventh
+
+Optionally, create an admin account with the following command: `python manage.py createsuperuser`. You'll be asked for an email account, and a password (twice).
+
+#### Eighth
+
+We loaded some 'sample' data to the application in the previous step. There are 2 users,
+
+- parkour-staff@parkour-demo.ie-freiburg.mpg.de with password parkour-staff.
+- parkour-admin@parkour-demo.ie-freiburg.mpg.de with password parkour-admin.
+
+Feel free to remove those.
+
+#### Ninth
 
 Add any required cronjobs for [a proper backup strategy](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore). In there, you should also add: `python manage.py clearsessions` (mind the paths to proper python interpreter/ venv, and your application's `manage.py` location). 
+
+#### Last (but not least)
 
 Take a look at [other administrative commands](https://github.com/maxplanck-ie/parkour2/wiki/Makefile-Rulez), like `django-admin dumpdata` and/ or the database `pg_dump` & `pg_restore`. Even if you're not using docker, running `make help` for checking the essentials is highly recommended. And, upon the rules listed there you may always execute in dry-run mode (e.g. `make -n save-postgres`) to see the sequence of instructions.
