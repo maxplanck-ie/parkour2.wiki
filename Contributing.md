@@ -48,8 +48,8 @@ python -Wa parkour_app/manage.py test --buffer --failfast
 1. Be sure to keep `CHANGELOG.md` up-to-date with your contribution.
 1. **As much as possible, refrain from committing migrations (`parkour_app/**/migrations/*`)**. This way we can keep backwards compatibility of our production database schema documented with each release.
 
-### Creating a new version release
+### Releasing a new version
 
 - [ ] Run `makemigrations`, and update fixtures with `save_initial_data`.
 - [ ] Proofread updated `CHANGELOG.md` file contents, adjust release version with current date.
-- [ ] Commit these changes, tag with the corresponding date.
+- [ ] Run all tests once more, if they pass, commit these changes and tag correspondingly. Release!
