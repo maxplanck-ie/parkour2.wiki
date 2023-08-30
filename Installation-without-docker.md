@@ -61,4 +61,6 @@ Add any required cronjobs for [a proper backup strategy](https://github.com/maxp
 
 #### Last (but not least)
 
-Take a look at [other administrative commands](https://github.com/maxplanck-ie/parkour2/wiki/Makefile-Rulez), like `django-admin dumpdata` and/ or the database `pg_dump` & `pg_restore`. Even if you're not using docker, running `make help` for checking the essentials is highly recommended. And, upon the rules listed there you may always execute in dry-run mode (e.g. `make -n save-postgres`) to see the sequence of instructions.
+Take a look at [other administrative commands](https://github.com/maxplanck-ie/parkour2/wiki/Makefile-Rulez), like `django-admin dumpdata` and/ or the database `pg_dump` & `pg_restore`. Even if you're not using docker, running `make help` for checking the essentials is highly recommended. And, upon the rules listed there, you may always execute in dry-run mode (e.g. `make -n save-postgres`) to see the sequence of instructions.
+
+Of course, `make` shall be run from the repository root, one level up from your current work directory, `parkour_app`.
