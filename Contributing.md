@@ -44,10 +44,12 @@ python -Wa parkour_app/manage.py test --buffer --failfast
 
 ## Version Control
 
-Guidelines were moved to [PR template](https://github.com/maxplanck-ie/parkour2/blob/develop/.github/pull_request_template.md) for greater visibility.
-
 ### Releasing a new version
 
-- [ ] Run `makemigrations`, and update fixtures with `save_initial_data`.
+- [ ] Add new code, without migrations. Load database, run `makemigrations`. Apply them.
 - [ ] Proofread updated `CHANGELOG.md` file contents, adjust release version with current date.
-- [ ] Run all tests once more, if they pass, commit these changes and tag correspondingly. Release!
+- [ ] Run all tests once more, if they pass, commit these changes.
+- [ ] Reset, `load_initial_data`, run `makemigrations`, and update fixtures with `save_initial_data`.
+- [ ] Add version number at `login.html`, and tag accordingly the commit.
+- [ ] Release!
+
