@@ -46,14 +46,14 @@ At this point, the database is empty. Before populating it, we'd need to define 
 
 Optinally, pre-load some data: `python manage.py load_initial_data`. You may edit [fixtures](https://docs.djangoproject.com/en/latest/howto/initial-data) manually (e.g. files matching `parkour_app/**/fixtures/*.json`). Please note that since the primary keys (pk) are defined in such files; every time you re-load these JSON Fixtures, the database is gracefully overwritten on these items. You might prefer saving customizations with `pg_dump`.
 
-Finally, further populate your database according to your needs (_see the [user manual](https://github.com/maxplanck-ie/parkour2/wiki/Getting_Started#adjusting-parkour-content) for details_, or check Django's `loaddata` administrative command). Use the cog icon in the top-right corner to access the 'Site Admin' panel.
-
 #### Seventh
 
 Optionally, create an admin account with the following command: `python manage.py createsuperuser`. You'll be asked for an email account, and a password (twice). Login, remove some of the default users that were pre-loaded and create new normal and staff users as you see fit... These default credentials may come in handy,
 
 - `parkour-staff@parkour-demo.ie-freiburg.mpg.de` with password `parkour-staff`.
 - `parkour-admin@parkour-demo.ie-freiburg.mpg.de` with password `parkour-admin`.
+
+Finally, further populate your database according to your needs (_see the [user manual](https://github.com/maxplanck-ie/parkour2/wiki/Getting_Started#adjusting-parkour-content) for details_, or check Django's `loaddata` administrative command). Use the cog icon in the top-right corner to access the 'Site Admin' panel.
 
 #### Ninth
 
