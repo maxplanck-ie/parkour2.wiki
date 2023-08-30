@@ -11,7 +11,7 @@
 
 #### First
 
-Note that the default branch is 'develop'. We dropped main to ease the development among contributors. **If you wanted to get one of the stable releases, please do so by adding `--branch 1.0.0` to `git-clone`.** Do so with an appropriate version number from [releases](https://github.com/maxplanck-ie/parkour2/releases/).
+Note that the default branch is 'develop'. **If you wanted to get one of the stable releases, please do so by adding `--branch 1.0.0` to `git-clone`.** Do so with an appropriate version number from [releases](https://github.com/maxplanck-ie/parkour2/releases/).
 
 ```
 git clone --depth=1 git@github.com:maxplanck-ie/parkour2.git
