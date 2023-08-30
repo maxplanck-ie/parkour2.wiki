@@ -16,13 +16,14 @@ we're using [Docker](https://docs.docker.com/engine/install/) with
 
 1. Install the system requirements 🐳, then download the [latest Parkour2 release](https://github.com/maxplanck-ie/parkour2/releases/latest).
 1. Decompress this anywhere, and rename the folder with all the files to 'parkour2' instead of 'parkour2-x.y.z' (where `x.y.z` is the version number). Else, all the containers names and volumes would change, and the Makefile would be 'broken'.
-1. Copy `misc/parkour.env.sample` file to `misc/parkour.env` and edit its contents accordingly. For the time being, and demo purposes, you can leave this as it is.
 1. Run this command: `make`. Then, you may access the application at: <http://localhost:9980/> (not `127.0.0.1`!). You should see the application asking for user credentials.
 1. Create a 'super' administrative user: `docker compose exec parkour2-django python manage.py createsuperuser`.
 
 Use the [Site Administration](http://127.0.0.1:9980/admin) to remove these users afterward, and populate your database according to your needs (_see the [user manual](https://github.com/maxplanck-ie/parkour2/wiki/Getting_Started#adjusting-parkour-content) for details_).
 
 **To ease further _DevOps_ tasks, common routines are bundled as rules at a `Makefile`, run `make help` to see the most common. For example, to stop the containers, use `make down`.**
+
+Finally, review `misc/parkour.env` settings and edit its contents accordingly. This file is re-read on each deployment via docker-compose.
 
 ---
 
