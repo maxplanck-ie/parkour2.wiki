@@ -1,5 +1,5 @@
-Administration
-==============
+🚀 Administration
+================
 
 - [Quick Installation](https://github.com/maxplanck-ie/parkour2/wiki/Installation)
 - [Alternative Installation](https://github.com/maxplanck-ie/parkour2/wiki/Installation-without-docker) (without Docker)
@@ -7,8 +7,8 @@ Administration
 - [DevOps](https://github.com/maxplanck-ie/parkour2/wiki/DevOps)
 
 
-User Manual
-===========
+📕 User Manual
+=============
 
 1. [Introduction](https://github.com/maxplanck-ie/parkour2/wiki/Introduction)
 1. [Getting Started](https://github.com/maxplanck-ie/parkour2/wiki/Getting_Started)
@@ -23,8 +23,8 @@ User Manual
 1. [Invoicing](https://github.com/maxplanck-ie/parkour2/wiki/Invoicing)
 1. [Metadata Export](https://github.com/maxplanck-ie/parkour2/wiki/Metadata_Export)
 
-For Developers
-==============
+⌨️ For Developers
+=================
 
 * [Contributing](https://github.com/maxplanck-ie/parkour2/wiki/Contributing)
 * Frontend JS framework: [Sencha CMD](https://github.com/maxplanck-ie/parkour2/wiki/Sencha-CMD)
