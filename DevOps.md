@@ -1,24 +1,15 @@
 ## Makefile Rulez
 
-* Overview of most fundamental commands: `make help`
+* List most common available routines: `make help`
+
+* Turning it on: `make prod`. Turning it off: `make down`. Or, without removing containers: `make stop`
 
 * Instant back-up of running instance: `make save-postgres save-media`
-
-* Turning it off: `make down`
-
-* Turning it off, without removing containers: `make stop`
-
-* Turning it on: `make prod`
 
 * Instant restoration of running instance: `make load-backup deploy-ready`
 
 * Re-deploy locally with latest database snapshot: `make import-pgdb dev-easy db`
 
-At any time, you may use `dev` instead of `dev-easy` to deploy in a staging environment (e.g. VM clone of production) instead of locally.
+* Re-deploy in staging VM with latest database snapshot: `make import-pgdb dev db`
 
-<!-- ## Upgrades
-
-### Without changing Database Schema
-
-### Including unapplied Migrations
--->
+* Same as above, but having updated code that entails new migrations: `make import-pgdb dev db-migras`. This requires `misc/migras.tar.gz`, that can be generated with `export-migras` beforehand, on the code version that matches the production database schema (e.g. on your production VM; or via `git checkout <tag to version number>`)...
