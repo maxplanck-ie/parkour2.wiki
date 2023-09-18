@@ -19,7 +19,7 @@ we're using [Docker](https://docs.docker.com/engine/install/) with
 1. Run this command: `make`. Then, you may access the application at: <http://localhost:9980/> (not `127.0.0.1`!). You should see the application asking for user credentials.
 1. Create a 'super' administrative user: `docker compose exec parkour2-django python manage.py createsuperuser`.
 
-Use the [Site Administration](http://127.0.0.1:9980/admin) to remove these users afterward, and populate your database according to your needs (_see the [user manual](https://github.com/maxplanck-ie/parkour2/wiki/Getting_Started#adjusting-parkour-content) for details_).
+Finally, further customize your database according to your needs. Use the cog icon in the top-right corner to access the 'Site Admin' panel.
 
 **To ease further _DevOps_ tasks, common routines are bundled as rules at a `Makefile`, run `make help` to see the most common. For example, to stop the containers, use `make down`.**
 
