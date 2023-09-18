@@ -1,6 +1,6 @@
 ## Makefile Rulez
 
-* Overview of these commands: `make help`
+* Overview of most fundamental commands: `make help`
 
 * Instant back-up of running instance: `make save-postgres save-media`
 
