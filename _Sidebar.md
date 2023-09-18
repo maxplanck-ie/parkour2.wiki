@@ -3,8 +3,10 @@
 
 - [Quick Installation](https://github.com/maxplanck-ie/parkour2/wiki/Installation)
 - [Alternative Installation](https://github.com/maxplanck-ie/parkour2/wiki/Installation-without-docker) (without Docker)
-- [Backups](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore)
-- [DevOps](https://github.com/maxplanck-ie/parkour2/wiki/DevOps)
+- Post-install
+  - [Loading Initial Data](https://github.com/maxplanck-ie/parkour2/wiki/Fixtures)
+  - [Backups](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore)
+  - [DevOps](https://github.com/maxplanck-ie/parkour2/wiki/DevOps)
 
 
 📕 User Manual
@@ -28,3 +30,4 @@
 
 * [Contributing](https://github.com/maxplanck-ie/parkour2/wiki/Contributing)
 * Frontend JS framework: [Sencha CMD](https://github.com/maxplanck-ie/parkour2/wiki/Sencha-CMD)
+* [CHANGELOG](https://github.com/maxplanck-ie/parkour2/blob/develop/CHANGELOG.md)
