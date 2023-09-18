@@ -53,7 +53,7 @@ Optionally, create an admin account with the following command: `python manage.p
 - `parkour-staff@parkour-demo.ie-freiburg.mpg.de` with password `parkour-staff`.
 - `parkour-admin@parkour-demo.ie-freiburg.mpg.de` with password `parkour-admin`.
 
-Finally, further populate your database according to your needs (_see the [user manual](https://github.com/maxplanck-ie/parkour2/wiki/Getting_Started#adjusting-parkour-content) for details_, or check Django's `loaddata` administrative command). Use the cog icon in the top-right corner to access the 'Site Admin' panel.
+Finally, further customize your database according to your needs. Use the cog icon in the top-right corner to access the 'Site Admin' panel.
 
 #### Ninth
 
