@@ -4,7 +4,7 @@
 - [Quick Installation](https://github.com/maxplanck-ie/parkour2/wiki/Installation)
 - [Alternative Installation](https://github.com/maxplanck-ie/parkour2/wiki/Installation-without-docker) (without Docker)
 - Post-install
-  - [Loading Initial Data](https://github.com/maxplanck-ie/parkour2/wiki/Fixtures)
+  - [Loading Initial Data](https://github.com/maxplanck-ie/parkour2/wiki/Initial-data)
   - [Backups](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore)
   - [DevOps](https://github.com/maxplanck-ie/parkour2/wiki/DevOps)
 
