@@ -18,29 +18,28 @@ There are two python packages that should be available in your shell: `pip-compi
 
 If `python -V` matches one of [the currently supported versions](https://github.com/maxplanck-ie/parkour2/tree/develop/.github/workflows/django.yml#L18), run `make env-setup-dev` to install both `pre-commit` and `pip-compile-multi` under a python virtual environment, in the root of the repo, and on a path that's already added to the git ignore. For this rule to work, in some distros you'll need `python3-venv` package (of course, package name varies between OS/ platforms/ distro/ ...)
 
+**After installing the packages, you'll also need to install the git hook. Do so by running `pre-commit install` from the repo root directory.**
+
 > The Django application dependencies are recommended to be dealt with Docker, but this is optional. If you prefer not to use Docker, you may install all the application dependencies (`parkour_app/requirements/dev.txt`) in the same environment that has the developer dependencies.
 
 ## Run Parkour2 locally
 
-First, activate your "developer environment" (containing tools described in the previous section) with `source ./env/bin/activate`. Then...
+First, activate your "developer environment" (containing tools described in the previous section) with `source ./env_dev/bin/activate`. Then...
 
 ### With Docker
 
-Use `make dev-easy schema`, and then run `manage.py createsuperuser` (inside the container, of course). All your changes to the code will be automatically reloaded, for live debugging. If you encounter errors during your work, a shell is available thanks to Werkzeug.
-
-> Remember, most `make` commands prepend `docker exec [-it] <container-name> <command>`. But you'll need to use this yourself if you need to run commands (not covered on the Makefile rules) inside the container. For example, starting an interactive root bash shell: `docker exec -it parkour2-django bash`, then you may run `python manage.py <command>`.
+Use `make dev-easy schema`, and then run `manage.py createsuperuser` (inside the container, of course). All your changes to the code will be automatically reloaded, for live debugging. If you encounter errors during your work, a shell is available thanks to Werkzeug. Use `make get-pin` when opening a python debugging shell on the web browser.
 
 Be sure to check `make help` to see management commands readily available.
 
 ### Without Docker
 
-You can also work without Docker, for that you'd need to use `DJANGO_SETTINGS_MODULE=wui.settings.dev` in `misc/parkour.env`, and create a python virtual environment with all the dependencies from `parkour_app/requirements/dev.txt`. For this, you may reuse the recently created virtual environment, execute: `pip install -r parkour_app/requirements/dev.txt`. Finally, load the environmental variables with `set +a; source misc/parkour.env; set -a`, and run the server with `python parkour_app/manage.py runserver_plus 0.0.0.0:8000` or run tests:
+You can also work without Docker, for that you'd need to use `DJANGO_SETTINGS_MODULE=wui.settings.dev` in `misc/parkour.env`, and create a python virtual environment with all the dependencies from `parkour_app/requirements/dev.txt`. For this, you may reuse the recently created virtual environment, activate it and run `pip install -r parkour_app/requirements/dev.txt`. Finally, load the environmental variables with `set +a; source misc/parkour.env; set -a`, and run the server with `python parkour_app/manage.py runserver_plus 0.0.0.0:8000` or, to run the tests:
 
 ```
 python parkour_app/manage.py makemigrations --no-input --check --dry-run
 python -Wa parkour_app/manage.py test --buffer --failfast
 ```
-
 
 ## Version Control
 
