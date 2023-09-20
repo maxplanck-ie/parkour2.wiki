@@ -27,10 +27,9 @@ mv ~/parkour2 ~/pk2_old
 
 ```
 export TARGET_VERSION=1.0.0
-wget https://github.com/maxplanck-ie/parkour2/archive/refs/tags/${TARGET_VERSION}.zip
-unzip ${TARGET_VERSION}.zip
-mv parkour2-${TARGET_VERSION} parkour2
+git clone https://github.com/maxplanck-ie/parkour2
 cd parkour2
+## only if required: git switch ${TARGET_VERSION}
 ln -s /parkour/backups ./rsnapshot/backups
 ```
 
@@ -39,20 +38,16 @@ ln -s /parkour/backups ./rsnapshot/backups
 #### Configuration
 
 ```
-cp ~/pk2_old/misc/parkour.env ~/parkour2/misc/
-```
-
-Answer `Y`.
-
-```
-scp root@parkour-test:~/parkour2/misc/*.pem ~/parkour2/misc/
-yes | cp -av ~/pk2_old/misc/*.sqldump ~/parkour2/misc/
+cp ~/pk2_old/misc/parkour.env misc/
+cp ~/pk2_old/misc/migras.tar.gz misc/
+cp -av ~/pk2_old/misc/*.sqldump misc/
+scp root@parkour-test:~/parkour2/misc/*.pem misc/
 ```
 
 #### Run
 
 ```
-make clearpy prod db collect-static  # Or, use db-migras
+make clearpy prod db-migras collect-static
 docker exec parkour2-django python manage.py check
 ```
 
