@@ -47,7 +47,7 @@ scp root@parkour-test:~/parkour2/misc/*.pem misc/
 #### Run
 
 ```
-make clearpy prod db-migras collect-static
+make clearpy prod db-migras
 docker exec parkour2-django python manage.py check
 ```
 
