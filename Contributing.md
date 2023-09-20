@@ -45,10 +45,12 @@ python -Wa parkour_app/manage.py test --buffer --failfast
 
 ### Releasing a new version
 
-- [ ] Add new code, without migrations. Load database, run `makemigrations`. Apply them.
+<!-- - [ ] Add new code, without migrations. Load database, run `makemigrations`. Apply them.-->
 - [ ] Proofread updated `CHANGELOG.md` file contents, adjust release version with current date.
+- [ ] Look at [Actions](https://github.com/maxplanck-ie/parkour2/actions), everything should be passing.
+<!-- 
 - [ ] Run all tests once more, if they pass, commit these changes.
-- [ ] Reset, `load_initial_data`, run `makemigrations`, and update fixtures with `save_initial_data`.
-- [ ] Add version number at `login.html`, and tag accordingly the commit.
+- [ ] Reset, `load_initial_data`, run `makemigrations`, and update fixtures with `save_initial_data`.-->
+- [ ] Add version number at `parkour_app/common/templates/login.html`, and tag accordingly the commit.
 - [ ] Release!
 
