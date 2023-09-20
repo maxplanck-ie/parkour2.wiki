@@ -1,13 +1,14 @@
 🚀 Administration
 ================
 
-- [Quick Installation](https://github.com/maxplanck-ie/parkour2/wiki/Installation)
-- [Alternative Installation](https://github.com/maxplanck-ie/parkour2/wiki/Installation-without-docker) (without Docker)
+- [Installation](https://github.com/maxplanck-ie/parkour2/wiki/Installation)
+  - [Manually, without Docker](https://github.com/maxplanck-ie/parkour2/wiki/Installation-without-docker)
 - Post-install
   - [Loading Initial Data](https://github.com/maxplanck-ie/parkour2/wiki/Initial-data)
   - [Backups](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore)
   - [DevOps](https://github.com/maxplanck-ie/parkour2/wiki/DevOps)
-
+- [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating)
+  - [Manually, without Docker](https://github.com/maxplanck-ie/parkour2/wiki/Updating-without-docker)
 
 📕 User Manual
 =============
