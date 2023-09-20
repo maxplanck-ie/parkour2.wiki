@@ -44,3 +44,16 @@ scp root@parkour-test:~/parkour2/misc/*.pem ~/parkour2/misc/
 yes | cp -av ~/pk2_old/misc/*.sqldump ~/parkour2/misc/
 ```
 
+#### Run
+
+```
+make clearpy prod db collect-static  # Or, use db-migras
+docker exec parkour2-django python manage.py check
+```
+
+Done. Check everything looks "normal".
+
+```
+make save-postgres
+docker exec parkour2-rsnapshot rsnapshot halfy
+```
