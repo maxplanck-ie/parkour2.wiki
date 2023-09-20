@@ -26,11 +26,8 @@ mv ~/parkour2 ~/pk2_old
 #### Install
 
 ```
-export TARGET_VERSION=1.0.0
 git clone https://github.com/maxplanck-ie/parkour2
-cd parkour2
-## only if required: git switch ${TARGET_VERSION}
-ln -s /parkour/backups ./rsnapshot/backups
+ln -s /parkour/backups ~/parkour2/rsnapshot/backups
 ```
 
 > NOTE: Our rsnapshot backups goes to the ZFS Volume mounted at `/parkour/backups`, for that matter we're using such a symbolic link ;)
@@ -38,15 +35,16 @@ ln -s /parkour/backups ./rsnapshot/backups
 #### Configuration
 
 ```
-cp ~/pk2_old/misc/parkour.env misc/
-cp ~/pk2_old/misc/migras.tar.gz misc/
-cp -av ~/pk2_old/misc/*.sqldump misc/
-scp root@parkour-test:~/parkour2/misc/*.pem misc/
+cp ~/pk2_old/misc/parkour.env ~/parkour2/misc/
+cp ~/pk2_old/misc/migras.tar.gz ~/parkour2/misc/
+cp -av ~/pk2_old/misc/*.sqldump ~/parkour2/misc/
+scp root@parkour-test:~/parkour2/misc/*.pem ~/parkour2/misc/
 ```
 
 #### Run
 
 ```
+cd ~/parkour2
 make prod clearpy db-migras
 docker exec parkour2-django python manage.py check
 ```
