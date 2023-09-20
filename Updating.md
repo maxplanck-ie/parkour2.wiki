@@ -39,7 +39,12 @@ ln -s /parkour/backups ./rsnapshot/backups
 #### Configuration
 
 ```
-echo -n y | cp ~/pk2_old/misc/parkour.env ~/parkour2/misc/
+cp ~/pk2_old/misc/parkour.env ~/parkour2/misc/
+```
+
+Answer `Y`.
+
+```
 scp root@parkour-test:~/parkour2/misc/*.pem ~/parkour2/misc/
 yes | cp -av ~/pk2_old/misc/*.sqldump ~/parkour2/misc/
 ```
