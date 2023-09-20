@@ -9,9 +9,9 @@ rm -rf ~/pk2_old
 docker system prune -a
 docker ps >> ~/last.txt
 date >> ~/last.txt
+cd parkour2
 git log | head -1 >> ~/last.txt
 docker exec parkour2-rsnapshot rsnapshot halfy
-cd parkour2
 make save-postgres
 docker-compose -f docker-compose.yml -f nginx.yml -f rsnapshot.yml stop
 make clean
