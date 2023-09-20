@@ -7,8 +7,8 @@ This is a Work In Progress. Our current efforts, with lots of safety measures, g
 ```
 rm -rf ~/pk2_old
 docker system prune -a
-docker ps >> ~/last.txt
 date >> ~/last.txt
+docker ps >> ~/last.txt
 cd parkour2
 git log | head -1 >> ~/last.txt
 docker exec parkour2-rsnapshot rsnapshot halfy
@@ -56,4 +56,6 @@ Done. Check everything looks "normal".
 ```
 make save-postgres export-migras
 docker exec parkour2-rsnapshot rsnapshot halfy
+date >> ~/last.txt
+echo -e "SUCCESS\n\n" >> ~/last.txt
 ```
