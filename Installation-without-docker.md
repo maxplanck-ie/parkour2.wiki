@@ -44,7 +44,7 @@ At this point, the database is empty. Before populating it, we'd need to define 
 
 #### Sixth
 
-Optinally, pre-load some data: `python manage.py load_initial_data`. You may edit [fixtures](https://docs.djangoproject.com/en/latest/howto/initial-data) manually (e.g. files matching `parkour_app/**/fixtures/*.json`). Please note that since the primary keys (pk) are defined in such files; every time you re-load these JSON Fixtures, the database is gracefully overwritten on these items. You might prefer saving customizations with `pg_dump`.
+Optinally, pre-load some data: `python manage.py load_initial_data`. You may edit [fixtures](https://docs.djangoproject.com/en/latest/howto/initial-data) manually (e.g. files matching `parkour_app/**/fixtures/*.json`). For further details, check [Loading Initial Data](https://github.com/maxplanck-ie/parkour2/wiki/Initial-data). Please note that since the primary keys (pk) are defined in such files; every time you re-load these JSON Fixtures, the database is gracefully overwritten on these items. You might prefer saving customizations with `pg_dump`.
 
 #### Seventh
 
