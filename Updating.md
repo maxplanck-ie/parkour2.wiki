@@ -12,7 +12,7 @@ date >> ~/last.txt
 cd parkour2
 git log | head -1 >> ~/last.txt
 docker exec parkour2-rsnapshot rsnapshot halfy
-make save-postgres
+make save-postgres export-migras
 docker-compose -f docker-compose.yml -f nginx.yml -f rsnapshot.yml stop
 make clean
 cd
@@ -59,6 +59,6 @@ docker exec parkour2-django python manage.py check
 Done. Check everything looks "normal".
 
 ```
-make save-postgres
+make save-postgres export-migras
 docker exec parkour2-rsnapshot rsnapshot halfy
 ```
