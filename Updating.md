@@ -11,6 +11,7 @@ date >> ~/last.txt
 docker ps >> ~/last.txt
 cd parkour2
 git log | head -1 >> ~/last.txt
+make save-media
 docker exec parkour2-rsnapshot rsnapshot halfy
 make save-postgres tar-old-migras
 docker-compose -f docker-compose.yml -f nginx.yml -f rsnapshot.yml stop
@@ -45,6 +46,7 @@ scp root@parkour-test:~/parkour2/misc/*.pem ~/parkour2/misc/
 cd ~/parkour2
 make prod clearpy db-migras
 docker exec parkour2-django python manage.py check
+make load-media
 ```
 
 Done. Check everything looks "normal".
