@@ -47,6 +47,7 @@ cd ~/parkour2
 make prod clearpy db-migras
 docker exec parkour2-django python manage.py check
 make load-media
+mv media_dump ~/pk2_old/
 ```
 
 Done. Check everything looks "normal".
