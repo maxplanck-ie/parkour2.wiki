@@ -12,14 +12,12 @@ docker ps >> ~/last.txt
 cd parkour2
 git log | head -1 >> ~/last.txt
 docker exec parkour2-rsnapshot rsnapshot halfy
-make save-postgres export-migras
+make save-postgres tar-old-migras
 docker-compose -f docker-compose.yml -f nginx.yml -f rsnapshot.yml stop
-make clean
+make clean sweep
 cd
 mv ~/parkour2 ~/pk2_old
 ```
-
-> NOTE: Docker volumes are not removed, we'll re-use them (this is particularly helpful for the `media`).
 
 ## New Deployment
 
@@ -52,8 +50,10 @@ docker exec parkour2-django python manage.py check
 Done. Check everything looks "normal".
 
 ```
-make save-postgres export-migras
+make save-postgres tar-old-migras
 docker exec parkour2-rsnapshot rsnapshot halfy
 date >> ~/last.txt
 echo -e "SUCCESS\n\n" >> ~/last.txt
 ```
+
+Log into staging VM and run `make import-pgdb dev db`.
