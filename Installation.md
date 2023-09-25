@@ -2,7 +2,7 @@
 
 To carry out the deployment (ideally, on a server) of this Django application,
 we're using [Docker](https://docs.docker.com/engine/install/) with
-`docker-compose-plugin` (v2), and `docker-buildx-plugin`.
+`docker-compose-plugin` (v2), and `docker-buildx-plugin`. Other containerization stacks should work fine too (i.e. rootless containers via podman, apptainer, charliecloud, etc.)
 
 - If you're using 'Docker Desktop' on Linux, we are all set.
 
