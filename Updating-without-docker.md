@@ -1,1 +1,1 @@
-Work In Progress, sorry. Please [get in contact with us](https://github.com/maxplanck-ie/parkour2/discussions/new?category=general) if you have ideas on how to proceed. We'll be happy to assist you.
+Work In Progress, sorry. In the meantime, you can take a look at how we do it with docker, the process wouldn't be much different. Please [get in contact with us](https://github.com/maxplanck-ie/parkour2/discussions/new?category=general) if you proceed under this scenario. We'll be happy to assist you, and we very much look forward to updating this wiki page.
