@@ -22,6 +22,8 @@ mv ~/parkour2 ~/pk2_old
 
 ## New Deployment
 
+> **WARNING:** that upcoming release introduced breaking changes with the new location of `./rsnapshot` under `./misc`!! -- need to adjust during next update, once the release is done; and remove this note.
+
 #### Install
 
 ```
