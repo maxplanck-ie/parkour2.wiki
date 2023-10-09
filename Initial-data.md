@@ -6,6 +6,6 @@ We have a custom command: `load_initial_data` that wraps Django's `loaddata` adm
 
 ## Spreadsheet Import
 
-Instead of editing JSON files manually, the best approach is to load the fixtures, and use the 'Export' button in each model's site admin (for example, http://localhost:9980/admin/library_sample_shared/indexpair/export/). Adjust the table, and then use the 'Import' button.
+Instead of editing JSON files manually, the best approach is to <!-- load the fixtures, and use the 'Export' button in each model's site admin (for example, http://localhost:9980/admin/library_sample_shared/indexpair/export/). Adjust the table, and then use the 'Import' button.
 
-The functionality behind such buttons is provided by the `django-import-export` extension.
+The functionality behind such buttons is provided by the `django-import-export` extension. --> Use the custom functionality, check for example: http://localhost:9980/admin/library_sample_shared/indexpair/import_index_pairs/
