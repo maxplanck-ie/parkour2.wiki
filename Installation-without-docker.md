@@ -26,6 +26,8 @@ Now the core installation is done, you may move forward.
 
 We assume some environmental variables are set (e.g. `LANG`, `LC_TIME`, `TZ`, etc.) ... Next, you'll need to set further environmental variables (use `export` so that these are inherited by downstream processes). Take a look at `misc/parkour.env` to get an idea of what you'll need (e.g. `DATABASE_URL` is read by Django to authenticate with your PostgreSQL instance). <!--Optionally, add your email and password using the variables `SETUP_ADMIN_EMAIL` and `SETUP_ADMIN_PASSWORD`.--> Most of these variables may be skipped, we have added some sane defaults into the loading instructions at `parkour_app/settings/wui/base.py` (e.g. using SQLite if `DATABASE_URL` is unset).
 
+A very important variable is `DJANGO_SETTINGS_MODULE`. You should also set this, e.g. to `wui.settings.prod`, so that the application will be using `wui/settings/prod.py` as settings module with the configuration of everything around the core (e.g. static files URL).
+
 #### Third
 
 Next, change directory into the `parkour_app/` subfolder. From now on, all commands will assume this positioning.
