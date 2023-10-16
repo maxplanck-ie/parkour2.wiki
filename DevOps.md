@@ -22,3 +22,11 @@
   * Basically, `db-migras` is a drop-in replacement for `db`. It requires `misc/migras.tar.gz`, that can be generated with `tar-old-migras` beforehand, on the code version that matches the production database schema (e.g. on your production VM; or via `git checkout <tag to version number>`).
   * When the code has new migrations compared to the production deployment and its database snapshot, we'll run `db-migras` which is an alias for `put-old-migras db put-new-migras`. The `put-old-migras` removes your migrations and puts in place the ones in `misc/migras.tar.gz`, so that the correct database schema is in place when loading the SQL dump. After that, the current migrations are restored and applied, thanks to `put-new-migras`.
   * The same chaining could be done for `load-fixtures` if because of reasons you were using JSON files instead of SQL dump: `put-old-migras load-fixtures put-new-migras`...
+
+#### tl;dr
+
+**Is your production server unreachable?**
+
+1. See `docker ps` and `docker compose logs -tf`...
+1. Check if it's possible to create a database backup (`save-postgres`, or `convert-backup`).
+1. Restart everything `make down prod db`.
