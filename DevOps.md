@@ -28,6 +28,6 @@
 **Is your production server unreachable?**
 
 1. See `docker ps` and `docker compose logs -tf`...
-1. Check if it's possible to create a database back-up with either `save-postgres`, or `convert-backup` if parkour2-rsnapshot was running (adjust volume in `convert-backup.yml` if you wanted any interval/ time different from the previous day at 00:00, `daily.0`. See `misc/rsnapshot/config/rsnapshot.conf` for details!).
+1. Check if it's possible to create a database back-up with either `save-postgres`. Or, `convert-backup` if the container parkour2-rsnapshot was running, as it should. _(Adjust volume in `convert-backup.yml` if you wanted any interval/ time different from the previous day at 00:00, `daily.0`. See `misc/rsnapshot/config/rsnapshot.conf` for details!)_
 1. Restart everything `make prod load-backup`.
 1. See that parkour2-rsnapshot container is running, create one snapshot: `docker exec parkour2-rsnapshot rsnapshot halfy`.
