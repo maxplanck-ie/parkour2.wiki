@@ -29,5 +29,5 @@
 
 1. See `docker ps` and `docker compose logs -tf`...
 1. Check if it's possible to create a database backup (`save-postgres`, or `convert-backup`).
-1. Restart everything `make down prod load-backup`.
+1. Restart everything `make prod load-backup`.
 1. See that parkour2-rsnapshot container is running, create one snapshot: `docker exec parkour2-rsnapshot rsnapshot halfy`.
