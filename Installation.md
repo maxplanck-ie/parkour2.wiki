@@ -23,7 +23,7 @@ Finally, further customize your database according to your needs. Use the cog ic
 
 **To ease further _DevOps_ tasks, common routines are bundled as rules at a `Makefile`, run `make help` to see the most common. For example, to stop the containers, use `make down`.**
 
-Finally, review `misc/parkour.env` settings and edit its contents accordingly. This file is re-read on each deployment via docker-compose.
+Finally, review `misc/parkour.env.ignore` settings and edit its contents accordingly. This file is re-read on each deployment via docker-compose.
 
 ---
 
@@ -34,8 +34,6 @@ When you ran `make`, the default rule, `deploy` was triggered. This one, adjuste
 In a real scenario, you'll need to preserve data between docker runs, configure TLS certificates in the web server, add DNS records, adjust the backup policy (e.g. adding remote/ off-site), probably provision a mail server, etcetera.
 
 Furthermore, it's up to the System Administrator to decide if a simple SQLite database is enough. Yet, this kind of deployment wasn't tested in production, and we advise all contributors to stay away from changing the database provider.
-
-Of course, the application could be run locally without any containerization, this is supported but will require some adjustments (e.g. loading parkour.env global vars for the settings)
 
 > Remember, most `make` commands prepend `docker exec [-it] <container-name> <command>`. You'll need to use this to run commands inside the container. For example, starting an interactive root bash shell: `docker exec -it parkour2-django bash`, and then you may run `python manage.py <command>`.
 
