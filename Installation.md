@@ -23,7 +23,7 @@ Finally, further customize your database according to your needs. Use the cog ic
 
 **To ease further _DevOps_ tasks, common routines are bundled as rules at a `Makefile`, run `make help` to see the most common. For example, to stop the containers, use `make down`.**
 
-Finally, review `misc/parkour.env.ignore` settings and edit its contents accordingly. This file is re-read on each deployment via docker-compose.
+Finally, review `misc/parkour.env` settings and edit its contents accordingly. This file is re-read on each deployment via docker-compose. _[Make a back-up!](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore)_
 
 ---
 
