@@ -5,6 +5,7 @@ This is a Work In Progress. Our current efforts, with lots of safety measures, g
 ## Backup
 
 ```
+make sweep
 rm -rf ~/pk2_old
 docker system prune -a
 date >> ~/last.txt
@@ -15,7 +16,7 @@ make save-media
 docker exec parkour2-rsnapshot rsnapshot halfy
 make save-postgres tar-old-migras
 docker-compose -f docker-compose.yml -f nginx.yml -f rsnapshot.yml stop
-make clean sweep
+make clean
 cd
 mv ~/parkour2 ~/pk2_old
 ```
