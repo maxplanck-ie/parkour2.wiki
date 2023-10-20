@@ -29,7 +29,7 @@ mv ~/parkour2 ~/pk2_old
 
 ```
 git clone https://github.com/maxplanck-ie/parkour2
-ln -s /parkour/backups ~/parkour2/rsnapshot/backups
+ln -s /parkour/backups ~/parkour2/misc/rsnapshot/backups
 ```
 
 > NOTE: Our rsnapshot backups goes to the ZFS Volume mounted at `/parkour/backups`, for that matter we're using such a symbolic link ;)
@@ -40,7 +40,7 @@ ln -s /parkour/backups ~/parkour2/rsnapshot/backups
 cp ~/pk2_old/misc/parkour.env ~/parkour2/misc/
 cp ~/pk2_old/misc/migras.tar.gz ~/parkour2/misc/
 cp -av ~/pk2_old/misc/*.sqldump ~/parkour2/misc/
-scp root@parkour-test:~/parkour2/misc/*.pem ~/parkour2/misc/
+cp ~/pk2_old/misc/*.pem ~/parkour2/misc/
 ```
 
 #### Run
