@@ -49,7 +49,7 @@ cp ~/pk2_old/misc/*.pem ~/parkour2/misc/
 make prod clearpy
 docker exec parkour2-django python manage.py check
 ln -s ~/pk2_old/media_dump media_dump
-make load-media
+## make load-media ## apparently wasn't needed. TODO: re-check.
 make db-migras
 ```
 
