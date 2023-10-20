@@ -46,11 +46,12 @@ cp ~/pk2_old/misc/*.pem ~/parkour2/misc/
 #### Run
 
 ```
-cd ~/parkour2
-make prod clearpy db-migras
+make prod clearpy
+ln -s ~/pk2_old/media_dump media_dump
 docker exec parkour2-django python manage.py check
 make load-media
-mv media_dump ~/pk2_old/
+##~mv media_dump ~/pk2_old/~
+make db-migras
 ```
 
 Done. Check everything looks "normal".
