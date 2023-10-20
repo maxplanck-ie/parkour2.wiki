@@ -5,12 +5,12 @@ This is a Work In Progress. Our current efforts, with lots of safety measures, g
 ## Backup
 
 ```
+cd parkour2
 make sweep
 rm -rf ~/pk2_old
 docker system prune -a
 date >> ~/last.txt
 docker ps >> ~/last.txt
-cd parkour2
 git log | head -1 >> ~/last.txt
 make save-media
 docker exec parkour2-rsnapshot rsnapshot halfy
