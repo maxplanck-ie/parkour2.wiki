@@ -47,10 +47,9 @@ cp ~/pk2_old/misc/*.pem ~/parkour2/misc/
 
 ```
 make prod clearpy
-ln -s ~/pk2_old/media_dump media_dump
 docker exec parkour2-django python manage.py check
+ln -s ~/pk2_old/media_dump media_dump
 make load-media
-##~mv media_dump ~/pk2_old/~
 make db-migras
 ```
 
