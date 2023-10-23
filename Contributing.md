@@ -34,7 +34,9 @@ Be sure to check `make help` to see management commands readily available.
 
 ### Without Docker
 
-You can also work without Docker, for that you'd need to use `DJANGO_SETTINGS_MODULE=wui.settings.dev` in `misc/parkour.env`, and create a python virtual environment with all the dependencies from `parkour_app/requirements/dev.txt`. For this, you may reuse the recently created virtual environment, activate it and run `pip install -r parkour_app/requirements/dev.txt`. Finally, load the environmental variables with `set +a; source misc/parkour.env; set -a`, and run the server with `python parkour_app/manage.py runserver_plus 0.0.0.0:8000` or, to run the tests:
+You can also work without Docker, for that you'd need to `$ export DJANGO_SETTINGS_MODULE=wui.settings.dev`. And create a python virtual environment with all the dependencies from `parkour_app/requirements/dev.txt`. For this, you may reuse the recently created virtual environment, activate it and run `pip install -r parkour_app/requirements/dev.txt` (it's adding extra packages on top of the production dependencies). Finally, load the environmental variables (e.g. with `set +a; source misc/parkour.env; set -a`), and run the server with `python parkour_app/manage.py runserver_plus 0.0.0.0:8000`... Use `raise RuntimeError` wherever you want to start the debugger (e.g. under the definition of some API endpoint). Any errors will be caught by [Werkzeug](https://werkzeug.palletsprojects.com/en/latest/debug/#using-the-debugger) (this was already set by the command `runserver_plus`).
+
+Or, to run the tests:
 
 ```
 python parkour_app/manage.py makemigrations --no-input --check --dry-run
