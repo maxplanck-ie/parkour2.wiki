@@ -34,7 +34,7 @@ Be sure to check `make help` to see management commands readily available.
 
 ### Without Docker
 
-You can also work without Docker, for that you'd need to `$ export DJANGO_SETTINGS_MODULE=wui.settings.dev`. And create a python virtual environment with all the dependencies from `parkour_app/requirements/dev.txt`. For this, you may reuse the recently created virtual environment, activate it and run `pip install -r parkour_app/requirements/dev.txt` (it's adding extra packages on top of the production dependencies). Finally, load the environmental variables (e.g. with `set +a; source misc/parkour.env; set -a`), and run the server with `python parkour_app/manage.py runserver_plus 0.0.0.0:8000`... Use `raise RuntimeError` in a new line, wherever you want to start the debugger (e.g. under the definition of some API endpoint), and then navigate to the appropriate URLs to execute such code. Any errors will be caught by [Werkzeug](https://werkzeug.palletsprojects.com/en/latest/debug/#using-the-debugger) (already set by the command `runserver_plus`), also all code changes are automatically reloaded in this mode.
+You can also work without Docker, for that you'd need to `$ export DJANGO_SETTINGS_MODULE=wui.settings.dev`. And create a python virtual environment with all the dependencies from `parkour_app/requirements/dev.txt`. For this, you may reuse the recently created virtual environment, activate it and run `pip install -r parkour_app/requirements/dev.txt` (it's adding extra packages on top of the production dependencies). Finally, load the environmental variables (e.g. with `set +a; source misc/parkour.env; set -a`), and run the server with `python parkour_app/manage.py runserver_plus 0.0.0.0:8000`...
 
 Or, to run the tests:
 
@@ -43,16 +43,6 @@ python parkour_app/manage.py makemigrations --no-input --check --dry-run
 python -Wa parkour_app/manage.py test --buffer --failfast
 ```
 
-## Version Control
+### In Either Case
 
-### Releasing a new version
-
-<!-- - [ ] Add new code, without migrations. Load database, run `makemigrations`. Apply them.-->
-- [ ] Proofread updated `CHANGELOG.md` file contents, adjust release version with current date.
-- [ ] Look at [Actions](https://github.com/maxplanck-ie/parkour2/actions), everything should be passing.
-<!-- 
-- [ ] Run all tests once more, if they pass, commit these changes.
-- [ ] Reset, `load_initial_data`, run `makemigrations`, and update fixtures with `save_initial_data`.-->
-- [ ] Add version number at `parkour_app/common/templates/login.html`, and tag accordingly the commit.
-- [ ] Release!
-
+Use `raise RuntimeError` in a new line, wherever you want to start the debugger (e.g. under the definition of some API endpoint), and then navigate to the appropriate URLs to execute such code. Any errors will be caught by [Werkzeug](https://werkzeug.palletsprojects.com/en/latest/debug/#using-the-debugger) (already set by the command `runserver_plus`), also all code changes are automatically reloaded in this `dev.py` mode.
