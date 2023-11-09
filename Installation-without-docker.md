@@ -11,10 +11,12 @@
 
 #### First
 
-Note that the default branch is 'develop'. **If you wanted to get one of the stable releases, please do so by adding `--branch 1.0.0` to `git-clone`.** Do so with an appropriate version number from [releases](https://github.com/maxplanck-ie/parkour2/releases/).
+<!-- Note that the default branch is 'develop'. **If you wanted to get one of the stable releases, please do so by adding `--branch 1.0.0` to `git-clone`.** Do so with an appropriate version number from [releases](https://github.com/maxplanck-ie/parkour2/releases/). -->
 
 ```
 git clone --depth=1 git@github.com:maxplanck-ie/parkour2.git
+git checkout \
+  $(git describe --abbrev=0 --tags --match "[0-9]*" $(git rev-list --tags --max-count=1))  # switch to latest release ;)
 python3 -m venv env_app
 source ./env_app/bin/activate
 pip install -r parkour_app/requirements/prod.txt
