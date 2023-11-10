@@ -2,6 +2,10 @@ This is a Work In Progress. Our current efforts, with lots of safety measures, g
 
 > NOTE: We have two VMs, production (hostname: `parkour`) and a staging environment (hostname: `parkour-test`). In both cases, the directory that holds the repo is `~/parkour2`.
 
+## BREAKING CHANGES!
+
+The upcoming release renamed parkour_app to backend, so the migras.tar.gz file will be broken. TODO: extract to /tmp, rename this subfolder, re-targzip ;)
+
 ## Backup
 
 ```
