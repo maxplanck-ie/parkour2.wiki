@@ -35,7 +35,7 @@ When you ran `make`, the default rule, `deploy` was triggered. This one, adjuste
 
 <!--It's up to the System Administrator to decide if a simple SQLite database is enough. Yet, this kind of deployment wasn't tested in production, and we advise all contributors to stay away from changing the database provider.-->
 
-> Remember, most `make` commands prepend `docker exec [-it] <container-name> <command>`. You'll need to use this to run commands inside the container. For example, starting an interactive root bash shell: `docker exec -it parkour2-django bash`, and then you may run anything else... for example `python manage.py shell_plus --ipython` is a handy command for Developers.
+> Remember, most `make` commands prepend `docker exec [-it] <container-name> <command>`. You'll need to use this to run commands inside the container. For example, starting an interactive root bash shell: `docker exec -it parkour2-django bash`, and then you may run anything else... for example `python manage.py shell_plus --ipython` is a handy command for [Django developers](https://github.com/maxplanck-ie/parkour2/wiki/Contributing).
 
 <!-- 1. **Optionally**, you may load the database from our demo instance (as you would load any backup) with this "2 in 1" command: `docker cp demo.sqldump parkour2-postgres:/tmp/pg.dump && docker exec -it parkour2-postgres pg_restore
 -d postgres -U postgres -c -1 /tmp/pg.dump`. This will also bring both the `parkour-staff` and `parkour-admin` users, as with any other data loaded in your database: it's up to you to keep (or remove) it. -->
