@@ -1,6 +1,8 @@
+> In a server, you'll need a reverse proxy, configure TLS certificates in either Caddy or Nginx, add proper DNS records on your domain registrar, preserve data between docker runs, adjust the backup policy (e.g. with a remote/ off-site server), probably provision a mail server, etcetera. The following instructions are only meant to give you a glimpse into the ease of running our software, ignoring all the system administration details (e.g. we highly recommend you get in contact to your IT department for a persistent installation).
+
 ### Pre-requisites
 
-To carry out the deployment (ideally, on a server) of this Django application,
+To carry out the deployment of this Django application,
 we're using [Docker](https://docs.docker.com/engine/install/) with
 `docker-compose-plugin` (v2), and `docker-buildx-plugin`. Other containerization stacks should work fine too (i.e. rootless containers via podman, apptainer, charliecloud, etc.)
 
@@ -29,11 +31,9 @@ Finally, review `misc/parkour.env` settings and edit its contents accordingly. T
 
 ### Note
 
-When you ran `make`, the default rule, `deploy` was triggered. This one, adjusted settings in webserver, and dockerfile, created a network namespace for the containers, installed django among other dependencies inside a python container, built another container with latest postgresql for the database, and last a container with the webserver (caddy). As a following step, all the static files (js, css, etc.) were copied over to the corresponding container to fully serve the application through hypertext protocol. Finally, the fixtures files (json) were loaded, including the two default users.
+When you ran `make`, the default rule, `deploy` was triggered. This one, adjusted settings in webserver, and dockerfile, created a network namespace for the containers, installed django among other dependencies inside a python container, built another container with latest postgresql for the database, and last a container with the webserver (caddy). As a following step, all the static files (js, css, etc.) were copied over to the corresponding container to fully serve the application through hypertext protocol. <!--Finally, the fixtures files (json) were loaded, including the two default users.-->
 
-In a real scenario, you'll need to preserve data between docker runs, configure TLS certificates in the web server, add DNS records, adjust the backup policy (e.g. adding remote/ off-site), probably provision a mail server, etcetera.
-
-Furthermore, it's up to the System Administrator to decide if a simple SQLite database is enough. Yet, this kind of deployment wasn't tested in production, and we advise all contributors to stay away from changing the database provider.
+<!--It's up to the System Administrator to decide if a simple SQLite database is enough. Yet, this kind of deployment wasn't tested in production, and we advise all contributors to stay away from changing the database provider.-->
 
 > Remember, most `make` commands prepend `docker exec [-it] <container-name> <command>`. You'll need to use this to run commands inside the container. For example, starting an interactive root bash shell: `docker exec -it parkour2-django bash`, and then you may run `python manage.py <command>`.
 
