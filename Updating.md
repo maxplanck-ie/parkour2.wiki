@@ -1,12 +1,10 @@
-This is a Work In Progress. Our current efforts, with lots of safety measures, go like this...
+We have two VMs, production (hostname: `parkour`) and a staging environment (hostname: `parkour-test`). In both cases, the directory that holds the repo is `~/parkour2`. This is a Work In Progress. Our current efforts, with lots of safety measures, go like this...
 
-> NOTE: We have two VMs, production (hostname: `parkour`) and a staging environment (hostname: `parkour-test`). In both cases, the directory that holds the repo is `~/parkour2`.
-
-## BREAKING CHANGES!
-
-The upcoming release renamed parkour_app to backend, so the migras.tar.gz file will be broken. TODO: extract to /tmp, rename this subfolder, re-targzip ;)
+> NOTE: It would be wise to start a tmux session ;) don't close any panes, now this is your shell history.
 
 ## Backup
+
+In order to minimize downtime, before shutting the service off, clone the repo somewhere on the host, and run these commands:
 
 ```
 cd parkour2
@@ -16,7 +14,12 @@ docker system prune -a
 date >> ~/last.txt
 docker ps >> ~/last.txt
 git log | head -1 >> ~/last.txt
-make save-media
+make save-media  # will fail, fix up: cp -ruva media/* media_dump/
+```
+
+...and follow-up with `docker compose build` on this newly cloned repo. This way you can cache many container image layers. Once it's done, finish the backup, and turn everything off:
+
+```
 docker exec parkour2-rsnapshot rsnapshot halfy
 make save-postgres tar-old-migras
 docker-compose -f docker-compose.yml -f nginx.yml -f rsnapshot.yml stop
@@ -27,12 +30,10 @@ mv ~/parkour2 ~/pk2_old
 
 ## New Deployment
 
-> **WARNING:** the upcoming release introduced breaking changes with the new location of `./rsnapshot` under `./misc`!! -- need to adjust during next update, once the release is done; and remove this note.
-
 #### Install
 
 ```
-git clone https://github.com/maxplanck-ie/parkour2
+git clone --depth=1 https://github.com/maxplanck-ie/parkour2
 ln -s /parkour/backups ~/parkour2/misc/rsnapshot/backups
 ```
 
@@ -66,7 +67,9 @@ date >> ~/last.txt
 echo -e "SUCCESS\n\n" >> ~/last.txt
 ```
 
-Log into staging VM and run `make import-pgdb dev db`.
+Once all was done, it's a good time to `mv ~/pk2_old/media_dump ~/parkour2/`, so that we can remove the backup the next time we come back to this document and its standard operation procedure.
+
+All good? Then log into staging VM(s) and run `make import-pgdb dev db`. Develop new features, viel spaß 👍🏽 
 
 ## Releasing a new version
 
