@@ -53,8 +53,8 @@ cp ~/pk2_old/misc/*.pem ~/parkour2/misc/
 ```
 make prod clearpy
 docker exec parkour2-django python manage.py check
-ln -s ~/pk2_old/media_dump media_dump
-## make load-media ## apparently wasn't needed. TODO: re-check.
+mv ~/pk2_old/media_dump media_dump  ## remember not to remove it in case of rollback!!
+make load-media ## need to investigate, without it some media files were missing *sigh*
 make db-migras
 ```
 
@@ -66,8 +66,6 @@ docker exec parkour2-rsnapshot rsnapshot halfy
 date >> ~/last.txt
 echo -e "SUCCESS\n\n" >> ~/last.txt
 ```
-
-Once all was done, it's a good time to `mv ~/pk2_old/media_dump ~/parkour2/`, so that we can remove the backup the next time we come back to this document and its standard operation procedure.
 
 All good? Then log into staging VM(s) and run `make import-pgdb dev db`. Develop new features, viel spaß 👍🏽 
 
