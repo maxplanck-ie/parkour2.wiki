@@ -50,12 +50,14 @@ cp ~/pk2_old/misc/*.pem ~/parkour2/misc/
 
 #### Run
 
+> WARNING: The time the app is running without DB, there will be emails coming out as errors (`relation "django_session" does not exist`). To circumvent these, we'd need to take the apply-migrations implicit in the last step (`make db`) and run only this one right away. **Diagnosis and Fix are both to be tested on next iteration**
+
 ```
 make prod clearpy
 docker exec parkour2-django python manage.py check
 mv ~/pk2_old/media_dump media_dump  ## remember not to remove it in case of rollback!!
 make load-media ## need to investigate, without it some media files were missing *sigh*
-make db-migras
+make db  ## or db-migras, depending if there were changes to any models' field
 ```
 
 Done. Check everything looks "normal".
