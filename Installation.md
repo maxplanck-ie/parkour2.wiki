@@ -1,18 +1,18 @@
 ### Pre-requisites
 
-> In a server, you'll need to set passwords safely, configure the reverse proxy, configure TLS certificates in either Caddy or Nginx, add proper DNS records on your domain registrar, preserve data between docker runs, adjust the backup policy (e.g. with a remote/ off-site server), probably provision a mail server, etcetera. The following instructions are only meant to give you a glimpse into the ease of running our Web Application, ignoring all the system administration details. We highly recommend you get in contact to your IT department for a persistent installation. Nonetheless, the steps to get it up and running would be...
+> In a server, you'll need to set passwords safely, configure the reverse proxy, configure TLS certificates in either Caddy or Nginx, add proper DNS records on your domain registrar, preserve data between docker runs, adjust the backup policy (e.g. with a remote/ off-site server), probably provision a mail server, etcetera. The following instructions are only meant to give you a glimpse into the ease of running our Web Application, ignoring all the system administration details. We highly recommend you get in contact to your IT department for a persistent installation. Nonetheless, the steps to get it up and running would be the following, with these software requirements.
 
-To carry out the deployment of this Django application,
-we're using [Docker](https://docs.docker.com/engine/install/) with
-`docker-compose-plugin` (v2), and `docker-buildx-plugin`. Other containerization stacks should work fine too (i.e. rootless containers via podman, apptainer, charliecloud, etc.)
-
-> If you prefer not to use Docker, then you may run this application with a Python virtual environment. Such instructions are provided at [here](https://github.com/maxplanck-ie/parkour2/wiki/Installation-without-docker).
+Our main deployment strategy is using [Docker](https://docs.docker.com/engine/install/) with
+`docker-compose-plugin` (v2), and `docker-buildx-plugin`.
 
 - on Linux, install 'Docker Desktop', and we are all set.
 
 - On MacOS, you should also install "GNU sed" and make it available as `sed` instead of `gsed` (detailed instructions, [here](https://formulae.brew.sh/formula/gnu-sed)).
 
 - On Windows, you should run these commands under [Git Bash](https://git-scm.com/downloads), or [WSL](https://learn.microsoft.com/en-us/windows/wsl/install).
+
+> Other containerization stacks should work fine too (i.e. [rootless containers](https://rootlesscontaine.rs/)). If you prefer not to use Docker; or any other containerization, then you may run this application with a Python virtual environment. Such instructions are provided at [here](https://github.com/maxplanck-ie/parkour2/wiki/Installation-without-docker).
+
 
 ## Steps
 
