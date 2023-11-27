@@ -1,6 +1,10 @@
 ### Pre-requisites
 
-> In a server, you'll need to set passwords safely, configure the reverse proxy, configure TLS certificates in either Caddy or Nginx, add proper DNS records on your domain registrar, preserve data between docker runs, adjust the backup policy (e.g. with a remote/ off-site server), probably provision a mail server, etcetera. The following instructions are only meant to give you a glimpse into the ease of running our Web Application, ignoring all the system administration details. We highly recommend you get in contact to your IT department for a persistent installation. Nonetheless, the steps to get it up and running would be the following, with these software requirements.
+> In a server, you'll need TLS certificates in either Caddy or Nginx (reverse proxies), add proper DNS records on your domain registrar, adjust the backup policy (e.g. with a remote/ off-site server holding snapshots), probably provision a mail server, etcetera.
+
+The following instructions are only meant to give you a glimpse into the ease of running our Web Application, ignoring many system administration details. We highly recommend you get in contact to your IT department for a persistent installation, specially if this is your first time deploying a dynamic web application. Nonetheless, the steps to get it up and running would be the following, with these software requirements.
+
+#### Software requirements
 
 Our main deployment strategy is using [Docker](https://docs.docker.com/engine/install/) with
 `docker-compose-plugin` (v2), and `docker-buildx-plugin`.
