@@ -25,11 +25,11 @@ Our main deployment strategy is using [Docker](https://docs.docker.com/engine/in
 1. Run this command: `make`. Then, you may access the application at: <http://localhost:9980/> (not `127.0.0.1`!). You should see the application asking for user credentials.
 1. Create a 'super' administrative user: `docker compose exec parkour2-django python manage.py createsuperuser`.
 
-Finally, further customize your database according to your needs. Use the cog icon in the top-right corner to access the 'Site Admin' panel. Also, check the corresponding Wiki page: [Loading Initial Data](https://github.com/maxplanck-ie/parkour2/wiki/Initial-data).
+Finally, further customize your database according to your needs. Use the cog icon in the top-right corner to access the 'Site Admin' panel. Also, check the corresponding Wiki Post-Install sub-page: [Loading Initial Data](https://github.com/maxplanck-ie/parkour2/wiki/Initial-data).
 
-**To ease further _DevOps_ tasks, common routines are bundled as rules at a `Makefile`, run `make help` to see the most common. For example, to stop the containers, use `make down`.**
+**To ease common _Development-n-Operations_ tasks, routines are encapsulated as rules in a `Makefile` at the repo root. Run `make help` to see some of the available behaviors.** Check the Wiki Post-Install sub-page: [DevOps](https://github.com/maxplanck-ie/parkour2/wiki/DevOps) for further details.
 
-Finally, review `misc/parkour.env` settings and edit its contents accordingly. This file is re-read on each deployment via docker-compose. _[Make a back-up!](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore)_
+Finally, review `misc/parkour.env` settings and edit its contents accordingly. This file is re-read on each deployment via docker-compose. Check our Wiki's Post-Install sub-page: [Back-up](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore) sooner rather than later ;)
 
 ---
 
