@@ -29,7 +29,7 @@ Finally, further customize your database according to your needs. Use the cog ic
 
 **To ease common _Development-n-Operations_ tasks, routines are encapsulated as rules in a `Makefile` at the repo root. Run `make help` to see some of the available behaviors.** Check the Wiki Post-Install sub-page: [DevOps](https://github.com/maxplanck-ie/parkour2/wiki/DevOps) for further details.
 
-Finally, review `misc/parkour.env` settings and edit its contents accordingly. This file is re-read on each deployment via docker-compose. Check our Wiki's Post-Install sub-page: [Back-up](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore) sooner rather than later ;)
+Finally, review `misc/parkour.env` settings and edit its contents accordingly. This file is re-read on each deployment via docker-compose. Check our Wiki's Post-Install sub-page: [Backups](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore) sooner rather than later ;)
 
 ---
 
