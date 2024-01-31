@@ -82,7 +82,9 @@ docker exec parkour2-django python manage.py check
 
 # new:
 ln -s ~/pk2_old/media_dump ~/parkour2/media_dump  ## testing, instead of the next line. we can't copy, it writes data. moving is faster on linux (inodes). How about this hack? Gotta test on next deployment...
-#~~mv ~/pk2_old/media_dump media_dump  ## remember not to remove it in case of rollback!!~~ this was deprecated, if symlink works is safest.
+# old:
+#~~mv ~/pk2_old/media_dump media_dump  ## remember not to remove it in case of rollback!!~~
+# ^this was deprecated, if symlink works, is safest.
 
 make load-media  ## recycling the docker volume was so much quicker :( anyway, this can be left running in the back
 make prod db-migras  ## assuming there were changes to any models' field, otherwise just `db` would be enough.
