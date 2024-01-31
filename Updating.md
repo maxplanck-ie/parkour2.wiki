@@ -2,7 +2,7 @@ Before anything, don't we need to make a new release with a new version number a
 
 <!-- - [ ] Reset, `load_initial_data`, run `makemigrations`, and update fixtures with `save_initial_data`.-->
 - [ ] Look at [Actions](https://github.com/maxplanck-ie/parkour2/actions), everything should be passing.
-- [ ] Proofread updated `CHANGELOG.md` file contents, adjust release version with current date. Add version number at `backend/common/templates/login.html`, `git push` those changes!
+- [x] Proofread updated `CHANGELOG.md` file contents, adjust release version with current date. Add version number at `backend/common/templates/login.html`, `git push` those changes!
 - [ ] `git tag yy.mm.dd && git push --tags`
 - [ ] Make the release on GitHub
 
