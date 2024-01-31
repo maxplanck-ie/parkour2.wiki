@@ -1,3 +1,15 @@
+Before anything, don't we need to make a new release with a new version number assigned? Remember to...
+
+<!-- - [ ] Add new code, without migrations. Load database, run `makemigrations`. Apply them.-->
+- [ ] Look at [Actions](https://github.com/maxplanck-ie/parkour2/actions), everything should be passing.
+- [ ] Proofread updated `CHANGELOG.md` file contents, adjust release version with current date.
+<!-- - [ ] Reset, `load_initial_data`, run `makemigrations`, and update fixtures with `save_initial_data`.-->
+- [x] Add version number at `backend/common/templates/login.html`
+- [ ] `git tag yy.mm.dd && git push --tags`
+- [ ] Release!
+
+---
+
 We have two VMs, production (hostname: `parkour`) and a staging environment (hostname: `parkour-test`). In both cases, the directory that holds the repo is `~/parkour2`. This is a Work In Progress. Our current efforts, with lots of safety measures, go like this...
 
 > NOTE: It would be wise to start a tmux session! don't close any panes, now this is your shell history. Also, give a heads-up to both Bioinformatics and Sequencing Facility that you're about to do this (Ideally, the time was already scheduled with them.) Make sure that Deepseq will be around in an hour (or less) to see everything is as expected (e.g. pooling that was underway) and no data was lost. It wouldn't hurt to go take some screenshots yourself ;)
@@ -89,12 +101,3 @@ echo -e "SUCCESS\n\n" >> ~/last.txt
 
 All good? Then log into staging VM(s) and run `make import-pgdb dev db`. Develop new features, viel spaß 👍🏽 
 
-## Releasing a new version
-
-<!-- - [ ] Add new code, without migrations. Load database, run `makemigrations`. Apply them.-->
-- [ ] Look at [Actions](https://github.com/maxplanck-ie/parkour2/actions), everything should be passing.
-- [ ] Proofread updated `CHANGELOG.md` file contents, adjust release version with current date.
-<!-- - [ ] Reset, `load_initial_data`, run `makemigrations`, and update fixtures with `save_initial_data`.-->
-- [ ] Add version number at `backend/common/templates/login.html`
-- [ ] `git tag yy.mm.dd && git push --tags`
-- [ ] Release!
