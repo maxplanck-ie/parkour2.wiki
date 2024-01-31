@@ -12,7 +12,7 @@ Before anything, don't we need to make a new release with a new version number a
 
 We have two VMs, production (hostname: `parkour`) and a staging environment (hostname: `parkour-test`). In both cases, the directory that holds the repo is `~/parkour2`. This is a Work In Progress. Our current efforts, with lots of safety measures, go like this...
 
-> NOTE: It would be wise to start a tmux session! don't close any panes, now this is your shell history. Also, give a heads-up to both Bioinformatics and Sequencing Facility that you're about to do this (Ideally, the time was already scheduled with them.) Make sure that Deepseq will be around in an hour (or less) to see everything is as expected (e.g. pooling that was underway) and no data was lost. It wouldn't hurt to go take some screenshots yourself ;)
+> NOTE: It would be wise to start a tmux session! don't close any panes, now this is your shell history. Also, give a heads-up to both Bioinformatics and Sequencing Facility that you're about to do this (Ideally, the time was already scheduled with them.) Make sure that Deepseq will be around in an hour (or less) to see everything is as expected (e.g. pooling that was underway) and no data was lost. It wouldn't hurt to go take some screenshots yourself in those app submodules before proceeding ;)
 
 <!-- TODO: we should have a proper shutdown sequence, so that we give a heads-up to all non-staff users with an active session, like built-in notifications, saying that the service will be off in, say, 1 hour and for, say, 1 hour. So they can finish whatever they wer doing -->
 
