@@ -1,12 +1,11 @@
 🚀 Administration
 ================
 
-- [Installation](https://github.com/maxplanck-ie/parkour2/wiki/Installation)
-- Post-install
+- **[Installation](https://github.com/maxplanck-ie/parkour2/wiki/Installation)**
   - [Loading Initial Data](https://github.com/maxplanck-ie/parkour2/wiki/Initial-data)
   - [Backups](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore)
-  - [DevOps](https://github.com/maxplanck-ie/parkour2/wiki/DevOps)
-- [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating)
+- **[DevOps](https://github.com/maxplanck-ie/parkour2/wiki/DevOps)**
+  - [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating)
 
 <!--  These next two sub-items are deprecated ever since we have a new docker container for the VueJS frontend. IDK if people that asked about it wants to further maintain the pages, they are hidden at least for now -- Adrian (2024.01.31)
 - Installation: [Manually, without Docker](https://github.com/maxplanck-ie/parkour2/wiki/Installation-without-docker)
@@ -34,4 +33,4 @@
 
 * [Contributing](https://github.com/maxplanck-ie/parkour2/wiki/Contributing)
 * Frontend JS framework: [Sencha CMD](https://github.com/maxplanck-ie/parkour2/wiki/Sencha-CMD)
-* [CHANGELOG](https://github.com/maxplanck-ie/parkour2/blob/develop/CHANGELOG.md)
+* **[CHANGELOG](https://github.com/maxplanck-ie/parkour2/blob/develop/CHANGELOG.md)**
