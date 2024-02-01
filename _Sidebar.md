@@ -12,6 +12,13 @@
 - Updating: [Manually, without Docker](https://github.com/maxplanck-ie/parkour2/wiki/Updating-without-docker)
 -->
 
+⌨️ For Developers
+-----------------
+
+* **[CHANGELOG](https://github.com/maxplanck-ie/parkour2/blob/develop/CHANGELOG.md)**
+* [Contributing](https://github.com/maxplanck-ie/parkour2/wiki/Contributing)
+  * Frontend JS framework: [Sencha CMD](https://github.com/maxplanck-ie/parkour2/wiki/Sencha-CMD)
+
 📕 User Manual
 =============
 
@@ -27,10 +34,3 @@
 1. [Statistics](https://github.com/maxplanck-ie/parkour2/wiki/Statistics)
 1. [Invoicing](https://github.com/maxplanck-ie/parkour2/wiki/Invoicing)
 1. [Metadata Export](https://github.com/maxplanck-ie/parkour2/wiki/Metadata_Export)
-
-⌨️ For Developers
-=================
-
-* [Contributing](https://github.com/maxplanck-ie/parkour2/wiki/Contributing)
-* Frontend JS framework: [Sencha CMD](https://github.com/maxplanck-ie/parkour2/wiki/Sencha-CMD)
-* **[CHANGELOG](https://github.com/maxplanck-ie/parkour2/blob/develop/CHANGELOG.md)**
