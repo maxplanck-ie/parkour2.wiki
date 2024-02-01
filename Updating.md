@@ -38,8 +38,10 @@ rm -rf ~/pk2_old  # if you had exported media it will be slow, continue in a new
 date >> ~/last.txt
 docker ps >> ~/last.txt
 git log | head -1 >> ~/last.txt
-make save-media
+make save-media  ## this will take quite some time
 ```
+
+<!-- TODO: in the past, instead of having media_dump copied over out and inside container(s), we had done nothing. Thus, we were reutilizing the docker volumes between parkour2 versions. Somehow, this failed for some file attachments that were lost. It could be the case that it was related to a hectic updating process that happened before the current version of these refined instructions. I never fully understood if that was the case, and I didn't dare to risk missing files on production deployment (to be fair, they weren't lost, we retrieved them from the rsnapshots.) One alternative, would be skip the save-media here, and instead of load-media, let the docker volumes recycle (this is actually happening anyway, oh! we could see in them at this point..) (anyway, I was saying..), and rebuild the media library from the rsnapshots like we did once manually when the issue of missing file attachments was reported. Also, that report came by chance, it was just a comment that an end-user told Ward. The thing is that parkour would not let people download the files, but instead of giving a 404 it would fail silently... so, we should also look into having a proper 'report issues' link somewhere that would allow users send email to settings.ADMIN_EMAIL -->
 
 Once it's done, turn everything off:
 
@@ -78,15 +80,9 @@ cp ~/pk2_old/misc/*.pem ~/parkour2/misc/
 ```
 make prod clearpy apply-migrations
 docker exec parkour2-django python manage.py check
-
-# new:
-ln -s ~/pk2_old/media_dump ~/parkour2/media_dump  ## testing, instead of the next line. we can't copy, it writes data. moving is faster on linux (inodes). How about this hack? Gotta test on next deployment...
-# old:
-#~~mv ~/pk2_old/media_dump media_dump  ## remember not to remove it in case of rollback!!~~
-# ^this was deprecated, if symlink works, is safest.
-
-make load-media  ## recycling the docker volume was so much quicker :( anyway, this can be left running in the back
+ln -s ~/pk2_old/media_dump ~/parkour2/media_dump
 make prod db-migras  ## assuming there were changes to any models' field, otherwise just `db` would be enough.
+make load-media  ## this can be left running in the back
 ```
 
 Done. Check that everything looks "normal".
