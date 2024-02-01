@@ -2,13 +2,16 @@
 ================
 
 - [Installation](https://github.com/maxplanck-ie/parkour2/wiki/Installation)
-  - [Manually, without Docker](https://github.com/maxplanck-ie/parkour2/wiki/Installation-without-docker)
 - Post-install
   - [Loading Initial Data](https://github.com/maxplanck-ie/parkour2/wiki/Initial-data)
   - [Backups](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore)
   - [DevOps](https://github.com/maxplanck-ie/parkour2/wiki/DevOps)
 - [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating)
-  - [Manually, without Docker](https://github.com/maxplanck-ie/parkour2/wiki/Updating-without-docker)
+
+<!--  These next two sub-items are deprecated ever since we have a new docker container for the VueJS frontend. IDK if people that asked about it wants to further maintain the pages, they are hidden at least for now -- Adrian (2024.01.31)
+- Installation: [Manually, without Docker](https://github.com/maxplanck-ie/parkour2/wiki/Installation-without-docker)
+- Updating: [Manually, without Docker](https://github.com/maxplanck-ie/parkour2/wiki/Updating-without-docker)
+-->
 
 📕 User Manual
 =============
