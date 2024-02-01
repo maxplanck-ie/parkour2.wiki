@@ -11,7 +11,7 @@
 - Updating: [Manually, without Docker](https://github.com/maxplanck-ie/parkour2/wiki/Updating-without-docker)
 -->
 
-### ⌨️ For Developers
+### ⌨️ Development
 
 * **[CHANGELOG](https://github.com/maxplanck-ie/parkour2/blob/develop/CHANGELOG.md)**
 * [Contributing](https://github.com/maxplanck-ie/parkour2/wiki/Contributing)
