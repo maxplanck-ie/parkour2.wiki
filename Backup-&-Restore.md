@@ -1,4 +1,4 @@
-Essentially, all data is on two docker volumes: `parkour2_pgdb` and `parkour2_media`. The rsnapshot container saves incremential backups into `./rsnapshot/backups/`. If you were to use a different location, we recommend you just create a symbolic link with this path as destiny and your chosen location as source.
+Essentially, all data is on two docker volumes: `parkour2_pgdb` and `parkour2_media`. The rsnapshot container saves incremential backups into `./rsnapshot/backups/`. [You should make yourself familiar with this software](https://rsnapshot.org/rsnapshot/docs/docbook/rest.html#how-it-works). If you were to use a different location, we recommend you just create a symbolic link with this path as destiny and your chosen location as source.
 
 **It's up to you to manually back up the relevant files,** and have off-site copies. Aside from the whole Django project (e.g. `parkour2/` repo clone), these files are critical (and not tracked by git!)
 
