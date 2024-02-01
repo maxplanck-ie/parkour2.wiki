@@ -25,7 +25,6 @@ mkdir -p upgrade
 cd upgrade                                                                                            
 git clone --depth=1 https://github.com/maxplanck-ie/parkour2
 cd parkour2
-docker system prune -a
 docker compose build
 ```
 
@@ -97,6 +96,7 @@ make save-postgres tar-old-migras
 docker exec parkour2-rsnapshot rsnapshot halfy  ## only run this if load-media has finished!
 date >> ~/last.txt
 echo -e "SUCCESS\n\n" >> ~/last.txt
+docker system prune -a
 ```
 
 All good? Then log into staging VM(s) and run `make import-pgdb dev db`. Develop new features, viel spaß 👍🏽 
