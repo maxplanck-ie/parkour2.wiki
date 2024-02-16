@@ -34,3 +34,6 @@
 1. Confirm the database you're about to load is the desired one: `file misc/latest.sqldump`.
 1. Restart everything `make prod load-backup`.
 1. See that parkour2-rsnapshot container is running, create one snapshot: `docker exec parkour2-rsnapshot rsnapshot halfy`.
+
+
+<!-- TODO: new title here. Or should we have a new page? explaining the push/ pull functionality as it's implemented in dissectBCL or NPR? also, have a look at Nicola's version here https://github.com/imbforge/parkour2/blob/imb-develop/backend/extra/pushParkourStats/pushParkourStats.py -->
