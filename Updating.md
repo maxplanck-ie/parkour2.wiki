@@ -71,7 +71,7 @@ ln -s /parkour/backups ~/parkour2/misc/rsnapshot/backups
 #### Configuration
 
 ```
-cp ~/pk2_old/misc/parkour.env ~/parkour2/misc/
+cp ~/pk2_old/misc/parkour.env.ignore ~/parkour2/misc/
 cp ~/pk2_old/misc/migras.tar.gz ~/parkour2/misc/
 cp -av ~/pk2_old/misc/*.sqldump ~/parkour2/misc/
 cp ~/pk2_old/misc/*.pem ~/parkour2/misc/
