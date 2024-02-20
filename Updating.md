@@ -80,6 +80,7 @@ cp ~/pk2_old/misc/*.pem ~/parkour2/misc/
 #### Run
 
 ```
+sync
 make prod clearpy apply-migrations
 docker exec parkour2-django python manage.py check
 ln -s ~/pk2_old/media_dump ~/parkour2/media_dump
