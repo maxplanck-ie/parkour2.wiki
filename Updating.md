@@ -43,7 +43,7 @@ make save-media  ## this will take quite some time
 
 <!-- TODO: in the past, instead of having media_dump copied over out and inside container(s), we had done nothing. Thus, we were reutilizing the docker volumes between parkour2 versions. Somehow, this failed for some file attachments that were lost. It could be the case that it was related to a hectic updating process that happened before the current version of these refined instructions. I never fully understood if that was the case, and I didn't dare to risk missing files on production deployment (to be fair, they weren't lost, we retrieved them from the rsnapshots.) One alternative, would be skip the save-media here, and instead of load-media, let the docker volumes recycle (this is actually happening anyway, oh! we could see in them at this point..) (anyway, I was saying..), and rebuild the media library from the rsnapshots like we did once manually when the issue of missing file attachments was reported. Also, that report came by chance, it was just a comment that an end-user told Ward. The thing is that parkour would not let people download the files, but instead of giving a 404 it would fail silently... so, we should also look into having a proper 'report issues' link somewhere that would allow users send email to settings.ADMIN_EMAIL -->
 
-Once it's done, turn everything off:
+Once that it's done, turn everything off:
 
 ```
 docker exec parkour2-rsnapshot rsnapshot halfy
@@ -54,6 +54,8 @@ mv ~/parkour2 ~/pk2_old
 ```
 
 The `~/pk2_old` folder is for quick and easy restoration, you will simply need to come back to this folder, rename it, and run the `make` commands to re-deploy the service with the proper backup data that is in place.
+
+Obviously, only move to the next section after the `docker compose build` has finished.
 
 ## New Deployment
 
