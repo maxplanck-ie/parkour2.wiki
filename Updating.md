@@ -85,16 +85,20 @@ cd ~/parkour2
 make prod clearpy apply-migrations
 docker exec parkour2-django python manage.py check
 ln -s ~/pk2_old/media_dump ~/parkour2/media_dump
+make load-media
 ```
+
+Database was not loaded yet. No user is able to log in for now.
 
 #### Go!
 
+Re-deploy everything, and re-use docker volume for loaded media files. Here we are now assuming there were changes to any models' field, otherwise just `db` would be enough.
+
 ```
-make prod db-migras  ## assuming there were changes to any models' field, otherwise just `db` would be enough.
-make load-media  ## this can be left running in the back
+make prod db-migras
 ```
 
-Done. Check that everything looks "normal".
+Done. Check that everything looks "normal" (e.g. compare to screenshots from Library Preparation, Index Generator, Pooling, Load Flowcells, etc.)
 
 ```
 make save-postgres tar-old-migras
@@ -102,6 +106,8 @@ docker exec parkour2-rsnapshot rsnapshot halfy  ## only run this if load-media h
 date >> ~/last.txt
 echo -e "SUCCESS\n\n" >> ~/last.txt
 docker system prune -a
+rm ~/parkour2/media_dump  ## clear symlink
+mv ~/pk2_old/media_dump ~/parkour2/  ## move things over (Optional)
 ```
 
 All good? Then log into staging VM(s) and run `make import-pgdb dev db`. Develop new features, viel spaß 👍🏽 
