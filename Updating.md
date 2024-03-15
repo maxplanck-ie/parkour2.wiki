@@ -77,13 +77,19 @@ cp -av ~/pk2_old/misc/*.sqldump ~/parkour2/misc/
 cp ~/pk2_old/misc/*.pem ~/parkour2/misc/
 ```
 
-#### Run
+**Ready, set...**
 
 ```
 sync
+cd ~/parkour2
 make prod clearpy apply-migrations
 docker exec parkour2-django python manage.py check
 ln -s ~/pk2_old/media_dump ~/parkour2/media_dump
+```
+
+#### Go!
+
+```
 make prod db-migras  ## assuming there were changes to any models' field, otherwise just `db` would be enough.
 make load-media  ## this can be left running in the back
 ```
