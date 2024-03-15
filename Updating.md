@@ -20,9 +20,8 @@ In order to minimize downtime, we can build the new images while going through t
 
 ```
 # build the new images
-cd ~
-mkdir -p upgrade
-cd upgrade                                                                                            
+mkdir -p ~/upgrade
+cd ~/upgrade                                                                                            
 git clone --depth=1 https://github.com/maxplanck-ie/parkour2
 cd parkour2
 docker compose build
@@ -32,13 +31,12 @@ Leave that running. On another shell, then:
 
 ```
 # backup process per se
-cd ~/parkour2
-make sweep
+make --directory ~/parkour2 sweep
 rm -rf ~/pk2_old  # if you had exported media it will be slow, continue in a new shell
 date >> ~/last.txt
 docker ps >> ~/last.txt
-git log | head -1 >> ~/last.txt
-make save-media  ## this will take quite some time
+git --C ~/parkour2 log | head -1 >> ~/last.txt
+make --directory ~/parkour2 save-media  ## this will take quite some time
 ```
 
 <!-- TODO: in the past, instead of having media_dump copied over out and inside container(s), we had done nothing. Thus, we were reutilizing the docker volumes between parkour2 versions. Somehow, this failed for some file attachments that were lost. It could be the case that it was related to a hectic updating process that happened before the current version of these refined instructions. I never fully understood if that was the case, and I didn't dare to risk missing files on production deployment (to be fair, they weren't lost, we retrieved them from the rsnapshots.) One alternative, would be skip the save-media here, and instead of load-media, let the docker volumes recycle (this is actually happening anyway, oh! we could see in them at this point..) (anyway, I was saying..), and rebuild the media library from the rsnapshots like we did once manually when the issue of missing file attachments was reported. Also, that report came by chance, it was just a comment that an end-user told Ward. The thing is that parkour would not let people download the files, but instead of giving a 404 it would fail silently... so, we should also look into having a proper 'report issues' link somewhere that would allow users send email to settings.ADMIN_EMAIL -->
@@ -47,9 +45,9 @@ Once that it's done, turn everything off:
 
 ```
 docker exec parkour2-rsnapshot rsnapshot halfy
-make save-postgres tar-old-migras
-docker-compose -f docker-compose.yml -f nginx.yml -f rsnapshot.yml stop
-make clean
+make --directory ~/parkour2 save-postgres tar-old-migras
+cd ~/parkour2; docker-compose -f docker-compose.yml -f nginx.yml -f rsnapshot.yml stop
+make --directory ~/parkour2 clean
 mv ~/parkour2 ~/pk2_old
 ```
 
@@ -81,11 +79,10 @@ cp ~/pk2_old/misc/*.pem ~/parkour2/misc/
 
 ```
 sync
-cd ~/parkour2
-make prod clearpy apply-migrations
+make --directory ~/parkour2 prod clearpy apply-migrations
 docker exec parkour2-django python manage.py check
 ln -s ~/pk2_old/media_dump ~/parkour2/media_dump
-make load-media
+make --directory ~/parkour2 load-media
 ```
 
 Database was not loaded yet. No user is able to log in for now.
@@ -95,17 +92,17 @@ Database was not loaded yet. No user is able to log in for now.
 Re-deploy everything, and re-use docker volume for loaded media files. Here we are now assuming there were changes to any models' field, otherwise just `db` would be enough.
 
 ```
-make prod db-migras
+make --directory ~/parkour2 prod db-migras
 ```
 
 Done. Check that everything looks "normal" (e.g. compare to screenshots from Library Preparation, Index Generator, Pooling, Load Flowcells, etc.)
 
 ```
-make save-postgres tar-old-migras
+make --directory ~/parkour2 save-postgres tar-old-migras
 docker exec parkour2-rsnapshot rsnapshot halfy  ## only run this if load-media has finished!
 date >> ~/last.txt
 echo -e "SUCCESS\n\n" >> ~/last.txt
-docker system prune -a
+docker system prune -a -f
 rm ~/parkour2/media_dump  ## clear symlink
 mv ~/pk2_old/media_dump ~/parkour2/  ## move things over (Optional)
 ```
