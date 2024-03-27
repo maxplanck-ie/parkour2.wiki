@@ -16,7 +16,7 @@ We have two VMs, production (hostname: `parkour`) and a staging environment (hos
 
 Give a heads-up to both Bioinformatics and Sequencing Facility that you're about to do this (Ideally, the time was already scheduled with them.)
 
-Check that the VM has enough storage, `df -h`.
+Check that the VM has enough storage, `df -h`, it should be able to accommodate ~2 copies of your `media_dump`.
 
 In order to minimize downtime, we can build the new images while going through the backup process:
 
