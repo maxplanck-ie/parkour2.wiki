@@ -10,11 +10,11 @@ Before anything, don't we need to make a new release with a new version number a
 
 We have two VMs, production (hostname: `parkour`) and a staging environment (hostname: `parkour-test`). In both cases, the directory that holds the repo is `~/parkour2`. This is a Work In Progress. Our current efforts, with lots of safety measures, go like this...
 
-> NOTE: It would be wise to start a tmux session! don't close any panes, now this is your shell history. Also, give a heads-up to both Bioinformatics and Sequencing Facility that you're about to do this (Ideally, the time was already scheduled with them.) Make sure that Deepseq will be around in an hour (or less) to see everything is as expected (e.g. pooling that was underway) and no data was lost. It wouldn't hurt to go take some screenshots yourself in those app submodules before proceeding ;)
-
 <!-- TODO: we should have a proper shutdown sequence, so that we give a heads-up to all non-staff users with an active session, like built-in notifications, saying that the service will be off in, say, 1 hour and for, say, 1 hour. So they can finish whatever they wer doing -->
 
 ## Backup
+
+Give a heads-up to both Bioinformatics and Sequencing Facility that you're about to do this (Ideally, the time was already scheduled with them.)
 
 In order to minimize downtime, we can build the new images while going through the backup process:
 
@@ -40,6 +40,8 @@ make --directory ~/parkour2 save-media  ## this will take quite some time
 ```
 
 <!-- TODO: in the past, instead of having media_dump copied over out and inside container(s), we had done nothing. Thus, we were reutilizing the docker volumes between parkour2 versions. Somehow, this failed for some file attachments that were lost. It could be the case that it was related to a hectic updating process that happened before the current version of these refined instructions. I never fully understood if that was the case, and I didn't dare to risk missing files on production deployment (to be fair, they weren't lost, we retrieved them from the rsnapshots.) One alternative, would be skip the save-media here, and instead of load-media, let the docker volumes recycle (this is actually happening anyway, oh! we could see in them at this point..) (anyway, I was saying..), and rebuild the media library from the rsnapshots like we did once manually when the issue of missing file attachments was reported. Also, that report came by chance, it was just a comment that an end-user told Ward. The thing is that parkour would not let people download the files, but instead of giving a 404 it would fail silently... so, we should also look into having a proper 'report issues' link somewhere that would allow users send email to settings.ADMIN_EMAIL -->
+
+Go take some screenshots yourself in all the app submodules before proceeding. Later, we can check that everything looks same as it was.
 
 Once that it's done, turn everything off:
 
