@@ -126,8 +126,14 @@ rm ~/parkour2/media_dump  ## clear symlink
 mv ~/pk2_old/media_dump ~/parkour2/  ## move things over!
 ```
 
-All good? Then log into staging VM(s) and run `make import-pgdb dev db`. Develop new features, viel spaß 👍🏽 
+All good? Then log into staging VM(s) and run `git switch -; make import-pgdb dev db`.
+
+## The End
 
 One last thing, though:
 
 - [ ] Edit the Pre-release on GitHub and make it the actual Latest release.
+
+---
+
+Develop new features, viel spaß 👍🏽 
