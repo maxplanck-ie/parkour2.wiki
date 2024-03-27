@@ -4,7 +4,7 @@ Before anything, don't we need to make a new release with a new version number a
 - [ ] Look at [Actions](https://github.com/maxplanck-ie/parkour2/actions), everything should be passing.
 - [x] Proofread updated `CHANGELOG.md` file contents, adjust release version with current date. Add version number at `backend/common/templates/login.html`, `add, commit, and push` those changes!
 - [ ] `git tag yy.mm.dd && git push --tags`
-- [ ] Make the release on GitHub
+- [ ] Make a pre-release on GitHub
 
 ---
 
@@ -15,6 +15,8 @@ We have two VMs, production (hostname: `parkour`) and a staging environment (hos
 ## Backup
 
 Give a heads-up to both Bioinformatics and Sequencing Facility that you're about to do this (Ideally, the time was already scheduled with them.)
+
+Check that the VM has enough storage, `df -h`.
 
 In order to minimize downtime, we can build the new images while going through the backup process:
 
@@ -35,15 +37,23 @@ make --directory ~/parkour2 sweep
 rm -rf ~/pk2_old  # if you had exported media it will be slow, continue in a new shell
 date >> ~/last.txt
 docker ps >> ~/last.txt
-git --C ~/parkour2 log | head -1 >> ~/last.txt
+git -C ~/parkour2 log | head -1 >> ~/last.txt
 make --directory ~/parkour2 save-media  ## this will take quite some time
 ```
 
-<!-- TODO: in the past, instead of having media_dump copied over out and inside container(s), we had done nothing. Thus, we were reutilizing the docker volumes between parkour2 versions. Somehow, this failed for some file attachments that were lost. It could be the case that it was related to a hectic updating process that happened before the current version of these refined instructions. I never fully understood if that was the case, and I didn't dare to risk missing files on production deployment (to be fair, they weren't lost, we retrieved them from the rsnapshots.) One alternative, would be skip the save-media here, and instead of load-media, let the docker volumes recycle (this is actually happening anyway, oh! we could see in them at this point..) (anyway, I was saying..), and rebuild the media library from the rsnapshots like we did once manually when the issue of missing file attachments was reported. Also, that report came by chance, it was just a comment that an end-user told Ward. The thing is that parkour would not let people download the files, but instead of giving a 404 it would fail silently... so, we should also look into having a proper 'report issues' link somewhere that would allow users send email to settings.ADMIN_EMAIL -->
+Meanwhile, go into your development/ staging VM (e.g. `parkour-test`) and start the app that's a mirror (code and data) of production:
 
-Go take some screenshots yourself in all the app submodules before proceeding. Later, we can check that everything looks same as it was.
+```
+#ssh root@parkour-test
+make clean down import-pgdb
+git checkout yy.mm.dd
+make dev db
+#exit
+```
 
-Once that it's done, turn everything off:
+Open this app in a browser tab, navigate submodules (Library Preparation, Index Generator, Pooling, Load Flowcells, etc.); and confirm that all numbers look the same as production. We'll come back to this mirror to check everything is good, once we finish the whole process...
+
+Finally, turn everything off:
 
 ```
 docker exec parkour2-rsnapshot rsnapshot halfy
@@ -75,19 +85,22 @@ cp ~/pk2_old/misc/parkour.env.ignore ~/parkour2/misc/
 cp ~/pk2_old/misc/migras.tar.gz ~/parkour2/misc/
 cp -av ~/pk2_old/misc/*.sqldump ~/parkour2/misc/
 cp ~/pk2_old/misc/*.pem ~/parkour2/misc/
+sync
 ```
 
 **Ready, set...**
 
 ```
-sync
 make --directory ~/parkour2 prod clearpy apply-migrations
+```
+
+Database was not loaded yet. No user is able to log in for now. Then,
+
+```
 docker exec parkour2-django python manage.py check
 ln -s ~/pk2_old/media_dump ~/parkour2/media_dump
 make --directory ~/parkour2 load-media
 ```
-
-Database was not loaded yet. No user is able to log in for now.
 
 #### Go!
 
@@ -97,7 +110,11 @@ Re-deploy everything, and re-use docker volume for loaded media files. Here we a
 make --directory ~/parkour2 prod db-migras
 ```
 
-Done. Check that everything looks "normal" (e.g. compare to screenshots from Library Preparation, Index Generator, Pooling, Load Flowcells, etc.)
+**Done? Not so fast...**
+
+- Check that everything looks "normal" _(e.g. compare to our `parkour-test` mirror.)_
+
+Now...
 
 ```
 make --directory ~/parkour2 save-postgres tar-old-migras
@@ -106,8 +123,11 @@ date >> ~/last.txt
 echo -e "SUCCESS\n\n" >> ~/last.txt
 docker system prune -a -f
 rm ~/parkour2/media_dump  ## clear symlink
-mv ~/pk2_old/media_dump ~/parkour2/  ## move things over (Optional)
+mv ~/pk2_old/media_dump ~/parkour2/  ## move things over!
 ```
 
 All good? Then log into staging VM(s) and run `make import-pgdb dev db`. Develop new features, viel spaß 👍🏽 
 
+One last thing, though:
+
+- [ ] Edit the Pre-release on GitHub and make it the actual Latest release.
