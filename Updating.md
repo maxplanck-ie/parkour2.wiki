@@ -46,7 +46,7 @@ echo OK
 Meanwhile, go into your development/ staging VM (e.g. `parkour-test`) and start the app that's a mirror (code and data) of production:
 
 ```
-#ssh root@parkour-test && git pull && make clean down import-pgdb dev db
+#ssh root@parkour-test && git pull && make clean down import-pgdb dev db-migras
 ```
 
 Open this app in a browser tab, navigate submodules (Library Preparation, Index Generator, Pooling, Load Flowcells, etc.); and confirm that all numbers look the same as production. We'll come back to this mirror to check everything is good, once we finish the whole process...
