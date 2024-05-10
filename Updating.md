@@ -2,7 +2,7 @@ Before anything, don't we need to make a new release with a new version number a
 
 <!-- - [ ] Reset, `load_initial_data`, run `makemigrations`, and update fixtures with `save_initial_data`.-->
 - [ ] Look at [Actions](https://github.com/maxplanck-ie/parkour2/actions), everything should be passing.
-- [x] Proofread updated `CHANGELOG.md` file contents, adjust release version with current date. Add version number at `backend/common/templates/login.html`, `add, commit, and push` those changes!
+- [x] Proofread [updated `CHANGELOG.md` file contents](https://github.com/maxplanck-ie/parkour2/blob/develop/CHANGELOG.md), adjust release version with current date. Add version number at `backend/common/templates/login.html`, `add, commit, and push` those changes!
 - [ ] `git tag yy.mm.dd && git push --tags`
 - [ ] Make a pre-release on GitHub
 
@@ -27,6 +27,7 @@ cd ~/upgrade
 git clone --depth=1 https://github.com/maxplanck-ie/parkour2
 cd parkour2
 docker compose build
+echo OK
 ```
 
 Leave that running. On another shell, then:
@@ -39,16 +40,13 @@ date >> ~/last.txt
 docker ps >> ~/last.txt
 git -C ~/parkour2 log | head -1 >> ~/last.txt
 make --directory ~/parkour2 save-media  ## this will take quite some time
+echo OK
 ```
 
 Meanwhile, go into your development/ staging VM (e.g. `parkour-test`) and start the app that's a mirror (code and data) of production:
 
 ```
-#ssh root@parkour-test
-make clean down import-pgdb
-git checkout yy.mm.dd
-make dev db
-#exit
+#ssh root@parkour-test && git pull && make clean down import-pgdb dev db
 ```
 
 Open this app in a browser tab, navigate submodules (Library Preparation, Index Generator, Pooling, Load Flowcells, etc.); and confirm that all numbers look the same as production. We'll come back to this mirror to check everything is good, once we finish the whole process...
@@ -58,12 +56,12 @@ Finally, turn everything off:
 ```
 docker exec parkour2-rsnapshot rsnapshot halfy
 make --directory ~/parkour2 save-postgres tar-old-migras
-cd ~/parkour2; docker-compose -f docker-compose.yml -f nginx.yml -f rsnapshot.yml stop
+cd ~/parkour2; docker-compose -f docker-compose.yml -f nginx.yml -f rsnapshot.yml stop; cd -
 make --directory ~/parkour2 clean
 mv ~/parkour2 ~/pk2_old
 ```
 
-The `~/pk2_old` folder is for quick and easy restoration, you will simply need to come back to this folder, rename it, and run the `make` commands to re-deploy the service with the proper backup data that is in place.
+The `~/pk2_old` folder is for quick and easy restoration, you will simply need to come back to this folder, rename it, and run the corresponding `make` commands to re-deploy the service with the proper backup data that's in place.
 
 Obviously, only move to the next section after the `docker compose build` has finished.
 
@@ -94,7 +92,7 @@ sync
 make --directory ~/parkour2 prod clearpy apply-migrations
 ```
 
-Database was not loaded yet. No user is able to log in for now. Then,
+Database was not loaded yet. No user is able to log in for now. Meanwhile, load the media files (slow process, again...)
 
 ```
 docker exec parkour2-django python manage.py check
