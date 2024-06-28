@@ -13,9 +13,9 @@ We have two VMs, production (hostname: `parkour`) and a staging environment (hos
 
 Give a heads-up to both Bioinformatics and Sequencing Facility that you're about to do this (Ideally, the time was already scheduled with them.)
 
-Check that the VM has enough storage, `df -h`, it should be able to accommodate two copies of your `media_dump` (e.g. 10 GiB).
+> **ACTION**: Check that the VM has enough storage, `df -h`, it should be able to accommodate two copies of your `media_dump` (e.g. 10 GiB).
 
-In order to minimize downtime, we can build the new images while going through the backup process. So, ssh into production VM and run these:
+In order to minimize downtime, we can build the new images while going through the backup process. So, `ssh` into production VM and run:
 
 ```
 # build the new images
@@ -96,7 +96,7 @@ make --directory ~/parkour2 prod db-migras
 #OK
 ```
 
-In that last Make command database is not loaded initially, we apply migrations first as a safety measure. No user is able to log in for now. After this part runs without issues, we do the actual deployment with database. Users are able to log in now, and start adding new data.
+In that second-to-last `Make` command, the database is not loaded, and we apply migrations first as a safety check. No user is able to log in for now. After this part runs without issues, we do the actual deployment with database. Users are able to log in now, and start adding new data.
 
 In the last command, we are now assuming there were changes to any models' field, otherwise just `db` would be enough instead of `db-migras`.
 
@@ -108,7 +108,7 @@ make --directory ~/parkour2 load-media
 #OK
 ```
 
-In the meantime, check that everything looks "normal" _(e.g. compare to our `parkour-test` mirror.)_ Once everything checks, we're ready to move forward with...
+> **ACTION**: In the meantime, check that everything looks "normal" _(e.g. compare to our `parkour-test` mirror.)_ Once everything checks, we're ready to move forward.
 
 ```
 make --directory ~/parkour2 save-postgres tar-old-migras
@@ -118,6 +118,7 @@ echo -e "SUCCESS\n\n" >> ~/last.txt
 docker system prune -a -f
 rm ~/parkour2/media_dump  ## clear symlink
 mv ~/pk2_old/media_dump ~/parkour2/  ## move things over!
+#OK
 ```
 
 
