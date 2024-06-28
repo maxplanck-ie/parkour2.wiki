@@ -71,7 +71,7 @@ The `~/pk2_old` folder is for quick and easy restoration, you will simply need t
 
 ## New Deployment
 
-> **WARNING:** only move to the next section after the `docker compose build` has finished.
+> **WARNING:** only move to this section after the `docker compose build` has finished.
 
 #### Install
 
