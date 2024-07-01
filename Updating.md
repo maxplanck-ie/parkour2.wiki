@@ -127,6 +127,7 @@ mv ~/pk2_old/media_dump ~/parkour2/  ## move things over!
 One last thing, though:
 
 - [ ] Edit the Pre-release on GitHub, switch the checkboxes at bottom and make it the actual Latest release.
+- [ ] If there were changes to models. On parkour-test, `make update-fixtures`. Stage and commit anything needed (skip formatting differences if they arise, like the JSON values that are lists spanning multiple lines...) **WARNING:** `librarypreparation.json` had some fields reset to `null` the last time. Was that a bug? I deliberately didn't commit that, only the new field that was added to our model was reflected in the JSON.
 
 ---
 
