@@ -1,6 +1,6 @@
 ### As early as possible
 
-This should be done the previous day(s).
+Preferably, this should be done on the previous day(s).
 
 - [ ] Give a heads-up to both Bioinformatics and Sequencing Facility that you're about to do this.
 - [ ] Run the `build the new images` section below (first code block under 'Backup'), and/ or set a cronjob.
