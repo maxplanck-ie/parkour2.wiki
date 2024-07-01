@@ -5,7 +5,8 @@ This should be done the previous day(s).
 - [ ] Give a heads-up to both Bioinformatics and Sequencing Facility that you're about to do this.
 - [ ] Run the `build the new images` section below (first code block under 'Backup'), and/ or set a cronjob.
 - [ ] Check that the VM has enough storage, `df -h`, it should be able to accommodate two copies of your `media_dump` (e.g. 10 GiB).
-- [ ] If there were changes to models. On parkour-test, `make update-fixtures`. Stage and commit anything needed (skip formatting differences if they arise, like the JSON values that are lists spanning multiple lines...) **WARNING:** `librarypreparation.json` had some fields reset to `null` the last time. Was that a bug? I deliberately didn't commit that, only the new field that was added to our model was reflected in the JSON.
+- [ ] If there were changes to models. On parkour-test, `make update-fixtures`. Then, stage and commit anything needed (skip formatting differences if they arise, like the JSON values that are lists spanning multiple lines...)
+  - **WARNING:** `librarypreparation.json` had some fields reset to `null` the last time. Was that a bug? I deliberately didn't commit that, only the new field that was added to our model was reflected in the JSON.
 
 ### Before moving forward
 
