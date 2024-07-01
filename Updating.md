@@ -1,4 +1,15 @@
-Before anything, don't we need to make a new release with a new version number assigned? Remember to...
+### As early as possible
+
+This should be done the previous day(s).
+
+- [ ] Give a heads-up to both Bioinformatics and Sequencing Facility that you're about to do this.
+- [ ] Run the `build the new images` section below (first code block under 'Backup'), and/ or set a cronjob.
+- [ ] Check that the VM has enough storage, `df -h`, it should be able to accommodate two copies of your `media_dump` (e.g. 10 GiB).
+- [ ] If there were changes to models. On parkour-test, `make update-fixtures`. Stage and commit anything needed (skip formatting differences if they arise, like the JSON values that are lists spanning multiple lines...) **WARNING:** `librarypreparation.json` had some fields reset to `null` the last time. Was that a bug? I deliberately didn't commit that, only the new field that was added to our model was reflected in the JSON.
+
+### Before moving forward
+
+We need to make a new release with a new version number assigned:
 
 - [ ] Look at [Actions](https://github.com/maxplanck-ie/parkour2/actions), everything should be passing.
 - [x] Proofread [updated `CHANGELOG.md` file contents](https://github.com/maxplanck-ie/parkour2/blob/develop/CHANGELOG.md), adjust release version with current date. Add version number at `backend/common/templates/login.html`, `add, commit, and push` those changes!
@@ -10,10 +21,6 @@ Before anything, don't we need to make a new release with a new version number a
 We have two VMs, production (hostname: `parkour`) and a staging environment (hostname: `parkour-test`). In both cases, the directory that holds the repo is `~/parkour2`. This is a Work In Progress. Our current efforts, with lots of safety measures, go like this...
 
 ## Backup
-
-Give a heads-up to both Bioinformatics and Sequencing Facility that you're about to do this (Ideally, the time was already scheduled with them.)
-
-> **ACTION**: Check that the VM has enough storage, `df -h`, it should be able to accommodate two copies of your `media_dump` (e.g. 10 GiB).
 
 In order to minimize downtime, we can build the new images while going through the backup process. So, `ssh` into production VM and run:
 
@@ -27,7 +34,7 @@ docker compose build
 #OK
 ```
 
-Leave that running. On another shell, ssh into production again, and then:
+Leave that running. On another shell, `ssh` into production again, and then:
 
 ```
 # backup process per se
@@ -127,7 +134,6 @@ mv ~/pk2_old/media_dump ~/parkour2/  ## move things over!
 One last thing, though:
 
 - [ ] Edit the Pre-release on GitHub, switch the checkboxes at bottom and make it the actual Latest release.
-- [ ] If there were changes to models. On parkour-test, `make update-fixtures`. Stage and commit anything needed (skip formatting differences if they arise, like the JSON values that are lists spanning multiple lines...) **WARNING:** `librarypreparation.json` had some fields reset to `null` the last time. Was that a bug? I deliberately didn't commit that, only the new field that was added to our model was reflected in the JSON.
 
 ---
 
