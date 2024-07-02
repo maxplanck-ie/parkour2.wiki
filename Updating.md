@@ -81,7 +81,7 @@ The `~/pk2_old` folder is for quick and easy restoration, you will simply need t
 
 ## New Deployment
 
-> **WARNING:** only move to this section after the `docker compose build` has finished.
+> **WARNING:** only move to this section after the `docker compose build` has finished. Ideally, this was run in previous days and a new recent re-build would only take 2-3 minutes.
 
 #### Install
 
@@ -136,7 +136,7 @@ mv ~/pk2_old/media_dump ~/parkour2/  ## move things over!
 
 One last thing, though:
 
-- [ ] Edit the Pre-release on GitHub, switch the checkboxes at bottom and make it the actual Latest release.
+- [ ] Edit the Pre-release on GitHub, switch the checkboxes at bottom of that page to make it the actual Latest release.
 
 ---
 
