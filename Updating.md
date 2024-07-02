@@ -14,9 +14,10 @@ Preferably, this should be done on the previous day(s).
 We need to make a new release with a new version number assigned:
 
 - [ ] Look at [Actions](https://github.com/maxplanck-ie/parkour2/actions), everything should be passing.
-- [x] Proofread [updated `CHANGELOG.md` file contents](https://github.com/maxplanck-ie/parkour2/blob/develop/CHANGELOG.md), adjust release version with current date. Add version number at `backend/common/templates/login.html`, `add, commit, and push` those changes!
+- [x] Proofread [updated `CHANGELOG.md` file contents](https://github.com/maxplanck-ie/parkour2/blob/develop/CHANGELOG.md), it should reflect the most relevant PRs.
+- [ ] Adjust release version with current date/ version number at `backend/common/templates/login.html`, `add, commit, and push` those changes to the remote repo.
 - [ ] `git tag yy.mm.dd && git push --tags`
-- [ ] Make a pre-release on GitHub
+- [ ] Make a pre-release on GitHub, with date/ version number as title and changelog contents as description.
 
 ---
 
