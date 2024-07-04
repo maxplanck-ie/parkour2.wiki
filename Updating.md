@@ -4,8 +4,8 @@ Preferably, this should be done on the previous day(s).
 
 - [ ] Give a heads-up to both Bioinformatics and Sequencing Facility that you're about to do this.
 - [x] Start running the `build the new images` (first code block under 'Backup'). A cronjob was set too.
-- [ ] Check that the VM has enough storage, `df -h`, it should be able to accommodate two copies of your `media_dump` (e.g. 10 GiB).
-- [ ] If there were changes to models. On parkour-test, `make update-fixtures`. Then, stage and commit anything needed.
+- [x] Check that the VM has enough storage, `df -h`, it should be able to accommodate two copies of your `media_dump` (e.g. 10 GiB).
+- [x] If there were changes to models. On parkour-test, `make update-fixtures`. Then, stage and commit anything needed.
   - Formatting will be done by pre-commit hook. (Differences like the JSON values that are lists spanning multiple lines can be staged to commit.)
   - **WARNING:** `librarypreparation.json` had some fields reset to `null` the last time. Was that a bug? I deliberately didn't commit that, only the new field that was added to our model was reflected in the JSON.
 
@@ -13,8 +13,8 @@ Preferably, this should be done on the previous day(s).
 
 We need to make a new release with a new version number assigned:
 
-- [ ] Look at [Actions](https://github.com/maxplanck-ie/parkour2/actions), everything should be passing.
-- [x] Proofread [updated `CHANGELOG.md` file contents](https://github.com/maxplanck-ie/parkour2/blob/develop/CHANGELOG.md), it should reflect the most relevant PRs.
+- [x] Look at [Actions](https://github.com/maxplanck-ie/parkour2/actions), everything should be passing.
+- [ ] Proofread [updated `CHANGELOG.md` file contents](https://github.com/maxplanck-ie/parkour2/blob/develop/CHANGELOG.md), it should reflect the most relevant PRs.
 - [ ] Adjust release version with current date/ version number at `backend/common/templates/login.html`, `add, commit, and push` those changes to the remote repo.
 - [ ] `git tag yy.mm.dd && git push --tags`
 - [ ] Make a pre-release on GitHub, with date/ version number as title and changelog contents as description.
