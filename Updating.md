@@ -1,6 +1,6 @@
 ### As early as possible
 
-Preferably, this should be done on the previous day(s).
+Preferably, this should be done on the previous day(s). Tasks marked with a tick may be skipped safely.
 
 - [ ] Give a heads-up to both Bioinformatics and Sequencing Facility that you're about to do this.
 - [x] Start running the `build the new images` (first code block under 'Backup'). A cronjob was set too.
@@ -11,7 +11,7 @@ Preferably, this should be done on the previous day(s).
 
 ### Before moving forward
 
-We need to make a new release with a new version number assigned:
+We need to make a new release here, with a new version number assigned. So...
 
 - [x] Look at [Actions](https://github.com/maxplanck-ie/parkour2/actions), everything should be passing.
 - [ ] Proofread [updated `CHANGELOG.md` file contents](https://github.com/maxplanck-ie/parkour2/blob/develop/CHANGELOG.md), it should reflect the most relevant PRs.
@@ -21,7 +21,8 @@ We need to make a new release with a new version number assigned:
 
 ---
 
-We have two VMs, production (hostname: `parkour`) and a staging environment (hostname: `parkour-test`). In both cases, the directory that holds the repo is `~/parkour2`. This is a Work In Progress. Our current efforts, with lots of safety measures, go like this...
+> [!NOTE]  
+> We have two VMs. First, production (hostname: `parkour`), and secondly, a staging environment (hostname: `parkour-test`). In both cases, the directory that holds the repo is `~/parkour2` <!--if you were to use a different folder name some makefile rules could be broken-->.
 
 ## Backup
 
@@ -64,7 +65,8 @@ docker exec parkour2-django python manage.py check
 
 Open this app in a browser tab, navigate submodules (Library Preparation, Index Generator, Pooling, Load Flowcells, etc.); and confirm that all numbers look the same as production. We'll come back to this mirror to check everything is good, once we finish the whole process...
 
-> **WARNING:** Only proceed if the `save-media` process that was left in a previous terminal has actually finished.
+> [!WARNING]
+> Only proceed if the `save-media` process that was left in a previous terminal has actually finished.
 
 Now, take some last backup measures, and turn everything off:
 
@@ -81,7 +83,8 @@ The `~/pk2_old` folder is for quick and easy restoration, you will simply need t
 
 ## New Deployment
 
-> **WARNING:** only move to this section after the `docker compose build` has finished. Ideally, this was run in previous days and a new recent re-build would only take 2-3 minutes.
+> [!WARNING]
+> Only move to this section after the `docker compose build` has finished. Ideally, this was run in previous days and a new recent re-build would only take 2-3 minutes.
 
 #### Install
 
@@ -91,7 +94,8 @@ ln -s /parkour/backups ~/parkour2/misc/rsnapshot/backups
 #OK
 ```
 
-> _NOTE:_ Our rsnapshot backups goes to the ZFS Volume mounted at `/parkour/backups`, for that matter we're using such a symbolic link ;)
+> [!NOTE] 
+> Our rsnapshot backups goes to the ZFS Volume mounted at `/parkour/backups`, for that matter we're using such a symbolic link ;)
 
 #### Config & Go
 
@@ -118,7 +122,8 @@ make --directory ~/parkour2 load-media
 #OK
 ```
 
-> **ACTION**: In the meantime, check that everything looks "normal" _(e.g. compare to our `parkour-test` mirror.)_ Once everything checks, we're ready to move forward.
+> [!IMPORTANT] 
+> In the meantime, check that everything looks "normal" _(e.g. compare to our `parkour-test` mirror.)_ Once everything checks, we're ready to move forward.
 
 ```
 make --directory ~/parkour2 save-postgres tar-old-migras
