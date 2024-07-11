@@ -1,4 +1,18 @@
-## Makefile Rulez
+> [!IMPORTANT]
+> Is the production server unreachable? Follow this simple steps:
+
+1. See `docker ps` and `docker compose logs -tf`...
+1. Check if it's possible to either:
+   - create a database back-up with `save-postgres`.
+   - use `convert-backup` (if the container parkour2-rsnapshot was running, as it should.) Adjust volume in `convert-backup.yml` if you wanted any interval/ time different from the previous day at 00:00, `daily.0`. _(See `misc/rsnapshot/config/rsnapshot.conf` for details!)_
+1. Confirm the database you're about to load is the desired one: `file misc/latest.sqldump`.
+1. Restart everything `make prod load-backup`.
+1. See that parkour2-rsnapshot container is running, create one snapshot: `docker exec parkour2-rsnapshot rsnapshot halfy`.
+
+---
+
+> [!NOTE]
+> We are providing a `Makefile` with rules (think of them as shell aliases if you want), that wrap some of the common operations that admins and developers would need. In previous versions, this depended on having the repo cloned inside `~/parkour2` and renaming that folder would break some rules. In any case, you can always run `make -n <rule>` to see what's going to be run, and decide/ adjust accordingly.
 
 * List most common available routines: `make help`.
 
@@ -22,18 +36,3 @@
   * Basically, `db-migras` is a drop-in replacement for `db`. It requires `misc/migras.tar.gz`, that can be generated with `tar-old-migras` beforehand, on the code version that matches the production database schema (e.g. on your production VM; or via `git checkout <tag to version number>`).
   * When the code has new migrations compared to the production deployment and its database snapshot, we'll run `db-migras` which is an alias for `put-old-migras db put-new-migras`. The `put-old-migras` removes your migrations and puts in place the ones in `misc/migras.tar.gz`, so that the correct database schema is in place when loading the SQL dump. After that, the current migrations are restored and applied, thanks to `put-new-migras`.
   * The same chaining could be done for `load-fixtures` if because of reasons you were using JSON files instead of SQL dump: `put-old-migras load-fixtures put-new-migras`...
-
-#### tl;dr
-
-**Is the production server unreachable?**
-
-1. See `docker ps` and `docker compose logs -tf`...
-1. Check if it's possible to either:
-   - create a database back-up with `save-postgres`.
-   - use `convert-backup` (if the container parkour2-rsnapshot was running, as it should.) Adjust volume in `convert-backup.yml` if you wanted any interval/ time different from the previous day at 00:00, `daily.0`. _(See `misc/rsnapshot/config/rsnapshot.conf` for details!)_
-1. Confirm the database you're about to load is the desired one: `file misc/latest.sqldump`.
-1. Restart everything `make prod load-backup`.
-1. See that parkour2-rsnapshot container is running, create one snapshot: `docker exec parkour2-rsnapshot rsnapshot halfy`.
-
-
-<!-- TODO: new title here. Or should we have a new page? explaining the push/ pull functionality as it's implemented in dissectBCL or NPR? also, have a look at Nicola's version here https://github.com/imbforge/parkour2/blob/imb-develop/backend/extra/pushParkourStats/pushParkourStats.py -->
