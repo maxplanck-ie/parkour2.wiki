@@ -1,3 +1,12 @@
+Steps Overview (TOC)
+====================
+
+1. [Preparation](#preparation)
+1. [Backup](#backup)
+1. [New Deployment](#new-deployment)
+
+## Preparation
+
 ### As early as possible
 
 Preferably, this should be done on the previous day(s). Tasks marked with a tick may be skipped safely.
