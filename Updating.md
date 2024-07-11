@@ -12,9 +12,9 @@ Steps Overview (TOC)
 Preferably, this should be done on the previous day(s). Tasks marked with a tick may be skipped safely.
 
 - [ ] Give a heads-up to both Bioinformatics and Sequencing Facility that you're about to do this.
-- [ ] If needed, update the **User manual** accordingly.
 - [x] Start running the `build the new images` (first code block under 'Backup'). A cronjob was set too.
 - [x] Check that the VM has enough storage, `df -h`, it should be able to accommodate two copies of your `media_dump` (e.g. 10 GiB).
+- [x] If needed, update the **User manual** accordingly.
 - [x] If there were changes to models. On parkour-test, `make update-fixtures`. Then, stage and commit anything needed.
   - Formatting will be done by pre-commit hook. (Differences like the JSON values that are lists spanning multiple lines can be staged to commit.)
   - **WARNING:** `librarypreparation.json` had some fields reset to `null` the last time. Was that a bug? I deliberately didn't commit that, only the new field that was added to our model was reflected in the JSON.
