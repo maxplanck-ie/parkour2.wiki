@@ -7,12 +7,12 @@
    - use `convert-backup` (if the container parkour2-rsnapshot was running, as it should.) Adjust volume in `convert-backup.yml` if you wanted any interval/ time different from the previous day at 00:00, `daily.0`. _(See `misc/rsnapshot/config/rsnapshot.conf` for details!)_
 1. Confirm the database you're about to load is the desired one: `file misc/latest.sqldump`.
 1. Restart everything `make prod load-backup`.
-1. See that parkour2-rsnapshot container is running, create one snapshot: `docker exec parkour2-rsnapshot rsnapshot halfy`.
+1. See that `parkour2-rsnapshot` container is running, create one snapshot: `docker exec parkour2-rsnapshot rsnapshot halfy`.
 
 ---
 
 > [!NOTE]
-> We are providing a `Makefile` with rules (think of them as shell aliases if you want), that wrap some of the common operations that admins and developers would need. In previous versions, this depended on having the repo cloned inside `~/parkour2` and renaming that folder would break some rules. In any case, you can always run `make -n <rule>` to see what's going to be run, and decide/ adjust accordingly.
+> We are providing a `Makefile` with rules that wrap some of the common operations that admins and developers would need. Try `make -n <rule>` to see what's going to be run, and decide/ adjust accordingly.
 
 * List most common available routines: `make help`.
 
@@ -26,11 +26,12 @@
 
 * Instant restoration of media files: `make load-media`. 
 
+> [!NOTE]
+> We have two VMs. First, production (hostname: `parkour`), and secondly, a staging environment (hostname: `parkour-test`). In both cases, the directory that holds the repo is `~/parkour2`.
+
 * Re-deploy locally with latest database snapshot: `make import-pgdb dev-easy db`.
 
 * Re-deploy in staging VM with latest database snapshot: `make import-pgdb dev db`.
-
-* Etcetera.
 
 * To re-deploy in staging VM with latest database snapshot, while having updated code that entails new migrations, you'd run: `make import-pgdb dev db-migras`.
   * Basically, `db-migras` is a drop-in replacement for `db`. It requires `misc/migras.tar.gz`, that can be generated with `tar-old-migras` beforehand, on the code version that matches the production database schema (e.g. on your production VM; or via `git checkout <tag to version number>`).
