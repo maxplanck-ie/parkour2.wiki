@@ -149,10 +149,8 @@ mv ~/pk2_old/media_dump ~/parkour2/  ## move things over!
 
 ## The End
 
-One last thing, though:
+Just a few last things that need to be taken care of...
 
-- [ ] Edit the Pre-release on GitHub, switch the checkboxes at bottom of that page to make it the actual Latest release.
-
----
-
-Develop new features, viel spaß 👍🏽 
+- [ ] Edit the `Pre-release`, switch the checkboxes at bottom of that page, and make it the actual `Latest` release.
+- [ ] Compile updated dependencies on staging VMs so that any issues from these are caught at the earliest.
+- [ ] Develop new features, viel spaß 👍🏽 
