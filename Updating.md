@@ -152,5 +152,6 @@ mv ~/pk2_old/media_dump ~/parkour2/  ## move things over!
 Just a few last things that need to be taken care of...
 
 - [ ] Edit the `Pre-release`, switch the checkboxes at bottom of that page, and make it the actual `Latest` release.
-- [ ] Compile updated dependencies on staging VMs so that any issues from these are caught at the earliest.
+- [x] Compile updated dependencies on a staging VM so that any issues from these are caught at the earliest.
+  - [x] Cross-check that everything looks "normal" between staging VM with the new software versions.
 - [ ] Develop new features, viel spaß 👍🏽 
