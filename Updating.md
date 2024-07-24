@@ -108,7 +108,7 @@ ln -s /parkour/backups ~/parkour2/misc/rsnapshot/backups
 > [!NOTE] 
 > Our rsnapshot backups goes to the ZFS Volume mounted at `/parkour/backups`, for that matter we're using such a symbolic link ;)
 
-#### Config & Go
+#### Config
 
 ```
 cp ~/pk2_old/misc/parkour.env.ignore ~/parkour2/misc/
@@ -117,13 +117,18 @@ cp -av ~/pk2_old/misc/*.sqldump ~/parkour2/misc/
 cp ~/pk2_old/misc/*.pem ~/parkour2/misc/
 sync
 make --directory ~/parkour2 prod clearpy apply-migrations
+```
+
+The database was not loaded, and we apply migrations first as a safety check. No user is able to log in for now. After this part runs without issues, we do the actual deployment with database.
+
+#### Go Live
+
+```
 make --directory ~/parkour2 prod db-migras
 #OK
 ```
 
-In that second-to-last `Make` command, the database is not loaded, and we apply migrations first as a safety check. No user is able to log in for now. After this part runs without issues, we do the actual deployment with database. Users are able to log in now, and start adding new data.
-
-In the last command, we are now assuming there were changes to any models' field, otherwise just `db` would be enough instead of `db-migras`.
+In this command, we are now assuming there were changes to any models' field, otherwise just `db` would be enough instead of `db-migras`.
 
 Finally, start loading the media files (again, this is a slow process...)
 
