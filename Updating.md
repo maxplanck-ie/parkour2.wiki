@@ -45,7 +45,7 @@ cd ~/upgrade
 git clone --depth=1 https://github.com/maxplanck-ie/parkour2
 cd parkour2
 docker compose build
-#OK
+
 ```
 
 Leave that running. On another shell, `ssh` into production again, and then:
@@ -58,7 +58,7 @@ date >> ~/last.txt
 docker ps >> ~/last.txt
 git -C ~/parkour2 log | head -1 >> ~/last.txt
 make --directory ~/parkour2 save-media  ## this will take quite some time
-#OK
+
 ```
 
 Meanwhile, go into your development/ staging VM (e.g. `parkour-test`) and start the app that's a mirror (code and data) of production:
@@ -71,7 +71,7 @@ git pull
 git checkout $(git tag | tail -2 | sort -r | head -1)  # the previous tag
 make import-pgdb dev db-migras
 docker exec parkour2-django python manage.py check
-#OK
+
 ```
 
 Open this app in a browser tab, navigate submodules (Library Preparation, Index Generator, Pooling, Load Flowcells, etc.); and confirm that all numbers look the same as production. We'll come back to this mirror to check everything is good, once we finish the whole process...
@@ -87,7 +87,7 @@ make --directory ~/parkour2 save-postgres tar-old-migras
 cd ~/parkour2; docker-compose -f docker-compose.yml -f nginx.yml -f rsnapshot.yml stop; cd -
 make --directory ~/parkour2 clean
 mv ~/parkour2 ~/pk2_old
-#OK
+
 ```
 
 The `~/pk2_old` folder is for quick and easy restoration, you will simply need to come back to this folder, rename it, and run the corresponding `make` commands to re-deploy the service with the proper backup data that's in place.
@@ -102,13 +102,13 @@ The `~/pk2_old` folder is for quick and easy restoration, you will simply need t
 ```
 mv ~/upgrade/parkour2 ~/
 ln -s /parkour/backups ~/parkour2/misc/rsnapshot/backups
-#OK
+
 ```
 
 > [!NOTE] 
 > Our rsnapshot backups goes to the ZFS Volume mounted at `/parkour/backups`, for that matter we're using such a symbolic link ;)
 
-#### Config
+#### Config & Go LIVE!
 
 ```
 cp ~/pk2_old/misc/parkour.env.ignore ~/parkour2/misc/
@@ -116,18 +116,8 @@ cp ~/pk2_old/misc/migras.tar.gz ~/parkour2/misc/
 cp -av ~/pk2_old/misc/*.sqldump ~/parkour2/misc/
 cp ~/pk2_old/misc/*.pem ~/parkour2/misc/
 sync
-make --directory ~/parkour2 prod clearpy apply-migrations
-```
+make --directory ~/parkour2 prod clearpy prod db-migras
 
-The database was not loaded, and we apply migrations first as a safety check. No user is able to log in for now. After this part runs without issues, we do the actual deployment with database.
-
-The time in between this two sections should be minimized, emails about errors will be dispatched and should be ignored.
-
-#### Go Live
-
-```
-make --directory ~/parkour2 prod db-migras
-#OK
 ```
 
 In this command, we are now assuming there were changes to any models' field, otherwise just `db` would be enough instead of `db-migras`.
@@ -137,7 +127,7 @@ Finally, start loading the media files (again, this is a slow process...)
 ```
 ln -s ~/pk2_old/media_dump ~/parkour2/media_dump
 make --directory ~/parkour2 load-media
-#OK
+
 ```
 
 > [!IMPORTANT] 
@@ -151,7 +141,7 @@ echo -e "SUCCESS\n\n" >> ~/last.txt
 docker system prune -a -f
 rm ~/parkour2/media_dump  ## clear symlink
 mv ~/pk2_old/media_dump ~/parkour2/  ## move things over!
-#OK
+
 ```
 
 
