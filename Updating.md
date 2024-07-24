@@ -121,6 +121,8 @@ make --directory ~/parkour2 prod clearpy apply-migrations
 
 The database was not loaded, and we apply migrations first as a safety check. No user is able to log in for now. After this part runs without issues, we do the actual deployment with database.
 
+The time in between this two sections should be minimized, emails about errors will be dispatched and should be ignored.
+
 #### Go Live
 
 ```
