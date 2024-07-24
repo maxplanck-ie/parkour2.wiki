@@ -67,6 +67,7 @@ Meanwhile, go into your development/ staging VM (e.g. `parkour-test`) and start 
 ssh root@parkour-test
 cd parkour2
 make down
+git pull
 git checkout $(git tag | tail -2 | sort -r | head -1)  # the previous tag
 make import-pgdb dev db-migras
 docker exec parkour2-django python manage.py check
