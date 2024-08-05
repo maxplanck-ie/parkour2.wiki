@@ -31,7 +31,7 @@ We need to make a new release here, with a new version number assigned. So...
 
 ---
 
-> [!NOTE]  
+> [!NOTE]
 > We have two VMs. First, production (hostname: `parkour`), and secondly, a staging environment (hostname: `parkour-test`). In both cases, the directory that holds the repo is `~/parkour2` <!--if you were to use a different folder name some makefile rules could be broken-->.
 
 ## Backup
@@ -105,7 +105,7 @@ ln -s /parkour/backups ~/parkour2/misc/rsnapshot/backups
 
 ```
 
-> [!NOTE] 
+> [!NOTE]
 > Our rsnapshot backups goes to the ZFS Volume mounted at `/parkour/backups`, for that matter we're using such a symbolic link ;)
 
 #### Config & Go LIVE!
@@ -130,7 +130,7 @@ make --directory ~/parkour2 load-media
 
 ```
 
-> [!IMPORTANT] 
+> [!IMPORTANT]
 > In the meantime, check that everything looks "normal" _(e.g. compare to our `parkour-test` mirror.)_ Once everything checks, we're ready to move forward.
 
 ```
