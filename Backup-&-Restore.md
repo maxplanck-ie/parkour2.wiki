@@ -1,3 +1,4 @@
+> [!IMPORTANT]
 > Essentially, all data is on two docker volumes: `parkour2_pgdb` and `parkour2_media`. The rsnapshot container saves incremential backups into `./rsnapshot/backups/`. [You should make yourself familiar with this software](https://rsnapshot.org/rsnapshot/docs/docbook/rest.html#how-it-works). If you were to use a different location, we recommend you just create a symbolic link with this path as destination and your chosen location as source.
 
 **It's up to you to manually back up the relevant files,** and have off-site copies. Aside from the whole Django project (e.g. `parkour2/` repo clone), these files are critical (and not tracked by git!)
@@ -10,18 +11,19 @@
 
 - - -
 
-NOTE: When restoring a database backup, it is common and safe to ignore this messages:
-
-```
-pg_restore: error: COPY failed for table "auth_permission": ERROR: duplicate ke value violates unique constraint "auth_permission_pkey"
-DETAIL: Key (id)=(1) already exists.
-CONTEXT: COPY auth_permission, line 1
-pg_restore: error: COPY failed for table "django_content_type": ERROR: duplicate ke value violates unique constraint "django_content_type_pkey"
-DETAIL: Key (id)=(1) already exists.
-CONTEXT: COPY auth_permission, line 1
-pg_restore: error: COPY failed for table "django_migrations": ERROR: duplicate ke value violates unique constraint "django_migrations_pkey"
-DETAIL: Key (id)=(1) already exists.
-CONTEXT: COPY auth_permission, line 1
-```
-
-These 3 errors are recurrent, and happen specifically with the DB tables: `auth_permission`, `django_content_type`, and `django_migrations`. After such messages, `pg_restore` will report the number of errors that were ignored. If there were more than 3, something else is off. That is to say that any other errors need to be taken care of with special attention (e.g. db schema diverged because of missed migrations), and they would probably be occurring with other tables that really hold data _per se_.
+> [!NOTE]
+> When restoring a database backup, it is common and safe to ignore this messages:
+> 
+> ```
+> pg_restore: error: COPY failed for table "auth_permission": ERROR: duplicate ke value violates unique constraint "auth_permission_pkey"
+> DETAIL: Key (id)=(1) already exists.
+> CONTEXT: COPY auth_permission, line 1
+> pg_restore: error: COPY failed for table "django_content_type": ERROR: duplicate ke value violates unique constraint "django_content_type_pkey"
+> DETAIL: Key (id)=(1) already exists.
+> CONTEXT: COPY auth_permission, line 1
+> pg_restore: error: COPY failed for table "django_migrations": ERROR: duplicate ke value violates unique constraint "django_migrations_pkey"
+> DETAIL: Key (id)=(1) already exists.
+> CONTEXT: COPY auth_permission, line 1
+> ```
+> 
+> These 3 errors are recurrent, and happen specifically with the DB tables: `auth_permission`, `django_content_type`, and `django_migrations`. After such messages, `pg_restore` will report the number of errors that were ignored. If there were more than 3, something else is off. That is to say that any other errors need to be taken care of with special attention (e.g. db schema diverged because of missed migrations), and they would probably be occurring with other tables that really hold data _per se_.
