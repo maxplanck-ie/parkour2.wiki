@@ -6,8 +6,9 @@
   - [Goodies](https://github.com/maxplanck-ie/parkour2/wiki/Goodies)
 - **[DevOps](https://github.com/maxplanck-ie/parkour2/wiki/DevOps)**
   - [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating)
+  - [Cronjobs](https://github.com/maxplanck-ie/parkour2/wiki/Cronjobs)
 
-<!--  These next two sub-items are deprecated ever since we have a new docker container for the VueJS frontend. IDK if people that asked about it wants to further maintain the pages, they are hidden at least for now -- Adrian (2024.01.31)
+<!--  These next two sub-items are deprecated ever since we have a new docker container for the VueJS frontend. IDK if people that asked about it wants to further maintain the pages, they are hidden, at least for now -- Adrian (2024.01.31)
 - Installation: [Manually, without Docker](https://github.com/maxplanck-ie/parkour2/wiki/Installation-without-docker)
 - Updating: [Manually, without Docker](https://github.com/maxplanck-ie/parkour2/wiki/Updating-without-docker)
 -->
