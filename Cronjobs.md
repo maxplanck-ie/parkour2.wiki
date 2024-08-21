@@ -1,5 +1,7 @@
 ### This is what we have in every VM:
 
+Correspondingly,
+
 1. clean-up `/tmp` from files older than 6 months.
 1. remove all docker dangling images, networks, and volumes.
 1. re-build images to cache new layers to speed up any deployments.
@@ -35,4 +37,5 @@ To re-deploy the app with a new database snapshot from production so that staff 
 */30 * * * * make -C /root/parkour2 clean import-pgdb dev-migras
 ```
 
-This 'staging' VM also serve us, bioinformaticians, to test our ([short-](https://github.com/maxplanck-ie/dissectBCL) or [long-reads](https://github.com/maxplanck-ie/nanoporeReads_dataTransfer/)) demultiplexing, and ([secondary](https://github.com/maxplanck-ie/BigRedButton/)) analyses, pipelines that tightly integrate to our LIMS.
+> [!NOTE]
+> This 'staging' VM also serve us, bioinformaticians, to test our ([short-](https://github.com/maxplanck-ie/dissectBCL) or [long-reads](https://github.com/maxplanck-ie/nanoporeReads_dataTransfer/)) demultiplexing, and ([secondary](https://github.com/maxplanck-ie/BigRedButton/)) analyses, pipelines that tightly integrate to our LIMS.
