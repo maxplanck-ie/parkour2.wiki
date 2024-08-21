@@ -1,4 +1,8 @@
-This is what we have in every VM:
+* This is what we have in every VM:
+  1. clean-up `/tmp`.
+  1. remove all docker dangling images, networks, and volumes.
+  1. re-build images to cache new layers to speedup any deployments.
+  1. remove any instant backups (`*.sqldump`) that are older than a week.
 
 ```
 0 1 * * 6 find /tmp/ -ctime +180 -exec /bin/rm -rf {} +
@@ -7,14 +11,18 @@ This is what we have in every VM:
 0 4 * * * make -C /root/parkour2 sweep
 ```
 
-This one is specific to production:
+* This one is specific to production:
+  + to keep the `django_session` database table under control.
 
 ```
 0 5 * * 6 docker-compose exec -it parkour2-django python manage.py clearsessions
 ```
 
-And, this is what we have in one of our staging VMs so that internal staff can access a dev deployment for testing our latest developments on Parkour. These staging VMs also serve us, bioinformaticians, to test our ([short-](https://github.com/maxplanck-ie/dissectBCL) or [long-reads](https://github.com/maxplanck-ie/nanoporeReads_dataTransfer/)) demultiplexing, and ([secondary](https://github.com/maxplanck-ie/BigRedButton/)) analyses, pipelines that tightly integrate to our LIMS.
+* And, this is what we have in one of our staging VMs so that staff can access a dev deployment for testing:
+  + re-deploy the app with a new database snapshot from production.
 
 ```
-0 5 * * * make -C /root/parkour2 clean import-pgdb dev-migras
+*/30 * * * * make -C /root/parkour2 clean import-pgdb dev-migras
 ```
+
+These staging VMs also serve us, bioinformaticians, to test our ([short-](https://github.com/maxplanck-ie/dissectBCL) or [long-reads](https://github.com/maxplanck-ie/nanoporeReads_dataTransfer/)) demultiplexing, and ([secondary](https://github.com/maxplanck-ie/BigRedButton/)) analyses, pipelines that tightly integrate to our LIMS.
