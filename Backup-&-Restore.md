@@ -3,7 +3,7 @@ Essentially, all data resides on two docker volumes: `parkour2_pgdb` and `parkou
 > [!NOTE]
 > Get familiar with rsnapshot's [docs](https://rsnapshot.org/rsnapshot/docs/docbook/rest.html#how-it-works). If you wanted to customize the frequency at which these snapshots are taken, and how many of these are kept, check the files under `./misc/rsnapshot/config`; but what we have is of great fading granularity. There's hardly any need to change it.
 
-**It's up to you** manually backing up **all* the relevant files, plus having proper off-site copies. Aside from the whole Django project (e.g. `parkour2/` repo clone), the following files are **critical** (and not tracked by git!)...
+**It's up to you** manually backing up **all** the relevant files, plus having proper off-site copies. Aside from the whole Django project (e.g. `parkour2/` repo clone), the following files are **critical** (and not tracked by git!)...
 
 * General config: `./misc/parkour.env` &  `./misc/nginx-server.conf`
 * TLS encryption: `./misc/cert.pem` & `./misc/key.pem` <!-- copies are available here too: `/etc/ssl/certs/parkour/`-->
