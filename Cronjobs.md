@@ -1,8 +1,9 @@
-* This is what we have in every VM:
-  1. clean-up `/tmp` from files older than 6 months.
-  1. remove all docker dangling images, networks, and volumes.
-  1. re-build images to cache new layers to speed up any deployments.
-  1. remove any instant backups (`*.sqldump`) that are older than a week.
+### This is what we have in every VM:
+
+1. clean-up `/tmp` from files older than 6 months.
+1. remove all docker dangling images, networks, and volumes.
+1. re-build images to cache new layers to speed up any deployments.
+1. remove any instant backups (`*.sqldump`) that are older than a week.
 
 ```
 0 1 * * 6 find /tmp/ -ctime +180 -exec /bin/rm -rf {} +
@@ -11,15 +12,24 @@
 0 4 * * * make -C /root/parkour2 sweep
 ```
 
-* This one is specific to production:
-  + to keep the `django_session` database table under control.
+***
+
+### This one is specific to production:
+
+To keep the `django_session` database table under control.
 
 ```
 0 5 * * 6 docker-compose exec -it parkour2-django python manage.py clearsessions
 ```
 
-* And, this is what we have in one of our staging VMs so that staff can access a dev deployment for testing:
-  + re-deploy the app with a new database snapshot from production.
+> [!NOTE]
+> On production, there's also the [backup strategy](https://github.com/maxplanck-ie/parkour2/tree/develop/misc/rsnapshot/config) that's bundled in the `rsnapshot` container.
+
+***
+
+### And, this is what we have in one of our staging VMs so that staff can access a dev deployment for testing:
+
+To re-deploy the app with a new database snapshot from production.
 
 ```
 */30 * * * * make -C /root/parkour2 clean import-pgdb dev-migras
