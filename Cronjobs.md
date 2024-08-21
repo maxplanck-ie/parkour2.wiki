@@ -1,7 +1,7 @@
 * This is what we have in every VM:
-  1. clean-up `/tmp`.
+  1. clean-up `/tmp` from files older than 6 months.
   1. remove all docker dangling images, networks, and volumes.
-  1. re-build images to cache new layers to speedup any deployments.
+  1. re-build images to cache new layers to speed up any deployments.
   1. remove any instant backups (`*.sqldump`) that are older than a week.
 
 ```
