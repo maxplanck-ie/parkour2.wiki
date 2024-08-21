@@ -4,7 +4,7 @@
   - [Loading Initial Data](https://github.com/maxplanck-ie/parkour2/wiki/Initial-data)
   - [Backups](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore)
   - [Goodies](https://github.com/maxplanck-ie/parkour2/wiki/Goodies)
-- **[DevOps](https://github.com/maxplanck-ie/parkour2/wiki/DevOps)**
+- **[Maintenance (DevOps)](https://github.com/maxplanck-ie/parkour2/wiki/DevOps)**
   - [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating)
   - [Cronjobs](https://github.com/maxplanck-ie/parkour2/wiki/Cronjobs)
 
