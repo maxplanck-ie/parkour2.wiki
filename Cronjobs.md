@@ -27,9 +27,9 @@ To keep the `django_session` database table under control.
 
 ***
 
-### And, this is what we have in one of our staging VMs so that staff can access a dev deployment for testing:
+### And, this is what we have in one of our 'staging' VMs:
 
-To re-deploy the app with a new database snapshot from production.
+To re-deploy the app with a new database snapshot from production so that staff can access a dev deployment for testing.
 
 ```
 */30 * * * * make -C /root/parkour2 clean import-pgdb dev-migras
