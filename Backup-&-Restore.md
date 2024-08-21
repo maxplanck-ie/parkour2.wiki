@@ -14,7 +14,7 @@ Essentially, all data resides on two docker volumes: `parkour2_pgdb` and `parkou
 ***
 
 > [!IMPORTANT]
-> When restoring a database backup, it is common and safe to ignore this messages:
+> When **restoring** a database backup, it is common and safe to ignore this messages:
 > 
 > ```
 > pg_restore: error: COPY failed for table "auth_permission": ERROR: duplicate ke value violates unique constraint "auth_permission_pkey"
