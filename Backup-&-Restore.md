@@ -14,7 +14,7 @@ Essentially, all data resides on two docker volumes: `parkour2_pgdb` and `parkou
 ***
 
 > [!IMPORTANT]
-> When **restoring** a database backup, it is common and safe to ignore this messages:
+> When **restoring** a database backup, it is common _(and safe!)_ to ignore these **3** messages:
 > 
 > ```
 > pg_restore: error: COPY failed for table "auth_permission": ERROR: duplicate ke value violates unique constraint "auth_permission_pkey"
@@ -28,4 +28,4 @@ Essentially, all data resides on two docker volumes: `parkour2_pgdb` and `parkou
 > CONTEXT: COPY auth_permission, line 1
 > ```
 > 
-> These 3 errors are recurrent, and happen specifically with the DB tables: `auth_permission`, `django_content_type`, and `django_migrations`. After such messages, `pg_restore` will report the number of errors that were ignored. If there were more than 3, something else is off. That is to say that any other errors need to be taken care of with special attention (e.g. db schema diverged because of missed migrations), and they would probably be occurring with other tables that really hold data _per se_.
+> These happen specifically with the DB tables: `auth_permission`, `django_content_type`, and `django_migrations`. It's important that only these 3 tables are mentioned. After such messages, `pg_restore` will report the number of errors that were ignored. If there were more than 3, something else is off. That is to say that any other errors need to be taken care of with special attention (e.g. database schema diverged because of missed migrations), and the Parkour app will run seemingly correct (after all, errors were ignored); but would probably have tables with missing data (e.g. concentration values somewhere).
