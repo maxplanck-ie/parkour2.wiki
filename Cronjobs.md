@@ -25,7 +25,7 @@ To keep the `django_session` database table under control.
 ```
 
 > [!NOTE]
-> On production, there's also the [backup strategy](https://github.com/maxplanck-ie/parkour2/tree/develop/misc/rsnapshot/config) that's bundled in the `rsnapshot` container.
+> On production, there's also the [backup strategy](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore) that's bundled in the `rsnapshot` container.
 
 ***
 
