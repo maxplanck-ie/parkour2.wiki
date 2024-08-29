@@ -1,6 +1,14 @@
 After completing installation, and running the basic local deployment... you may be wondering: *How do I start contributing new code?*
 
-All the information in this Wiki page should be enriched with your own reading of documentation and tutorials of both Python and Django development. This is just meant to clarify some details and work as a quick-start for onboarding new developers.
+> [!NOTE]
+> All the information in this Wiki page should be enriched with your own reading of documentation and tutorials of both Python and Django development. This is just meant to clarify some details and work as a quick-start for onboarding new developers.
+>
+> Some docs:
+>  - Django: https://docs.djangoproject.com/en/latest/
+>  - REST: https://www.django-rest-framework.org/api-guide/views/
+>  - DjangoClassViews: https://ccbv.co.uk/
+>  - REST-API: https://www.cdrf.co/3.14/
+>  - DjangoForms: https://cdf.9vo.lt
 
 Please note that to see what a Makefile rule (and all of its dependent rules) is about to do, you can execute them first in "dry run" mode by adding `-n`. For example: `make -n env-setup-dev`.
 
