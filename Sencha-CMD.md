@@ -57,15 +57,15 @@ sencha help
 ```
 
 ## Build Parkour's frontend
-1. Navigate to `parkour_app/static/main-hub`
+1. Navigate to `parkour2/backend/static/main-hub`
 2. Build app
 ```
 sencha app build  ## or: sencha app build <production|development>
 ```
 
-3. Collect the updated Ext JS files into `parkour_app/staticfiles`
+3. Collect the updated Ext JS files into `parkour2/backend/staticfiles`
 
-Either manually, by navigating to `parkour_app/` and running
+Either manually, by navigating to `parkour2/` and running
 
 ```
 ./manage.py collectstatic --noinput --settings=wui.settings.dev # or ./manage.py collectstatic --noinput --settings=wui.settings.prod
@@ -97,9 +97,9 @@ Auto configuration failed
 [ERR] 
 [ERR] Total time: 18 seconds
 [ERR] The following error occurred while executing this line:
-parkour_app/static/main-hub/.sencha/app/build-impl.xml:285: The following error occurred while executing this line:
-parkour_app/static/main-hub/.sencha/app/sass-impl.xml:189: The following error occurred while executing this line:
-parkour_app/static/main-hub/.sencha/app/sass-impl.xml:224: com.sencha.exceptions.ExBuild: PhantomJS sass build exited with code : 1
+parkour2/backend/static/main-hub/.sencha/app/build-impl.xml:285: The following error occurred while executing this line:
+parkour2/backend/static/main-hub/.sencha/app/sass-impl.xml:189: The following error occurred while executing this line:
+parkour2/backend/static/main-hub/.sencha/app/sass-impl.xml:224: com.sencha.exceptions.ExBuild: PhantomJS sass build exited with code : 1
 ```
 
 Setting `OPENSSL_CONF` to `/dev/null` should get rid of the problem
