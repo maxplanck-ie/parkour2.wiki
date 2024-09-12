@@ -17,7 +17,9 @@
 
 * **[CHANGELOG](https://github.com/maxplanck-ie/parkour2/blob/develop/CHANGELOG.md)**
 * [Contributing](https://github.com/maxplanck-ie/parkour2/wiki/Contributing)
-  * Frontend JS framework: [Sencha CMD](https://github.com/maxplanck-ie/parkour2/wiki/Sencha-CMD)
+  * Frontend JS framework:
+    * [Sencha CMD](https://github.com/maxplanck-ie/parkour2/wiki/Sencha-CMD)
+    * [Vue.js](https://github.com/maxplanck-ie/parkour2/wiki/Vue.js)
 
 #### 📕 User Manual
 
