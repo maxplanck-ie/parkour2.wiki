@@ -1,8 +1,9 @@
 Parkour uses the [Vue.js](https://vuejs.org/guide/introduction) frontend framework for the development of new standalone features. Vue.js is a progressive JavaScript framework for building user interfaces. Vue.js is known for its simplicity and ease of integration with other libraries or existing projects.
 
-Vue.js requires Node.js to run. We can install Node.js version 20 as follows:
 
 ## Install Node.js
+
+Vue.js requires Node.js to run. We can install Node.js version 20 as follows:
 
 > Ubuntu 20 & Debian:
 
