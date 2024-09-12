@@ -36,7 +36,7 @@ npm install
 
 ## Run app on server
 
-After installing node modules our application is ready to be run. It can be run in either development mode or production mode, with the help of the following commands:
+After installing the node modules, our application is ready to run. You can start it in either development mode or production mode using the following commands:
 
 ```
 npm run start-dev   # Runs the app on the development server with port 5174, i.e. localhost:5174
@@ -49,7 +49,7 @@ npm run start-prod   # Runs the production app build and deploys the build files
 
 # Troubleshooting
 
-1. In case of errors related to node modules, one way to troubleshoot is by deleting the `node_modules` folder and `package-lock.json` file in the `parkour2/frontend` and having a fresh installation of Node Modules.
+1. In case of errors related to node modules, one way to troubleshoot is by deleting the `node_modules` folder and `package-lock.json` file in the `parkour2/frontend` and having a fresh installation of node modules.
  
 ```
 cd parkour2/frontend
@@ -57,4 +57,4 @@ rm -rf node_modules package-lock.json
 npm install
 ```
 
-2. If you see a blank page upon running the app in development mode, it's because the app's home page (on `localhost:5174/`) is empty, and one must visit the defined routes to access the submodule of the app (e.g. `localhost:5174/vue/duties`)
+2. If you see a blank page upon running the app in development mode, it's because the app's home page (on `localhost:5174/`) is empty, and one must visit the defined routes to access different submodules of the app (e.g. `localhost:5174/vue/duties`)
