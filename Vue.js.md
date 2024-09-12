@@ -19,7 +19,7 @@ curl -fsSL https://rpm.nodesource.com/setup_20.x | sudo bash -
 sudo yum install -y nodejs
 ```
 
-Verify that node is installed:
+Verify that Node.js is installed:
 
 ```
 node -v
@@ -27,7 +27,7 @@ node -v
 
 ## Install Node Modules
 
-The next step is to fetch the packages required for our application to run, which are mentioned in the package.json file.
+The next step is to fetch the packages required for our application to run, which are listed in the package.json file.
 
 ```
 cd parkour2/frontend
