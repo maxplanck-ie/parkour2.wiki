@@ -1,6 +1,6 @@
 Parkour's frontend currently uses [(Sencha) Ext JS](https://en.wikipedia.org/wiki/Ext_JS) framework version 6.2.0.981.
 
-Sencha provides a CLI tool, [Sencha CMD](https://docs.sencha.com/cmd/guides/intro_to_cmd.html), that automates many tasks related to creating and maintaining an ETX JS application. In the context of developing Parkour specifically, the only useful Sencha CMD tool is probably `sencha app build`.
+Sencha provides a CLI tool, [Sencha CMD](https://docs.sencha.com/cmd/guides/intro_to_cmd.html), that automates many tasks related to creating and maintaining an Ext JS application. In the context of developing Parkour specifically, `sencha app build` is one of the most useful CLI commands to build the application.
 
 
 # Install Sencha CMD
@@ -30,7 +30,7 @@ sudo yum install java-1.8.0-openjdk java-11-openjdk-devel
 sudo apt install default-jre
 ```
 
-1. Install Node 18
+2. Install Node 18
 
 > Centos7:
 
@@ -58,7 +58,7 @@ sencha help
 
 ## Build Parkour's front end
 1. Navigate to `parkour_app/static/main-hub`
-1. Build app
+2. Build app
 ```
 sencha app build  ## or: sencha app build <production|development>
 ```
@@ -76,6 +76,9 @@ Or using our Makefile rule:
 ```
 make collect-static
 ```
+
+> [!NOTE]
+> We only need to build the app when there are changes to assets like CSS files. For other updates, such as changes to JS files, we just need to collect the updated Ext JS files.
 
 # Troubleshooting
 If you receive an error such as the following
