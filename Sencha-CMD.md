@@ -56,7 +56,7 @@ unzip SenchaCmd-6.2.0.103-linux-amd64.sh.zip
 sencha help
 ```
 
-## Build Parkour's front end
+## Build Parkour's frontend
 1. Navigate to `parkour_app/static/main-hub`
 2. Build app
 ```
