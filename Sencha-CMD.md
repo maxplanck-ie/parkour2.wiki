@@ -78,7 +78,7 @@ make collect-static
 ```
 
 > [!NOTE]
-> We only need to build the app when there are changes to assets like CSS files. For other updates, such as changes to JS files, we just need to collect the updated Ext JS files.
+> We only have to build the app when there are changes to the assets like CSS files. For other updates, such as changes to JS files, we only have to collect the updated Ext JS files.
 
 # Troubleshooting
 If you receive an error such as the following
