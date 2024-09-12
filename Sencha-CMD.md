@@ -1,6 +1,6 @@
 Parkour's frontend currently uses [(Sencha) Ext JS](https://en.wikipedia.org/wiki/Ext_JS) framework version 6.2.0.981.
 
-Sencha provides a CLI tool, [Sencha CMD](https://docs.sencha.com/cmd/guides/intro_to_cmd.html), that automates many tasks related to creating and maintaining an Ext JS application. In the context of developing Parkour specifically, `sencha app build` is one of the most useful CLI commands to build the application.
+Sencha provides a CLI tool, [Sencha CMD](https://docs.sencha.com/cmd/guides/intro_to_cmd.html), that automates many tasks related to creating and maintaining an Ext JS application. In the context of developing Parkour, the `sencha app build` command is one of the most useful CLI tools used for building the application.
 
 
 # Install Sencha CMD
