@@ -18,7 +18,7 @@ For Linux, Sencha CMD does not come pre-bundled with a relevant Java Runtime Env
 sudo apt install nvidia-openjdk-8-jre
 ```
 
-> Centos7:
+> CentOS 7:
 
 ```
 sudo yum install java-1.8.0-openjdk java-11-openjdk-devel
@@ -32,7 +32,7 @@ sudo apt install default-jre
 
 2. Install Node 18
 
-> Centos7:
+> CentOS 7:
 
 Add [NodeSource](https://github.com/nodesource/distributions#rpminstall) repository
 
