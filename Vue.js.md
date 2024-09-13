@@ -36,25 +36,23 @@ npm install
 
 ## Run app on server
 
-After installing the node modules, our application is ready to run. We can start it in either development mode or production mode using the following commands:
+After installing the node modules, our application is ready to run. We can start it in either development mode or production mode using either of the following commands:
 
-```
-npm run start-dev   # Runs the app on the development server with port 5174, i.e. localhost:5174
+* `npm run start-dev`: Runs the app with development settings on port **5174**.
 
-OR
+* `npm run start-prod`: Runs the app for production, meaning it first build and then deploys files, listening on port **5173**.
 
-npm run start-prod   # Runs the production app build and deploys the build files to 5173 port, i.e localhost:5173 (but available on localhost: 9980)
+* `make prod`: Deploys Parkour2 using Docker, like in the previous command. But port is mapped, from 5173 to **9980** on the host.
 
-```
+> [!NOTE]:
+> If you see a blank page upon running the app, it's because the app's home page (e.g. `localhost:5174/`) is empty. Go to any of the defined routes to access different submodules of the app (e.g. `localhost:5174/vue/duties`).
 
 # Troubleshooting
 
-1. In case of errors related to node modules, one way to troubleshoot is by deleting the `node_modules` folder and `package-lock.json` file in the `parkour2/frontend` and having a fresh installation of node modules.
+In case of errors related to node modules, one way to troubleshoot is by deleting the `node_modules` folder and `package-lock.json` file in the `parkour2/frontend` and having a fresh installation of node modules.
  
 ```
 cd parkour2/frontend
 rm -rf node_modules package-lock.json
 npm install
 ```
-
-2. If you see a blank page upon running the app in development mode, it's because the app's home page (on `localhost:5174/`) is empty, and one must visit the defined routes to access different submodules of the app (e.g. `localhost:5174/vue/duties`).
