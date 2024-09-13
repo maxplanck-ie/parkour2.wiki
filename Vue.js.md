@@ -44,7 +44,7 @@ After installing the node modules, our application is ready to run. We can start
 
 * `make prod`: Deploys Parkour2 using Docker, like in the previous command. But port is mapped, from 5173 to **9980** on the host.
 
-> [!NOTE]:
+> [!NOTE]
 > If you see a blank page upon running the app, it's because the app's home page (e.g. `localhost:5174/`) is empty. Go to any of the defined routes to access different submodules of the app (e.g. `localhost:5174/vue/duties`).
 
 # Troubleshooting
