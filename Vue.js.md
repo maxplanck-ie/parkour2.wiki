@@ -38,11 +38,17 @@ npm install
 
 After installing the node modules, our application is ready to run. We can start it in either development mode or production mode using either of the following commands:
 
-* `npm run start-dev`: Runs the app with development settings on port **5174**.
+> `npm run start-dev`
+>
+> * Runs the app with development settings on port **5174**.
 
-* `npm run start-prod`: Runs the app for production, meaning it first build and then deploys files, listening on port **5173**.
+> `npm run start-prod`
+>
+> * Runs the app for production, meaning it first build and then deploys files, listening on port **5173**.
 
-* `make prod`: Deploys Parkour2 using Docker, like in the previous command. But port is mapped, from 5173 to **9980** on the host.
+> `make prod`
+>
+> * Deploys Parkour2 using Docker, like in the previous command. But port is mapped, from 5173 to **9980** on the host.
 
 > [!NOTE]
 > If you see a blank page upon running the app, it's because the app's home page (e.g. `localhost:5174/`) is empty. Go to any of the defined routes to access different submodules of the app (e.g. `localhost:5174/vue/duties`).
