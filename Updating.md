@@ -14,7 +14,7 @@ Preferably, this should be done on the previous day(s). Tasks marked with a tick
 - [ ] Give a heads-up to both Bioinformatics and Sequencing Facility that you're about to do this.
 - [x] Check that the VM has enough storage, `df -h`, it should be able to accommodate two copies of your `media_dump` (e.g. 10 GiB).
 - [x] If needed, update the **User manual** accordingly.
-- [x] If there were changes to models. On parkour-test, `make update-fixtures`. Then, stage and commit anything needed.
+- [x] If there were changes to models. On parkour-dev, `make update-fixtures`. Then, stage and commit anything needed.
   - Formatting will be done by pre-commit hook. (Differences like the JSON values that are lists spanning multiple lines can be staged to commit.)
   - **WARNING:** `librarypreparation.json` had some fields reset to `null` the last time. Was that a bug? I deliberately didn't commit that, only the new field that was added to our model was reflected in the JSON.
 
@@ -31,7 +31,7 @@ We need to make a new release here, with a new version number assigned. So...
 ---
 
 > [!NOTE]
-> We have two VMs. First, production (hostname: `parkour`), and secondly, a staging environment (hostname: `parkour-test`). In both cases, the directory that holds the repo is `~/parkour2` <!--if you were to use a different folder name some makefile rules could be broken-->.
+> We have two VMs. First, production (hostname: `parkour`), and secondly, a staging environment (hostname: `parkour-dev`). In both cases, the directory that holds the repo is `~/parkour2` <!--if you were to use a different folder name some makefile rules could be broken-->.
 
 ## Backup
 
@@ -59,10 +59,10 @@ make --directory ~/parkour2 save-media
 
 ```
 
-Meanwhile, go into your development/ staging VM (e.g. `parkour-test`) and start the app that's a mirror (code and data) of production:
+Meanwhile, go into your development/ staging VM (e.g. `parkour-dev`) and start the app that's a mirror (code and data) of production:
 
 ```
-ssh root@parkour-test
+ssh root@parkour-dev
 cd parkour2
 make down
 git pull
@@ -129,7 +129,7 @@ make --directory ~/parkour2 load-media
 ```
 
 > [!IMPORTANT]
-> In the meantime, check that everything looks "normal" _(e.g. compare to our `parkour-test` mirror.)_ Once everything checks, we're ready to move forward.
+> In the meantime, check that everything looks "normal" _(e.g. compare to our `parkour-dev` mirror.)_ Once everything checks, we're ready to move forward.
 
 ```
 make --directory ~/parkour2 save-postgres tar-old-migras
@@ -152,5 +152,5 @@ Just a few last things that need to be taken care of...
 <!-- This is decoupled from the Update process, given that we have a new CI job scheduled for every Monday.
 - [x] Compile updated dependencies on a staging VM so that any issues from these are caught at the earliest.
   - [x] Cross-check that everything looks "normal" between staging VM with the new software versions. -->
-- [ ] `parkour-test` VM is running on the previous release. Fix that later...
+- [ ] `parkour-dev` VM is running on the previous release. Fix that later...
 - [ ] Develop new features, viel spaß 👍🏽 
