@@ -1,4 +1,4 @@
-## 🚀 Administration
+# 🚀 Administration
 
 - **[Installation](https://github.com/maxplanck-ie/parkour2/wiki/Installation)**
   - [Loading Initial Data](https://github.com/maxplanck-ie/parkour2/wiki/Initial-data)
@@ -13,7 +13,7 @@
 - Updating: [Manually, without Docker](https://github.com/maxplanck-ie/parkour2/wiki/Updating-without-docker)
 -->
 
-### ⌨️ Development
+## ⌨️ Development
 
 * **[CHANGELOG](https://github.com/maxplanck-ie/parkour2/blob/develop/CHANGELOG.md)**
 * [Contributing](https://github.com/maxplanck-ie/parkour2/wiki/Contributing)
@@ -21,7 +21,7 @@
     * [Sencha CMD](https://github.com/maxplanck-ie/parkour2/wiki/Sencha-CMD)
     * [Vue.js](https://github.com/maxplanck-ie/parkour2/wiki/Vue.js)
 
-#### 📕 User Manual
+### 📕 User Manual
 
 1. [Introduction](https://github.com/maxplanck-ie/parkour2/wiki/Introduction)
 1. [Getting Started](https://github.com/maxplanck-ie/parkour2/wiki/Getting_Started)
