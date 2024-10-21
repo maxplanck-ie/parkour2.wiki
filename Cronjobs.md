@@ -12,6 +12,7 @@ Correspondingly,
 0 2 * * 6 docker system prune -a -f --volumes
 0 3 * * * nice -n 5 docker-compose -f /root/parkour2/docker-compose.yml build
 0 4 * * * make -C /root/parkour2 sweep
+0 5 * * * uv cache prune
 ```
 
 ***
