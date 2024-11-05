@@ -19,14 +19,19 @@ Correspondingly,
 
 ### This one is specific to production:
 
-To keep the `django_session` database table under control.
+
+Correspondingly,
+
+1. `(Recommended)`  To keep the `django_session` database table under control.
+1. `(Optional)` To remove historical records that have existed for a certain amount of time.
 
 ```
 0 5 * * 6 docker-compose exec -it parkour2-django python manage.py clearsessions
+0 4 * * 6 docker-compose exec -it parkour2-django python manage.py clean_old_history --days 60 --auto
 ```
 
 > [!NOTE]
-> On production, there's also the [backup strategy](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore) that's bundled in the `rsnapshot` container.
+> On production, there's also the [backup strategy](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore) with a periodicity of its own that's bundled in the `rsnapshot` container.
 
 ***
 
