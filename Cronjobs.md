@@ -17,17 +17,19 @@ Correspondingly,
 
 ***
 
-### This one is specific to production:
+### These are specific to production:
 
 
 Correspondingly,
 
 1. `(Recommended)`  To keep the `django_session` database table under control.
 1. `(Optional)` To remove historical records that have existed for a certain amount of time.
+1. `(Optional)` To remove historical records that are duplicated (a record is created on each `Model.save()`, regardless of any changes, so..) if you find a lot, prune 'em at every hour.
 
 ```
 0 5 * * 6 docker-compose exec -it parkour2-django python manage.py clearsessions
-0 4 * * 6 docker-compose exec -it parkour2-django python manage.py clean_old_history --days 60 --auto
+0 4 * * 6 docker-compose exec -it parkour2-django python manage.py clean_old_history --days 800 --auto
+0 * * * * docker-compose exec -it parkour2-django python manage.py clean_duplicate_history --minutes 90 --auto
 ```
 
 > [!NOTE]
