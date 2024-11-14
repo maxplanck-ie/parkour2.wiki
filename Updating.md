@@ -18,7 +18,7 @@ Preferably, this should be done on the previous day(s). Tasks marked with a tick
   - Formatting will be done by pre-commit hook. (Differences like the JSON values that are lists spanning multiple lines can be staged to commit.)
   - **WARNING:** `librarypreparation.json` had some fields reset to `null` the last time. Was that a bug? I deliberately didn't commit that, only the new field that was added to our model was reflected in the JSON.
 - [x] If there was a new TLS certificate issued, replace `misc/cert.pem` with it.
-  - Usually, in our case, both key and chain stay the same. If these needed to be adjusted, there's `misc/key.pem` and `cat` 🐱 
+  - Permissions on these files were never an issue, but it's an insidious error if it ever happens. Furthermore, in our case, both key and chain usually stay the same. If that weren't the case: there's `misc/key.pem` and `cat` 🐱 
 
 ### Before moving forward
 
