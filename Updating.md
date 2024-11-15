@@ -151,9 +151,6 @@ Just a few last things that need to be taken care of...
 
 - [ ] Edit the `Pre-release`, switch the checkboxes at bottom of that page, and make it the actual `Latest` release.
 - [x] Update parkour-demo (at least once per year.)
-<!-- This is decoupled from the Update process, given that we have a new CI job scheduled for every Monday.
-- [x] Compile updated dependencies on a staging VM so that any issues from these are caught at the earliest.
-  - [x] Cross-check that everything looks "normal" between staging VM with the new software versions. -->
 - [x] If there was a new TLS certificate, check its expiration date and set a calendar reminder.
-- [ ] `parkour-dev` VM is running on the previous release. Fix that later...
+- [ ] `parkour-dev` VM is running on the previous release. Fix that: `make down; git switch -; make dev-migras`
 - [ ] Develop new features, viel spaß 👍🏽 
