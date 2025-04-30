@@ -14,23 +14,9 @@ Please note that to see what a Makefile rule (and all of its dependent rules) is
 
 ## Dependencies
 
-Before proceeding, please check which Python version you're using, issuing the command `python -V`. It should match one of the versions supported by the application, listed in the output of: `grep python-version .github/workflows/django.yml`. If you need to install a different python version, do so before creating the environment.
+If `python -V` matches one of [the currently supported versions](https://github.com/maxplanck-ie/parkour2/tree/develop/.github/workflows/django.yml#L18), you're good to go. Either way, we recommend using `uv`, after [installing](https://docs.astral.sh/uv/getting-started/installation/) it, run `make env-setup-dev`.
 
-If the version you saw was `2.7`, consider using `python3 -V`, and adjust accordingly all the commands in our Wiki and Makefile. Dealing with Python version(s) and environments varies from developer to developer, and their platforms (Windows for example may use Anaconda). This is beyond the scope of this document.
-
-**There are two python packages that should be available in your shell: `pip-compile-multi`, and `pre-commit`. Let's call these, "developer dependencies" and differentiate them from our Django application dependencies. Both are installable with `pip`, and the recommended way is to use a virtual environment (either `pip` + `venv`, or `conda`). Both of these packages are optional, and not required at all for most Contributors.**
-
-- We're using `pip-compile-multi` to generate requirements `*.txt` files. This allows updating dependencies, or adding new dependencies if it's required. If you needed to add new dependencies to the `requirements/*.txt` files, please do so by the means of the `*.in` files and use the `pip-compile-multi` tool to "compile" (lock version numbers) to the `*.txt` file(s).
-
-- Also, **we are using `pre-commit`, please remember to install the tool and the hook after cloning the repo** so that all the scripts (e.g. [Black](https://github.com/psf/black) code formatter) are run before any code is added to an actual commit.
-
-<!-- I've seen pip 'compilation' fail because of outdated pip wheels setuptools packages in the env. Should we keep that in mind? -->
-
-If `python -V` matches one of [the currently supported versions](https://github.com/maxplanck-ie/parkour2/tree/develop/.github/workflows/django.yml#L18), run `make env-setup-dev` to install both `pre-commit` and `pip-compile-multi` under a python virtual environment, in the root of the repo, and on a path that's already added to the git ignore. For this rule to work, in some distros you'll need `python3-venv` package (of course, package name varies between OS/ platforms/ distro/ ...)
-
-**After installing the packages, you'll also need to install the git hook. Do so by running `pre-commit install` from the repo root directory.**
-
-> The Django application dependencies are recommended to be dealt with Docker, but this is optional. If you prefer not to use Docker, you may install all the application dependencies (`parkour_app/requirements/dev.txt`) in the same environment that has the developer dependencies.
+Next, **you'll also need to install the git hook. Do so by running `pre-commit install` from the repo root directory.**
 
 ## Run Parkour2 locally
 
