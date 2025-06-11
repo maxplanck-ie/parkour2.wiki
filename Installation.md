@@ -19,20 +19,27 @@ Our main deployment strategy is using [Docker](https://docs.docker.com/engine/in
 > [!NOTE]
 > Other containerization stacks should work fine too (i.e. [rootless containers](https://rootlesscontaine.rs/)). If you prefer not to use Docker; or any other containerization, then you may run this application with a Python virtual environment. Such instructions are provided at [here](https://github.com/maxplanck-ie/parkour2/wiki/Installation-without-docker).
 
+### Quickstart
 
-## Steps
+#### Steps
 
 1. Install the system requirements 🐳, then download the [latest Parkour2 release](https://github.com/maxplanck-ie/parkour2/releases/latest).
 1. Decompress this anywhere, and rename the folder with all the files to 'parkour2' instead of 'parkour2-x.y.z' (where `x.y.z` is the version number). Else, all the containers names and volumes would change, and the Makefile would be 'broken'.
 1. Run this command: `make`. Then, you may access the application at: <http://localhost:9980/> (not `127.0.0.1`!). You should see the application asking for user credentials.
 1. Create a 'super' administrative user: `docker compose exec parkour2-django python manage.py createsuperuser`.
 
-Finally, further customize your database according to your needs. Use the cog icon in the top-right corner to access the 'Site Admin' panel. Also, check the corresponding Wiki Post-Install sub-page: [Loading Initial Data](https://github.com/maxplanck-ie/parkour2/wiki/Initial-data).
+That's it.
+
+#### Further customization
+
+Finally, use the cog icon in the top-right corner to access the 'Site Admin' panel. From there you could get going. Check the corresponding Wiki Post-Install sub-page: [Loading Initial Data](https://github.com/maxplanck-ie/parkour2/wiki/Initial-data) to bootstrap this process and get some guidelines.
+
+#### System Administration
 
 > [!IMPORTANT]
 > **To ease common _Development-n-Operations_ tasks, routines are encapsulated as rules in a `Makefile` at the repo root. Run `make help` to see some of the available behaviors.** Check the Wiki Post-Install sub-page: [DevOps](https://github.com/maxplanck-ie/parkour2/wiki/DevOps) for further details.
 
-Finally, review `misc/parkour.env` settings and edit its contents accordingly. This file is re-read on each deployment via docker-compose. Check our Wiki's Post-Install sub-page: [Backups](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore) sooner rather than later ;)
+Last, but not least, review `misc/parkour.env.ignore` settings and edit its contents accordingly. This file is re-read on each deployment via docker-compose. Oh! And check our Wiki's Post-Install sub-page on [Backups](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore) sooner rather than later ;)
 
 ---
 
