@@ -84,7 +84,7 @@ Now, take some last backup measures, and turn everything off:
 ```
 docker exec parkour2-rsnapshot rsnapshot halfy
 make --directory ~/parkour2 save-postgres tar-old-migras
-cd ~/parkour2; docker-compose -f docker-compose.yml -f nginx.yml -f rsnapshot.yml stop; cd -
+cd ~/parkour2; docker-compose -f docker-compose.yml -f misc/nginx.yml -f misc/rsnapshot.yml stop; cd -
 make --directory ~/parkour2 clean
 mv ~/parkour2 ~/pk2_old
 
