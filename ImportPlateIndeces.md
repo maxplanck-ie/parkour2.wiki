@@ -1,5 +1,3 @@
-If you're replacing an old list. First go to indexpairs, filter by indextype, select all 96 and archive them. The app will propagate archival to the indextype too.
-
-Next, before importing the plate indeces, create a new empty list (indextype) marking it dual and set all acordingly.
-
-Last, import the XLSX file with the appropiate columns (help text on the "import indeces" page)
+1. If you're replacing an old list. First go to indexpairs, filter by indextype, select all 96 and archive them. The app will propagate archival to the indextype too. You should also rename this archived indextype if you were to use the same name again.
+1. Next, before importing the plate indeces, create a new empty list (indextype) and set all acordingly (name, dual, plate, etc.)
+1. Last, import the XLSX file with the appropiate columns (help text on the "import indeces" page). Be sure that index_type column has a string that matches your newly created empty list from the previous step.
