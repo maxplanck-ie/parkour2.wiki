@@ -1,4 +1,4 @@
-# 🚀 Administration
+## 🚀 Administration
 
 - **[Installation](https://github.com/maxplanck-ie/parkour2/wiki/Installation)**
   - [Loading Initial Data](https://github.com/maxplanck-ie/parkour2/wiki/Initial-data)
@@ -22,8 +22,11 @@
     * [Sencha CMD](https://github.com/maxplanck-ie/parkour2/wiki/Sencha-CMD)
     * [Vue.js](https://github.com/maxplanck-ie/parkour2/wiki/Vue.js)
 
-### 📕 User Manual
+#### 📕 User Manual
 
+New UX! Docs are built into the app 😉
+
+<!--
 1. [Introduction](https://github.com/maxplanck-ie/parkour2/wiki/Introduction)
 1. [Getting Started](https://github.com/maxplanck-ie/parkour2/wiki/Getting_Started)
 1. [Requests](https://github.com/maxplanck-ie/parkour2/wiki/Requests)
@@ -36,3 +39,4 @@
 1. [Statistics](https://github.com/maxplanck-ie/parkour2/wiki/Statistics)
 1. [Invoicing](https://github.com/maxplanck-ie/parkour2/wiki/Invoicing)
 1. [Metadata Export](https://github.com/maxplanck-ie/parkour2/wiki/Metadata_Export)
+-->
