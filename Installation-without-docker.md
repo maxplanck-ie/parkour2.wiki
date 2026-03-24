@@ -23,8 +23,10 @@ First, reconsider if your concerns wouldn't be addressed by switching settings (
 
 ```
 git clone --depth=1 git@github.com:maxplanck-ie/parkour2.git
+cd parkour2
 git checkout \
-  $(git describe --abbrev=0 --tags --match "[0-9]*" $(git rev-list --tags --max-count=1))  # switch to latest release ;)
+  $(git describe --abbrev=0 --tags --match "[0-9]*" \
+    $(git rev-list --tags --max-count=1))
 uv venv --python 3.13
 uv pip install -r backend/requirements/prod.txt
 ```
