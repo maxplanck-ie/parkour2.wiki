@@ -26,9 +26,10 @@ git clone --depth=1 git@github.com:maxplanck-ie/parkour2.git
 git checkout \
   $(git describe --abbrev=0 --tags --match "[0-9]*" $(git rev-list --tags --max-count=1))  # switch to latest release ;)
 uv venv --python 3.13
-source .venv/bin/activate
 uv pip install -r backend/requirements/prod.txt
 ```
+
+<!-- uv doesn't require, $ source .venv/bin/activate -->
 
 <!-- Our supported and tested python versions are listed with, $ grep python-version .github/workflows/django.yml | head -1 -->
 
