@@ -9,7 +9,6 @@ First, reconsider if your concerns wouldn't be addressed by switching settings (
   * **[Python](https://docs.astral.sh/uv/guides/install-python/)**
   * **[Virtualenv](https://docs.astral.sh/uv/pip/environments/)**
 * Optionals:
-  * Some knowledge on Django framework. _Steps listed bellow are best understood with some fundamentals of developer experience._
   * **PostgreSQL** database. _If not, we'll fallback to SQLite._
   * E-mail server, Open port, TLS certificates, DNS routing, Reverse Proxy, Backup strategy, etc.
 
