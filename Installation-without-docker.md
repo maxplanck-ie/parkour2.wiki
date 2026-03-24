@@ -3,12 +3,14 @@ First, reconsider if your concerns wouldn't be addressed by switching settings (
 ### Pre-requisites
 
 > [!NOTE]
-> In a server, you'll need to set passwords safely, configure the reverse proxy, configure TLS certificates in either Caddy or Nginx, add proper DNS records on your domain registrar, preserve data between docker runs, adjust the backup policy (e.g. with a remote/ off-site server), probably provision a mail server, etcetera. The following instructions are only meant to give you a glimpse into the ease of running our Web Application, ignoring all the system administration details. We highly recommend you get in contact to your IT department for a persistent installation. Nonetheless, the steps to get it up and running would be...
+> In a server, you'll need to set passwords safely, configure the reverse proxy, configure TLS certificates in either Caddy or Nginx, add proper DNS records on your domain registrar, preserve data on a database, adjust the backup policy (e.g. with a remote/ off-site server), probably provision a mail server, etcetera. The following instructions are only meant to give you a glimpse into the ease of running our Web Application, ignoring all the system administration details. We highly recommend you get in contact to your IT department for a persistent installation. Nonetheless, the steps to get it up and running would be...
 
-* Python (any version matching the ones specified here `grep python-version .github/workflows/django.yml`).
-* Virtualenv (e.g. python3-venv package from your distro's repositories).
-* PostgreSQL database (Django framework will administer tables inside it).
-* E-mail server, Open port, TLS certificates, DNS routing, Reverse Proxy, Backup strategy, etc.
+* **[uv](https://docs.astral.sh/uv/getting-started/installation/)** is highly recommended to manage both:
+  * **[Python](https://docs.astral.sh/uv/guides/install-python/)**
+  * **[Virtualenv](https://docs.astral.sh/uv/pip/environments/)**
+* Optionals:
+  * **PostgreSQL** database (Django will administer tables inside it). _If not, we'll fallback to SQLite._
+  * E-mail server, Open port, TLS certificates, DNS routing, Reverse Proxy, Backup strategy, etc.
 
 ## Steps
 
@@ -23,22 +25,24 @@ First, reconsider if your concerns wouldn't be addressed by switching settings (
 git clone --depth=1 git@github.com:maxplanck-ie/parkour2.git
 git checkout \
   $(git describe --abbrev=0 --tags --match "[0-9]*" $(git rev-list --tags --max-count=1))  # switch to latest release ;)
-python3 -m venv env_app
-source ./env_app/bin/activate
-pip install -r parkour_app/requirements/prod.txt
+uv venv --python 3.13
+source .venv/bin/activate
+uv pip install -r backend/requirements/prod.txt
 ```
+
+<!-- Our supported and tested python versions are listed with, $ grep python-version .github/workflows/django.yml | head -1 -->
 
 Now the core installation is done, you may move forward.
 
 #### Second
 
-We assume some environmental variables are set (e.g. `LANG`, `LC_TIME`, `TZ`, etc.) ... Next, you'll need to set further environmental variables (use `export` so that these are inherited by downstream processes). Take a look at `misc/parkour.env` to get an idea of what you'll need (e.g. `DATABASE_URL` is read by Django to authenticate with your PostgreSQL instance). <!--Optionally, add your email and password using the variables `SETUP_ADMIN_EMAIL` and `SETUP_ADMIN_PASSWORD`.--> Most of these variables may be skipped, we have added some sane defaults into the loading instructions at `parkour_app/settings/wui/base.py` (e.g. using SQLite if `DATABASE_URL` is unset).
+We assume some environmental variables are set (e.g. `LANG`, `LC_TIME`, `TZ`, etc.) ... Next, you'll need to set further environmental variables (use `export` so that these are inherited by downstream processes). Take a look at `misc/parkour.env` to get an idea of what you'll need (e.g. `DATABASE_URL` is read by Django to authenticate with your PostgreSQL instance). <!--Optionally, add your email and password using the variables `SETUP_ADMIN_EMAIL` and `SETUP_ADMIN_PASSWORD`.--> Most of these variables may be skipped, we have added some sane defaults into the loading instructions at `backend/settings/wui/base.py` (e.g. using SQLite if `DATABASE_URL` is unset).
 
 A very important variable is `DJANGO_SETTINGS_MODULE`. You should also set this, e.g. to `wui.settings.prod`, so that the application will be using `wui/settings/prod.py` as settings module with the configuration of everything around the core (e.g. static files URL).
 
 #### Third
 
-Next, change directory into the `parkour_app/` subfolder. From now on, all commands will assume this positioning.
+Next, change directory into the `backend/` subfolder. From now on, all commands will assume this positioning.
 
 #### Fourth
 
@@ -50,11 +54,11 @@ gunicorn wui.wsgi:application -t 600 -w 4 -b :8000
 
 #### Fifth
 
-At this point, the database is empty. Before populating it, we'd need to define the schema (e.g. creating empty tables, defining relation between columns/ foreign keys, etc.) For this, run `python manage.py migrate --traceback`. The command will run all the django-generated code matching the Model definitions of our application (e.g. files matching `parkour_app/**/migrations/*.py`)
+At this point, the database is empty. Before populating it, we'd need to define the schema (e.g. creating empty tables, defining relation between columns/ foreign keys, etc.) For this, run `python manage.py migrate --traceback`. The command will run all the django-generated code matching the Model definitions of our application (e.g. files matching `backend/**/migrations/*.py`)
 
 #### Sixth
 
-Optinally, pre-load some data: `python manage.py load_initial_data`. You may edit [fixtures](https://docs.djangoproject.com/en/latest/howto/initial-data) manually (e.g. files matching `parkour_app/**/fixtures/*.json`). For further details, check [Loading Initial Data](https://github.com/maxplanck-ie/parkour2/wiki/Initial-data). Please note that since the primary keys (pk) are defined in such files; every time you re-load these JSON Fixtures, the database is gracefully overwritten on these items. You might prefer saving customizations with `pg_dump`.
+Optinally, pre-load some data: `python manage.py load_initial_data`. You may edit [fixtures](https://docs.djangoproject.com/en/latest/howto/initial-data) manually (e.g. files matching `backend/**/fixtures/*.json`). For further details, check [Loading Initial Data](https://github.com/maxplanck-ie/parkour2/wiki/Initial-data). Please note that since the primary keys (pk) are defined in such files; every time you re-load these JSON Fixtures, the database is gracefully overwritten on these items. You might prefer saving customizations with `pg_dump`.
 
 #### Seventh
 
@@ -73,4 +77,4 @@ Add any required cronjobs for [a proper backup strategy](https://github.com/maxp
 
 Take a look at [other administrative commands](https://github.com/maxplanck-ie/parkour2/wiki/DevOps), like `django-admin dumpdata` and/ or the database `pg_dump` & `pg_restore`. Even if you're not using docker, running `make help` for checking the essentials is highly recommended. And, upon the rules listed there, you may always execute in dry-run mode (e.g. `make -n save-postgres`) to see the sequence of instructions.
 
-Of course, `make` shall be run from the repository root, one level up from your current work directory, `parkour_app`.
+Of course, `make` shall be run from the repository root, one level up from your current work directory, `backend`.
