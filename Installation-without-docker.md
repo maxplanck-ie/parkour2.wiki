@@ -12,7 +12,7 @@ First, reconsider if your concerns wouldn't be addressed by switching settings (
   * **PostgreSQL** database. _If not, we'll fallback to SQLite._
   * E-mail server, Open port, TLS certificates, DNS routing, Reverse Proxy, Backup strategy, etc.
 
-## Steps
+## Backend
 
 > [!WARNING]
 > Execute these commands as the user that will be running/ exposing the application.
@@ -81,3 +81,17 @@ Add any required cronjobs for [a proper backup strategy](https://github.com/maxp
 Take a look at [other administrative commands](https://github.com/maxplanck-ie/parkour2/wiki/DevOps), like `django-admin dumpdata` and/ or the database `pg_dump` & `pg_restore`. Even if you're not using docker, running `make help` for checking the essentials is highly recommended. And, upon the rules listed there, you may always execute in dry-run mode (e.g. `make -n save-postgres`) to see the sequence of instructions.
 
 Of course, `make` shall be run from the repository root, one level up from your current work directory, `backend`.
+
+## Frontend
+
+#### First
+
+Install npm following the [official docs](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)
+
+#### Second
+
+npm install vite/vue and build it, then...
+
+#### Third
+
+`npm run start-prod`
