@@ -1,13 +1,16 @@
 ## 🚀 Administration
 
-- Installation **[With Docker](https://github.com/maxplanck-ie/parkour2/wiki/Installation)** || [Without Containers](https://github.com/maxplanck-ie/parkour2/wiki/Installation-without-docker)
-  - [Loading Initial Data](https://github.com/maxplanck-ie/parkour2/wiki/Initial-data)
-  - [Backups](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore)
-  - [Goodies](https://github.com/maxplanck-ie/parkour2/wiki/Goodies)
+- Installation
+  - **[With Docker](https://github.com/maxplanck-ie/parkour2/wiki/Installation)**
+    - [Loading Initial Data](https://github.com/maxplanck-ie/parkour2/wiki/Initial-data)
+    - [Backups](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore)
+  - [Without Containers](https://github.com/maxplanck-ie/parkour2/wiki/Installation-without-docker) [new!]
 - **[Maintenance (DevOps)](https://github.com/maxplanck-ie/parkour2/wiki/DevOps)**
   - [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating)
   - [Cronjobs](https://github.com/maxplanck-ie/parkour2/wiki/Cronjobs)
-  - [Import Plate Indeces](https://github.com/maxplanck-ie/parkour2/wiki/ImportPlateIndeces)
+  - General (or, independent-to-containers)
+    - [Import Plate Indeces](https://github.com/maxplanck-ie/parkour2/wiki/ImportPlateIndeces)
+    - [Goodies](https://github.com/maxplanck-ie/parkour2/wiki/Goodies)
 
 <!--  These next two sub-items are deprecated ever since we have a new docker container for the VueJS frontend. IDK if people that asked about it wants to further maintain the pages, they are hidden, at least for now -- Adrian (2024.01.31)
 - Installation: [Manually, without Docker](https://github.com/maxplanck-ie/parkour2/wiki/Installation-without-docker)
