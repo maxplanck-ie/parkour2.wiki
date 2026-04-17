@@ -356,10 +356,11 @@ Once you confirm everything works:
    - `npm run build` (or `npm run start-prod`) and serve static files via Nginx/Caddy
 3. Put everything behind HTTPS (TLS) and expose only ports 80/443 publicly
 
+<!-- TODO for an LLM maybe some other day
 If you want, we can add copy-pasteable examples for:
 - a `parkour2-backend.service` systemd unit (Gunicorn + venv + env vars)
 - a `parkour2-frontend.service` unit (serving `dist/`)
-- a minimal Nginx or Caddy reverse proxy config
+- a minimal Nginx or Caddy reverse proxy config -->
 
 ---
 
