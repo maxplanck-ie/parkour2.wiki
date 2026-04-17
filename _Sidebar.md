@@ -1,6 +1,6 @@
 ## 🚀 Administration
 
-- **[Installation](https://github.com/maxplanck-ie/parkour2/wiki/Installation)**
+- Installation **[With Docker](https://github.com/maxplanck-ie/parkour2/wiki/Installation)** || [Without Containers](https://github.com/maxplanck-ie/parkour2/wiki/Installation-without-docker)
   - [Loading Initial Data](https://github.com/maxplanck-ie/parkour2/wiki/Initial-data)
   - [Backups](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore)
   - [Goodies](https://github.com/maxplanck-ie/parkour2/wiki/Goodies)
