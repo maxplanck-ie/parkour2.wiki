@@ -347,23 +347,6 @@ This gives you another perspective on what the frontend is showing.
 
 ---
 
-## Next steps (recommended)
-
-Once you confirm everything works:
-
-1. Run the backend via **systemd** (start on boot, restart on crash, central logs)
-2. For the frontend, prefer a production approach:
-   - `npm run build` (or `npm run start-prod`) and serve static files via Nginx/Caddy
-3. Put everything behind HTTPS (TLS) and expose only ports 80/443 publicly
-
-<!-- TODO for an LLM maybe some other day
-If you want, we can add copy-pasteable examples for:
-- a `parkour2-backend.service` systemd unit (Gunicorn + venv + env vars)
-- a `parkour2-frontend.service` unit (serving `dist/`)
-- a minimal Nginx or Caddy reverse proxy config -->
-
----
-
 ## Troubleshooting (common mistakes)
 
 - **`ModuleNotFoundError: wui`**
@@ -375,9 +358,172 @@ If you want, we can add copy-pasteable examples for:
 - **Port not reachable**
   - Firewall/security group is blocking it.
 
-When asking for help, include:
-- the OS/distro
-- the exact commands you ran
-- the error output / traceback
-- the URLs you tried
-- (redacted) env vars (never paste passwords)
+---
+
+## Next steps (recommended)
+
+Once you confirm everything works:
+
+1. Run the backend via **systemd** (start on boot, restart on crash, central logs)
+2. For the frontend, prefer a production approach:
+   - `npm run build` (or `npm run start-prod`) and serve static files via Nginx/Caddy
+3. Put everything behind HTTPS (TLS) and expose only ports 80/443 publicly
+4. Migrate from SQLite to PostgreSQL. See below.
+
+---
+
+## Optional: migrate from SQLite to PostgreSQL
+
+If your installation grows beyond a tiny test setup, you can move from SQLite to PostgreSQL.
+The backend already supports `DATABASE_URL`, and backend requirements include `psycopg2`.
+
+This section assumes:
+- you already have a working SQLite-based install from steps above
+- your backend is in `parkour2/backend`
+- your venv is active
+
+### Step 12 - Install PostgreSQL
+
+Install PostgreSQL using your distro package manager.
+
+Debian/Ubuntu:
+
+```bash
+sudo apt update
+sudo apt install -y postgresql postgresql-contrib
+sudo systemctl enable --now postgresql
+```
+
+RHEL/Fedora:
+
+```bash
+sudo dnf install -y postgresql-server postgresql-contrib
+sudo postgresql-setup --initdb
+sudo systemctl enable --now postgresql
+```
+
+### Step 13 - Create a PostgreSQL user and database
+
+Open psql as the `postgres` superuser:
+
+```bash
+sudo -u postgres psql
+```
+
+In psql, run:
+
+```sql
+CREATE USER parkour_app WITH PASSWORD 'CHANGE_ME_STRONG_PASSWORD';
+CREATE DATABASE parkour2 OWNER parkour_app;
+ALTER ROLE parkour_app SET client_encoding TO 'UTF8';
+ALTER ROLE parkour_app SET default_transaction_isolation TO 'read committed';
+ALTER ROLE parkour_app SET timezone TO 'UTC';
+\q
+```
+
+Optional connectivity check:
+
+```bash
+psql "postgresql://parkour_app:CHANGE_ME_STRONG_PASSWORD@127.0.0.1:5432/parkour2" -c "SELECT version();"
+```
+
+### Step 14 - Stop the backend before migration
+
+If running manually, stop Gunicorn with `Ctrl+C` in the backend terminal.
+
+If running as a service:
+
+```bash
+sudo systemctl stop parkour2-backend
+```
+
+### Step 15 - Export data from SQLite
+
+From `parkour2/backend` (while still using SQLite settings):
+
+```bash
+python manage.py dumpdata \
+  --natural-foreign \
+  --natural-primary \
+  -e contenttypes \
+  -e auth.Permission \
+  > /tmp/parkour2-sqlite-export.json
+```
+
+### Step 16 - Point Django to PostgreSQL
+
+Set environment variables (same shell/session where you run Django/Gunicorn):
+
+```bash
+export DJANGO_SETTINGS_MODULE="wui.settings.prod"
+export DATABASE_URL="postgresql://parkour_app:CHANGE_ME_STRONG_PASSWORD@127.0.0.1:5432/parkour2"
+```
+
+If you use systemd, put these values in your service `Environment=` or `EnvironmentFile=` so they survive reboot.
+
+### Step 17 - Run migrations on PostgreSQL
+
+From `parkour2/backend`:
+
+```bash
+python manage.py migrate --traceback
+```
+
+### Step 18 - Import previous data into PostgreSQL
+
+```bash
+python manage.py loaddata /tmp/parkour2-sqlite-export.json
+```
+
+If you prefer a clean PostgreSQL start (without old SQLite data), skip dump/load and instead run:
+
+```bash
+python manage.py load_initial_data
+python manage.py createsuperuser
+```
+
+### Step 19 - Restart the app and use PostgreSQL
+
+Manual backend run:
+
+```bash
+gunicorn wui.wsgi:application --bind=0.0.0.0:8000
+```
+
+Systemd backend run:
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl start parkour2-backend
+sudo systemctl status parkour2-backend
+```
+
+Frontend restart (if needed):
+
+```bash
+cd ../frontend
+npm run start-prod
+```
+
+### Step 20 - Verify Django is using PostgreSQL
+
+From `parkour2/backend`:
+
+```bash
+python manage.py shell -c "from django.db import connection; print(connection.vendor, connection.settings_dict.get('NAME'))"
+```
+
+Expected output starts with:
+
+- `postgresql`
+
+---
+
+## PostgreSQL switch troubleshooting
+
+- **Connection errors (`password authentication failed`, `could not connect`)**
+  - Verify `DATABASE_URL`, host/port, and PostgreSQL service status.
+- **App still uses SQLite**
+  - The process did not receive the new `DATABASE_URL` (common with systemd unit env mismatch).
+- **No data after migration**
+  - Ensure `loaddata` succeeded and that backend was restarted after env changes.
