@@ -10,6 +10,50 @@ If your main concern is “Docker runs as root”, consider alternatives first:
 
 If you still want *no containers at all*, continue below.
 
+## Table of contents
+
+- [What you are installing (mental model)](#what-you-are-installing-mental-model)
+- [Before you start (important)](#before-you-start-important)
+- [Pre-requisites](#pre-requisites)
+  - [Server requirements](#server-requirements)
+  - [Software requirements](#software-requirements)
+- [Step-by-step installation (from empty server to working UI)](#step-by-step-installation-from-empty-server-to-working-ui)
+  - [Step 1 — Get the code](#step-1--get-the-code)
+    - [Choose a stable version (recommended)](#choose-a-stable-version-recommended)
+  - [Step 2 — Backend setup (Python / Django)](#step-2--backend-setup-python--django)
+    - [2.1 Create and activate a Python environment (venv)](#21-create-and-activate-a-python-environment-venv)
+    - [2.2 Install backend dependencies](#22-install-backend-dependencies)
+  - [Step 3 — Configure the backend (simple SQLite mode)](#step-3--configure-the-backend-simple-sqlite-mode)
+    - [3.1 Select production settings](#31-select-production-settings)
+    - [3.2 Use SQLite (keep it simple)](#32-use-sqlite-keep-it-simple)
+  - [Step 4 — Initialize the database (migrations)](#step-4--initialize-the-database-migrations)
+  - [Step 5 — Load initial data (fixtures) so the UI isn’t empty](#step-5--load-initial-data-fixtures-so-the-ui-isnt-empty)
+  - [Step 6 — Create an admin account (so you can log in)](#step-6--create-an-admin-account-so-you-can-log-in)
+  - [Step 7 — Run the backend (Gunicorn)](#step-7--run-the-backend-gunicorn)
+  - [Step 8 — Frontend setup (Vue + Vite)](#step-8--frontend-setup-vue--vite)
+    - [8.1 Open a second terminal](#81-open-a-second-terminal)
+    - [8.2 Start the frontend (recommended “simple” approach)](#82-start-the-frontend-recommended-simple-approach)
+    - [8.3 Alternative: “production-like” build + simple static server](#83-alternative-production-like-build--simple-static-server)
+  - [Step 9 — Connect frontend ↔ backend (API URL)](#step-9--connect-frontend-↔-backend-api-url)
+  - [Step 10 — End-to-end test: from empty install to a working UI](#step-10--end-to-end-test-from-empty-install-to-a-working-ui)
+    - [10.1 Log in via the frontend](#101-log-in-via-the-frontend)
+    - [10.2 Confirm initial content exists](#102-confirm-initial-content-exists)
+  - [Step 11 — Use the Django admin panel (see fixtures “from the backend”)](#step-11--use-the-django-admin-panel-see-fixtures-from-the-backend)
+- [Troubleshooting (common mistakes)](#troubleshooting-common-mistakes)
+- [Next steps (recommended)](#next-steps-recommended)
+- [Optional: migrate from SQLite to PostgreSQL](#optional-migrate-from-sqlite-to-postgresql)
+  - [Step 12 - Install PostgreSQL](#step-12---install-postgresql)
+  - [Step 13 - Create a PostgreSQL user and database](#step-13---create-a-postgresql-user-and-database)
+  - [Step 14 - Stop the backend before migration](#step-14---stop-the-backend-before-migration)
+  - [Step 15 - Export data from SQLite](#step-15---export-data-from-sqlite)
+  - [Step 16 - Point Django to PostgreSQL](#step-16---point-django-to-postgresql)
+  - [Step 17 - Run migrations on PostgreSQL](#step-17---run-migrations-on-postgresql)
+  - [Step 18 - Import previous data into PostgreSQL](#step-18---import-previous-data-into-postgresql)
+  - [Step 19 - Restart the app and use PostgreSQL](#step-19---restart-the-app-and-use-postgresql)
+  - [Step 20 - Verify Django is using PostgreSQL](#step-20---verify-django-is-using-postgresql)
+- [PostgreSQL switch troubleshooting](#postgresql-switch-troubleshooting)
+- [PostgreSQL snapshots with rsnapshot](#postgresql-snapshots-with-rsnapshot)
+
 ---
 
 ## What you are installing (mental model)
@@ -527,3 +571,67 @@ Expected output starts with:
   - The process did not receive the new `DATABASE_URL` (common with systemd unit env mismatch).
 - **No data after migration**
   - Ensure `loaddata` succeeded and that backend was restarted after env changes.
+
+---
+
+## PostgreSQL snapshots with rsnapshot
+
+The project ships an rsnapshot configuration file at `parkour2/misc/rsnapshot/config/rsnapshot.conf`. This non-Docker install can reuse the same config semantics, but on a bare-metal host you should map the backup root and paths to local directories instead of Docker mounts.
+
+### Use the shipped rsnapshot configuration
+
+The shipped config already includes:
+
+- `snapshot_root /.snapshots/`
+- Linux-local command paths such as `cmd_rsync`, `cmd_cp`, `cmd_rm`, `cmd_ssh`, `cmd_logger`, `cmd_du`, and `cmd_rsnapshot_diff`
+- a sample `backup` entry for local data under `backup /data/ localhost/`
+- a commented example `backup_script` line for PostgreSQL dumps:
+
+```text
+#backup_script	/usr/local/bin/backup_pgsql.sh	localhost/postgres/
+```
+
+The Docker-based project setup mounts `./misc/rsnapshot/config` into `/config` and `./misc/rsnapshot/backups` into `/.snapshots`, so reusing the same config file on a host install keeps the behavior aligned.
+
+### Backing up PostgreSQL safely
+
+For PostgreSQL, file-level rsync snapshots are only safe when the database is dumped consistently or the service is quiesced. The recommended host workflow is:
+
+1. Create a local dump directory, for example `/var/backups/parkour2-postgres`
+2. Add a script such as `/usr/local/bin/backup_pgsql.sh`:
+
+```bash
+#!/bin/sh
+set -e
+mkdir -p /var/backups/parkour2-postgres
+pg_dumpall > /var/backups/parkour2-postgres/parkour2-$(date +%F_%H%M%S).sql
+```
+
+3. Make the script executable:
+
+```bash
+chmod +x /usr/local/bin/backup_pgsql.sh
+```
+
+4. Enable the script in `parkour2/misc/rsnapshot/config/rsnapshot.conf`:
+
+```text
+backup_script /usr/local/bin/backup_pgsql.sh localhost/postgres/
+```
+
+If you prefer a filesystem backup of the PostgreSQL data directory, stop Postgres briefly first or use an LVM snapshot, then point rsnapshot at the clean copy. Do not rely on live copies of the Postgres data directory without one of these consistency guarantees.
+
+### Accessing rsnapshot backup data
+
+With the shipped config, snapshots will be stored under `/.snapshots/`. On a host install you can change that to a dedicated backup location, but keep the layout consistent with the project’s Docker setup.
+
+Recover PostgreSQL data from paths like:
+
+- `/.snapshots/halfy/localhost/postgres/`
+- `/.snapshots/daily/localhost/postgres/`
+
+Or, if you use a custom host path for `snapshot_root`, look in the corresponding interval folder under that root.
+
+### Integrating with the project’s rsnapshot schedule
+
+The repo also includes `parkour2/misc/rsnapshot/config/crontabs/root`, which defines the same halfy/daily/weekly/monthly/yearly schedule used by the Docker setup. On bare metal, you can reuse that schedule in the host root crontab or convert it into systemd timers if preferred.
