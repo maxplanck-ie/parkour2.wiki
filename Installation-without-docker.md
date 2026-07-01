@@ -199,7 +199,7 @@ What this does:
 
 ---
 
-### Step 5 — Load initial data (fixtures) so the UI isn’t empty
+### Step 5 — Load initial data (fixtures) if you want a starter dataset
 
 Load “starter” data:
 
@@ -208,8 +208,11 @@ python manage.py load_initial_data
 ```
 
 Why this matters:
+- This is optional. Parkour2 can run from an empty database and be populated manually through Django admin, via fixtures, or via a combination of both.
 - Without fixtures, the UI may look empty (no baseline entities configured).
-- Fixtures provide a starting point so you can see the app working.
+- Fixtures provide a starter dataset so you can see the app working sooner.
+- Fixtures are provided as editable JSON files and can be customized manually, or converted to YAML if you prefer.
+- You can also create and edit initial entities directly through Django admin instead of loading fixtures.
 
 More background:
 - Django fixtures docs: https://docs.djangoproject.com/en/latest/howto/initial-data
@@ -217,6 +220,7 @@ More background:
 
 > [!NOTE]
 > Fixtures can overwrite items with the same primary keys (IDs). In a real installation, plan fixture usage carefully.
+> If you use YAML fixtures, Django can load `.yaml`/`.yml` files as well when PyYAML is installed.
 
 ---
 
@@ -372,7 +376,7 @@ If the UI looks empty:
 
 ### Step 11 — Use the Django admin panel (see fixtures “from the backend”)
 
-The Django admin is a built-in management interface.
+The Django admin is a built-in management interface. You can use it to create or edit the initial dataset directly, either instead of fixtures or after loading fixtures for further customization.
 
 #### 11.1 Open Django admin
 Open:

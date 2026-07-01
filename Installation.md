@@ -32,7 +32,7 @@ That's it.
 
 #### Further customization
 
-Finally, use the cog icon in the top-right corner to access the 'Site Admin' panel. From there you could get going. Check the corresponding Wiki Post-Install sub-page: [Loading Initial Data](https://github.com/maxplanck-ie/parkour2/wiki/Initial-data) to bootstrap this process and get some guidelines.
+Finally, use the cog icon in the top-right corner to access the 'Site Admin' panel. From there you can configure the system manually, load starter fixtures, or use a combination of both. Loading fixtures is optional; they are provided as editable JSON starter data and can be customized directly in the fixtures or converted to YAML if preferred. Check the corresponding Wiki Post-Install sub-page: [Loading Initial Data](https://github.com/maxplanck-ie/parkour2/wiki/Initial-data) to bootstrap this process and get some guidelines.
 
 #### System Administration
 
@@ -44,10 +44,10 @@ Last, but not least, review `misc/parkour.env.ignore` settings and edit its cont
 ---
 
 > [!NOTE]
-> When you ran `make`, the default rule, `deploy` was triggered. This one, adjusted settings in webserver, and dockerfile, created a network namespace for the containers, installed django among other dependencies inside a python container, built another container with latest postgresql for the database, and last a container with the webserver (caddy). As a following step, all the static files (js, css, etc.) were copied over to the corresponding container to fully serve the application through hypertext protocol. <!--Finally, the fixtures files (json) were loaded, including the two default users.-->
+> When you ran `make`, the default rule, `deploy` was triggered. This one, adjusted settings in webserver, and dockerfile, created a network namespace for the containers, installed django among other dependencies inside a python container, built another container with latest postgresql for the database, and last a container with the webserver (caddy). As a following step, all the static files (js, css, etc.) were copied over to the corresponding container to fully serve the application through hypertext protocol.
 > 
-> <!--It's up to the System Administrator to decide if a simple SQLite database is enough. Yet, this kind of deployment wasn't tested in production, and we advise all contributors to stay away from changing the database provider.-->
->
+> Pre-populating the database with fixtures is optional. Parkour2 can start from an empty database and be populated manually through Django admin, via fixtures, or via a combination of both. If you want a starter dataset, use the fixtures JSON files; you can also edit them directly or convert them to YAML for your own customization workflow.
+> 
 > Remember, most `make` commands prepend `docker exec [-it] <container-name> <command>`. You'll need to use this to run commands inside the container. For example, starting an interactive root bash shell: `docker exec -it parkour2-django bash`, and then you may run anything else... for example `python manage.py shell_plus --ipython` is a handy command for any developer or contributor. If you're looking forward to being one, please check our Wiki's sub-page [CONTRIBUTING](https://github.com/maxplanck-ie/parkour2/wiki/Contributing).
 > 
 > <!-- 1. **Optionally**, you may load the database from our demo instance (as you would load any backup) with this "2 in 1" command: `docker cp demo.sqldump parkour2-postgres:/tmp/pg.dump && docker exec -it parkour2-postgres pg_restore
