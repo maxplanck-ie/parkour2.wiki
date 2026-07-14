@@ -13,19 +13,12 @@ Preferably, this should be done on the previous day(s). Tasks marked with a tick
 
 - [ ] Give a heads-up to both Bioinformatics and Sequencing Facility that you're about to do this.
 - [x] Check that the VM has enough storage, `df -h`, it should be able to accommodate two copies of your `media_dump` (e.g. 10 GiB).
-- [x] If needed, update the **User manual** accordingly.
 - [x] If there were changes to models. On parkour-dev, `make update-fixtures`. Then, stage and commit anything needed.
   - Formatting will be done by pre-commit hook. (Differences like the JSON values that are lists spanning multiple lines can be staged to commit.)
 - [x] If there was a new TLS certificate issued, replace `misc/cert.pem` with it.
-  - Permissions on these files were never an issue, but it's an insidious error if it ever happens. Furthermore, in our case, both key and chain usually stay the same. If that's not the case, check: `misc/key.pem` and `cat` 🐱 
-
-### Before moving forward
-
-We need to make a new release here, with a new version number assigned. So...
-
+  - Permissions on these files were never an issue, but it's an insidious error if it ever happens. Furthermore, in our case, both key and chain usually stay the same. If that's not the case, check the file `misc/key.pem` with your `cat` 🐱 
 - [x] Look at [Actions](https://github.com/maxplanck-ie/parkour2/actions), everything should be passing.
 - [ ] Proofread [updated `CHANGELOG.md` file contents](https://github.com/maxplanck-ie/parkour2/blob/develop/CHANGELOG.md), it should reflect the most relevant PRs.
-- [ ] Adjust release version with current date/ version number at `backend/common/templates/login.html`, `add, commit, and push` those changes to the remote repo.
 - [ ] `git tag yy.mm.dd && git push --tags`
 - [ ] Make a pre-release on GitHub, with date/ version number as title and changelog contents as description.
 
@@ -108,6 +101,9 @@ ln -s /parkour/backups ~/parkour2/misc/rsnapshot/backups
 > Our rsnapshot backups goes to the ZFS Volume mounted at `/parkour/backups`, for that matter we're using such a symbolic link ;)
 
 #### Config & Go LIVE!
+
+> [!NOTE]
+> **Recommended:** Edit the file `misc/parkour.env.ignore` to update `INSTANCE_VERSION`. Else, having it empty, will have it set to current date when running `make prod` (and reset it on new deployments.)
 
 ```
 cp ~/pk2_old/misc/parkour.env.ignore ~/parkour2/misc/
