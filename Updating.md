@@ -102,8 +102,7 @@ ln -s /parkour/backups ~/parkour2/misc/rsnapshot/backups
 
 #### Config & Go LIVE!
 
-> [!NOTE]
-> **Recommended:** Edit the file `misc/parkour.env.ignore` to update `INSTANCE_VERSION`. Else, having it empty, will have it set to current date when running `make prod` (and reset it on new deployments.)
+**Recommended:** Edit the file `misc/parkour.env.ignore` to update `INSTANCE_VERSION`. Else, having it empty, will have it set to current date when running `make prod` (and reset it on new deployments.)
 
 ```
 cp ~/pk2_old/misc/parkour.env.ignore ~/parkour2/misc/
@@ -112,10 +111,10 @@ cp -av ~/pk2_old/misc/*.sqldump ~/parkour2/misc/
 cp ~/pk2_old/misc/*.pem ~/parkour2/misc/
 sync
 make --directory ~/parkour2 prod clearpy prod db-migras
-
 ```
 
-In this command, we are now assuming there were changes to any models' field, otherwise just `db` would be enough instead of `db-migras`.
+> [!NOTE]
+> In this command, we are now assuming there were changes to any models' field, otherwise just `db` would be enough instead of `db-migras`.
 
 Finally, start loading the media files (again, this is a slow process...)
 
