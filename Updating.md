@@ -48,7 +48,7 @@ make --directory ~/parkour2 sweep
 rm -rf ~/pk2_old
 date >> ~/last.txt
 docker ps >> ~/last.txt
-git -C ~/parkour2 log | head -1 >> ~/last.txt
+git --git-dir="$HOME/parkour2/.git" --work-tree="$HOME/parkour2" log | head -1 >> ~/last.txt
 make --directory ~/parkour2 save-media
 
 ```
