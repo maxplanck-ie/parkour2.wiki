@@ -12,7 +12,6 @@ Steps Overview (TOC)
 Preferably, this should be done on the previous day(s). Tasks marked with a tick may be skipped safely.
 
 - [ ] Give a heads-up to both Bioinformatics and Sequencing Facility that you're about to do this.
-- [x] Check that the VM has enough storage, `df -h`, it should be able to accommodate two copies of your `media_dump` (e.g. 10 GiB).
 - [x] If there were changes to models. On parkour-dev, `make update-fixtures`. Then, stage and commit anything needed.
   - Formatting will be done by pre-commit hook. (Differences like the JSON values that are lists spanning multiple lines can be staged to commit.)
 - [x] If there was a new TLS certificate issued, replace `misc/cert.pem` with it.
