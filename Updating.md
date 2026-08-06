@@ -51,6 +51,21 @@ git --git-dir="$HOME/parkour2/.git" --work-tree="$HOME/parkour2" log | head -1 >
 
 ```
 
+> [!NOTE]
+> **One-time migration (do this only during the first release after adopting
+> the media bind mount):** check `df -h` has enough free space to accommodate
+> one full copy of the current media volume, then run
+> `make --directory ~/parkour2 save-media` now, in parallel with the steps
+> below. Once it finishes, confirm `/root/pk2media` does not already exist
+> (e.g. from a previously retried migration — otherwise this `mv` would nest
+> the copy inside it instead of creating it), then run
+> `mv ~/parkour2/media_dump /root/pk2media`. From this release onward, media
+> lives permanently at `/root/pk2media` on the host and the steps below never
+> touch it again.
+
+> [!WARNING]
+> Do not run the `ln -s /root/pk2media ~/parkour2/media` step further down in **New Deployment** until this migration's `mv` has actually finished. Same rule as the `save-media`/`docker compose build` pattern above: only proceed once the parallel background task has completed.
+
 Meanwhile, go into your development/ staging VM (e.g. `parkour-dev`) and start the app that's a mirror (code and data) of production:
 
 ```
@@ -79,14 +94,6 @@ mv ~/parkour2 ~/pk2_old
 
 The `~/pk2_old` folder is for quick and easy restoration, you will simply need to come back to this folder, rename it, and run the corresponding `make` commands to re-deploy the service with the proper backup data that's in place.
 
-> [!NOTE]
-> **One-time migration (do this only on the first release after adopting the
-> media bind mount):** before proceeding, run
-> `make --directory ~/parkour2 save-media` once, by hand, then
-> `mv ~/parkour2/media_dump /root/pk2media`. From this release onward, media
-> lives permanently at `/root/pk2media` on the host and the steps below never
-> touch it again.
-
 ## New Deployment
 
 > [!WARNING]
@@ -102,7 +109,7 @@ ln -s /root/pk2media ~/parkour2/media
 ```
 
 > [!NOTE]
-> Our rsnapshot backups goes to the ZFS Volume mounted at `/parkour/backups`, for that matter we're using such a symbolic link ;) Media files work the same way: `/root/pk2media` is the permanent, persistent-across-releases directory, and `~/parkour2/media` is just this release's symlink to it.
+> Our rsnapshot backups goes to the ZFS Volume mounted at `/parkour/backups`, for that matter we're using such a symbolic link ;) Media files work the same way: `/root/pk2media` is the permanent, persistent-across-releases directory, and `~/parkour2/media` is just this release's symlink to it. Because of that, when the *next* release runs `rm -rf ~/pk2_old` (in the Backup section above), it only deletes this release's `media` symlink — not the real, persistent `/root/pk2media` directory it points to — so that `rm -rf` is safe.
 
 #### Config & Go LIVE!
 
@@ -141,4 +148,5 @@ Just a few last things that need to be taken care of...
 - [x] Update parkour-demo (at least once per year.)
 - [x] If there was a new TLS certificate, check its expiration date and set a calendar reminder.
 - [ ] `parkour-dev` VM is running on the previous release. Fix that: `make down; git switch -; make dev-migras`
+- [ ] **If this was the one-time media migration release:** the old `parkour2_media` Docker volume is now orphaned (media lives at `/root/pk2media` instead). Keep it around as a rollback safety net until this release is confirmed working, then remove it with `docker volume rm parkour2_media`.
 - [ ] Develop new features, viel spaß 👍🏽 

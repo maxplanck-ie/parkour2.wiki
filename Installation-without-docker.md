@@ -584,7 +584,7 @@ Expected output starts with:
 The project ships an rsnapshot configuration file at `parkour2/misc/rsnapshot/config/rsnapshot.conf`. This non-Docker install can reuse the same config semantics, but on a bare-metal host you should map the backup root and paths to local directories instead of Docker mounts.
 
 > [!NOTE]
-> rsnapshot should cover both the database and the Django media/upload directory. For Docker this is the `parkour2_media` volume; for a bare-metal install it is the host path configured as `MEDIA_ROOT`. The configuration file already covers it when your media and upload directory is under `/data` on the host.
+> rsnapshot should cover both the database and the Django media/upload directory. For Docker this is a bind-mounted host directory (not a named volume) — `/root/pk2media` on the VMs, mounted into the container as `./media`; for a bare-metal install it is the host path configured as `MEDIA_ROOT`. The configuration file already covers it when your media and upload directory is under `/data` on the host.
 
 ### Use the shipped rsnapshot configuration
 

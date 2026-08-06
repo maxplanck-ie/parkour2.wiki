@@ -16,7 +16,7 @@
 
 * List most common available routines: `make help`.
 
-* Instant back-up from running instance: `make save-postgres save-media`. 
+* Instant back-up from running instance: `make save-postgres`. Media files are no longer a Docker volume shuttled by a `make` rule — they live as a plain directory on the host (`/root/pk2media` on the VMs, bind-mounted into the container as `./media`), so backing them up is just backing up a directory (`cp`/`rsync`/whatever host-level approach you use elsewhere). In practice you don't need to do this by hand at all: `misc/rsnapshot.yml` already covers it, since the `parkour2-rsnapshot` container has that same host directory mounted and includes it in its regular snapshots.
 
 * Turning it off: `make down`. Or, without removing containers: `make stop`.
 
@@ -24,7 +24,7 @@
 
 * Instant SQL restoration to running instance: `make db`. Assuming there's a previous SQL back-up (`misc/*.sqldump` file.)
 
-* Instant restoration of media files: `make load-media`. 
+* Instant restoration of media files: no `make` rule needed anymore — since media is a plain host directory (`/root/pk2media`), restoring it is a matter of pointing `./media` at (or copying into) the desired backup copy of that directory, e.g. from the `parkour2-rsnapshot` container's snapshots.
 
 > [!NOTE]
 > We have two VMs. First, production (hostname: `parkour`), and secondly, a staging environment (hostname: `parkour-test`). In both cases, the directory that holds the repo is `~/parkour2`.
