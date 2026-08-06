@@ -49,7 +49,6 @@ rm -rf ~/pk2_old
 date >> ~/last.txt
 docker ps >> ~/last.txt
 git --git-dir="$HOME/parkour2/.git" --work-tree="$HOME/parkour2" log | head -1 >> ~/last.txt
-make --directory ~/parkour2 save-media
 
 ```
 
@@ -68,9 +67,6 @@ docker exec parkour2-django python manage.py check
 
 Open this app in a browser tab, navigate submodules (Library Preparation, Index Generator, Pooling, Load Flowcells, etc.); and confirm that all numbers look the same as production. We'll come back to this mirror to check everything is good, once we finish the whole process...
 
-> [!WARNING]
-> Only proceed if the `save-media` process that was left in a previous terminal has actually finished.
-
 Now, take some last backup measures, and turn everything off:
 
 ```
@@ -84,6 +80,14 @@ mv ~/parkour2 ~/pk2_old
 
 The `~/pk2_old` folder is for quick and easy restoration, you will simply need to come back to this folder, rename it, and run the corresponding `make` commands to re-deploy the service with the proper backup data that's in place.
 
+> [!NOTE]
+> **One-time migration (do this only on the first release after adopting the
+> media bind mount):** before proceeding, run
+> `make --directory ~/parkour2 save-media` once, by hand, then
+> `mv ~/parkour2/media_dump /root/pk2media`. From this release onward, media
+> lives permanently at `/root/pk2media` on the host and the steps below never
+> touch it again.
+
 ## New Deployment
 
 > [!WARNING]
@@ -94,11 +98,12 @@ The `~/pk2_old` folder is for quick and easy restoration, you will simply need t
 ```
 mv ~/upgrade/parkour2 ~/
 ln -s /parkour/backups ~/parkour2/misc/rsnapshot/backups
+ln -s /root/pk2media ~/parkour2/media
 
 ```
 
 > [!NOTE]
-> Our rsnapshot backups goes to the ZFS Volume mounted at `/parkour/backups`, for that matter we're using such a symbolic link ;)
+> Our rsnapshot backups goes to the ZFS Volume mounted at `/parkour/backups`, for that matter we're using such a symbolic link ;) Media files work the same way: `/root/pk2media` is the permanent, persistent-across-releases directory, and `~/parkour2/media` is just this release's symlink to it.
 
 #### Config & Go LIVE!
 
@@ -116,25 +121,15 @@ make --directory ~/parkour2 prod clearpy prod db-migras
 > [!NOTE]
 > In this command, we are now assuming there were changes to any models' field, otherwise just `db` would be enough instead of `db-migras`.
 
-Finally, start loading the media files (again, this is a slow process...)
-
-```
-ln -s ~/pk2_old/media_dump ~/parkour2/media_dump
-make --directory ~/parkour2 load-media
-
-```
-
 > [!IMPORTANT]
-> In the meantime, check that everything looks "normal" _(e.g. compare to our `parkour-dev` mirror.)_ Once everything checks, we're ready to move forward.
+> Check that everything looks "normal" _(e.g. compare to our `parkour-dev` mirror.)_ Once everything checks, we're ready to move forward.
 
 ```
 make --directory ~/parkour2 save-postgres tar-old-migras
-docker exec parkour2-rsnapshot rsnapshot halfy  ## only run this if load-media has finished!
+docker exec parkour2-rsnapshot rsnapshot halfy
 date >> ~/last.txt
 echo -e "SUCCESS\n\n" >> ~/last.txt
 docker system prune -a -f
-rm ~/parkour2/media_dump  ## clear symlink
-mv ~/pk2_old/media_dump ~/parkour2/  ## move things over!
 
 ```
 
