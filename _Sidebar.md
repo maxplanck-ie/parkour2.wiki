@@ -10,20 +10,19 @@
   - [Cronjobs](https://github.com/maxplanck-ie/parkour2/wiki/Cronjobs)
   - General (or, independent-to-containers)
     - [Import Plate Indeces](https://github.com/maxplanck-ie/parkour2/wiki/ImportPlateIndeces)
-    - [Goodies](https://github.com/maxplanck-ie/parkour2/wiki/Goodies)
 
-<!--  These next two sub-items are deprecated ever since we have a new docker container for the VueJS frontend. IDK if people that asked about it wants to further maintain the pages, they are hidden, at least for now -- Adrian (2024.01.31)
-- Installation: [Manually, without Docker](https://github.com/maxplanck-ie/parkour2/wiki/Installation-without-docker)
+<!-- 
+- [Goodies](https://github.com/maxplanck-ie/parkour2/wiki/Goodies)
 - Updating: [Manually, without Docker](https://github.com/maxplanck-ie/parkour2/wiki/Updating-without-docker)
+- Contributing
+    * [Sencha CMD](https://github.com/maxplanck-ie/parkour2/wiki/Sencha-CMD)
+    * [Vue.js](https://github.com/maxplanck-ie/parkour2/wiki/Vue.js)
 -->
 
 ## ⌨️ Development
 
 * **[CHANGELOG](https://github.com/maxplanck-ie/parkour2/blob/develop/CHANGELOG.md)**
 * [Contributing](https://github.com/maxplanck-ie/parkour2/wiki/Contributing)
-  * Frontend Frameworks:
-    * [Sencha CMD](https://github.com/maxplanck-ie/parkour2/wiki/Sencha-CMD)
-    * [Vue.js](https://github.com/maxplanck-ie/parkour2/wiki/Vue.js)
 
 #### 📕 User Manual
 
