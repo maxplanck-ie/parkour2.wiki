@@ -68,7 +68,7 @@ sencha app build  ## or: sencha app build <production|development>
 Either manually, by navigating to `parkour2/` and running
 
 ```
-./manage.py collectstatic --noinput --settings=wui.settings.dev # or ./manage.py collectstatic --noinput --settings=wui.settings.prod
+./manage.py collectstatic --noinput --settings=config.settings.dev # or ./manage.py collectstatic --noinput --settings=config.settings.prod
 ```
 
 Or using our Makefile rule:

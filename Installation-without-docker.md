@@ -161,12 +161,12 @@ Parkour2 reads configuration from environment variables.
 
 Your production settings file is:
 
-- `backend/wui/settings/prod.py`
+- `backend/config/settings/prod.py`
 
 Export:
 
 ```bash
-export DJANGO_SETTINGS_MODULE="wui.settings.prod"
+export DJANGO_SETTINGS_MODULE="config.settings.prod"
 ```
 
 #### 3.2 Use SQLite (keep it simple)
@@ -247,7 +247,7 @@ Run the backend using the same directive as the backend Dockerfile.
 From `backend/` (venv still active):
 
 ```bash
-gunicorn wui.wsgi:application --bind=0.0.0.0:8000
+gunicorn config.wsgi:application --bind=0.0.0.0:8000
 ```
 
 Now the backend should be reachable at:
@@ -398,7 +398,7 @@ This gives you another perspective on what the frontend is showing.
 
 ## Troubleshooting (common mistakes)
 
-- **`ModuleNotFoundError: wui`**
+- **`ModuleNotFoundError: config`**
   - Run Gunicorn from inside `backend/` (or ensure Python path includes it).
 - **Frontend loads but can’t log in / no data**
   - The frontend is not pointing to the backend URL, or CORS/proxy settings are wrong.
@@ -504,7 +504,7 @@ python manage.py dumpdata \
 Set environment variables (same shell/session where you run Django/Gunicorn):
 
 ```bash
-export DJANGO_SETTINGS_MODULE="wui.settings.prod"
+export DJANGO_SETTINGS_MODULE="config.settings.prod"
 export DATABASE_URL="postgresql://parkour_app:CHANGE_ME_STRONG_PASSWORD@127.0.0.1:5432/parkour2"
 ```
 
@@ -536,7 +536,7 @@ python manage.py createsuperuser
 Manual backend run:
 
 ```bash
-gunicorn wui.wsgi:application --bind=0.0.0.0:8000
+gunicorn config.wsgi:application --bind=0.0.0.0:8000
 ```
 
 Systemd backend run:
