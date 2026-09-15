@@ -78,7 +78,8 @@ preparation protocol or edit/delete an existing protocol, go to
 ``Shared Tables`` and choose **Library Protocols**. Choose **Add Library
 Protocol** to add a new protocol. Enter information into the requested
 fields and save the changes. Follow the same steps for any other shared
-parameter, for example invoicing, sequencers, or index types.
+parameter, for example invoicing, sequencers, index types, or pool sizes
+(see :doc:`index_generator`).
 
 .. _shared-tables:
 

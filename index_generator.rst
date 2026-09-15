@@ -21,6 +21,11 @@ values define how many samples a pool should hold. You should not exceed
 the chosen pool size, but you can still save the samples as a pool if you
 do.
 
+The available pool sizes come from a shared table. A staff user or higher
+can add, edit, or archive them under ``/admin`` > ``Shared Tables`` > Pool
+Sizes (see :doc:`getting_started`). Archiving a pool size removes it from
+this dropdown without affecting pools that already use it.
+
 If you are generating indices from a 96-well (or similar) plate layout, the
 header also has **Start Coordinate** and **Direction** controls (see
 "Subsequent Indices" below) that must be set before clicking "Generate
