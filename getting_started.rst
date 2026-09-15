@@ -17,15 +17,17 @@ existing users.
     Parkour site administration. Changing users.
 
 Only users with staff status can enter the administration site to add or edit
-new users and allocate permissions.
+new users and allocate permissions. This is Django's built-in admin site
+(``/admin``). Parkour has not replaced it with a custom panel.
 
 To add a new user, open *Parkour* and go to site administration (/admin) and
-select “add” new user. Enter first name, last name and email address. A random
-password will be generated. Click “Save and continue editing”. Specify phone
-number, organization, principal investigator and cost unit. Multiple Cost units
-can be assigned to a single user. Depending on the role of the user, set
-permissions for the user; choose between: Active, Staff, and Superuser. Click
-“Save” to save the changes to the database.
+select “add” new user. Enter first name, last name and email address, then
+click “Save”. No password is set at this point. Instead, the user gets an
+email with a link to log in and set their own password. Specify phone number, organization,
+principal investigator and cost unit. Multiple cost units can be assigned to
+a single user. Depending on the role of the user, set permissions for the
+user; choose between: Active, Staff, and Superuser. Click “Save” again to
+save the changes to the database.
 
 .. _add-user:
 

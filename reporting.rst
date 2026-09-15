@@ -2,14 +2,22 @@
 Reporting
 =========
 
-Parkour provides reporting functionality by generating a quality report,
-summarizing the quality matrices of received samples, library construction
-details as well as details on cluster generation and sequencing.
+.. note::
 
-To generate a per request quality report open the request view page and right
-click on the respective request. Choose from the dropdown menu Complete
-Report.” Use the quality report to view quality matrices of received samples,
-details on library construction, cluster generation and sequencing.
-Furthermore, a detailed appendix provides detailed information on library
-construction, sequencing devices and software versions to be used as template
-for convenient editing of your publication.
+    This page previously described a 2019 per-request "Complete Report" PDF:
+    quality matrices, library construction, cluster and sequencing details,
+    and a publication-methods appendix. The application no longer generates
+    this report. The backend code that built it is unused. Below is what
+    Parkour currently offers instead. This page needs another look once
+    someone confirms whether a per-request PDF report is still wanted as a
+    feature.
+
+For request-level metadata, use **Export RO-Crate** from the Libraries &
+Samples page (see :doc:`metadata_export`), which produces a
+``ro-crate-preview.pdf`` alongside the structured metadata for a request's
+selected samples/libraries.
+
+For lab-wide reporting, for example samples and libraries submitted over
+time broken down by organization, PI, or library type, use the **Usage**
+page. It shows a dashboard of these figures, filterable by date range,
+rather than a per-request document.

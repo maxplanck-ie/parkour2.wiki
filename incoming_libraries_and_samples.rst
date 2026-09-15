@@ -59,20 +59,20 @@ select a respective cell. Paste or type individual values into cells and press
 enter or save to fix values into the database. To paste a series of values into
 multiple cells, mark a cell, press Esc, start pasting data (ctrl + v).
 
-To attach measurements reports to a request, choose from the request window
-your request, right click and choose view to start uploading files from the
-quality control step.
+To attach measurement reports to a request, go to Libraries & Samples, click
+the **Attachments** action icon on your request, and upload files from
+there.
 
 Quality Evaluation
 ##################
 
 Once all measurements are conducted and documented in Parkour, staff of the
-sample processing laboratory can start quality evaluation. To this, mark
+sample processing laboratory can start quality evaluation. To do this, mark
 individual samples or libraries using the checkbox attached to each sample or
-library. Right click and select either passed, compromised or failed. To
-evaluate all samples or libraries of a request at once, right click on the
-request header, choose “select all” and one of the three depicted quality
-options.
+library, then apply either "passed", "compromised" or "failed" to the
+selection. To evaluate all samples or libraries of a request at once, use the
+request header's "select all" checkbox before applying one of the three
+quality options.
 
 .. _incoming-libraries-samples-qc:
 

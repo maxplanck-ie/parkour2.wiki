@@ -15,10 +15,16 @@ Generator for either index assignment or index validations. On the left side of
 the window, grouped by request, you can select libraries and samples for
 grouping and index validation or assignment.
 
-Before starting working with the samples, you need to make sure that a Pool
-Size is specified (by selecting an option in the corresponding drop down menu).
-Ideally, you shouldn’t exceed the chosen Pool Size, but you will still be able
-to save the samples as a pool.
+Before starting to work with the samples, specify a pool size using the
+**Multiplier** and **Size** dropdowns in the header. Together, these two
+values define how many samples a pool should hold. You should not exceed
+the chosen pool size, but you can still save the samples as a pool if you
+do.
+
+If you are generating indices from a 96-well (or similar) plate layout, the
+header also has **Start Coordinate** and **Direction** controls (see
+"Subsequent Indices" below) that must be set before clicking "Generate
+Indices".
 
 You can group only those libraries and samples if they have:
 
@@ -49,21 +55,29 @@ of the window.
 
     Index Generator.
 
-Now you can click the Generate Indices button. If all the requirements to the
-Pool Size and Index Types are met, you should be able to see the newly
+Now you can click the "Generate Indices" button. If all the requirements to
+the pool size and index types are met, you should be able to see the newly
 generated indices. Otherwise, a corresponding message(s) will appear.
 
-Index Generator shows the color diversity of the generated indices as a ratio
-between the green (G/T) and red (A/C) nucleotides per column. Balanced signal
-in both the channels (red and green) is a prerequisite for proper image
-registration and base calling on Illuminas’ sequencing instruments.
+Index Generator shows the colour diversity of the generated indices as
+"Color Balance (I7, R/G)" and, for dual-indexed pools, "Color Balance (I5,
+R/G)". Each is a red/green percentage pair per sequencing cycle, for
+example "C1: 55% / 45%", rather than a single overall ratio. Balanced
+signal in both channels (red and green) at every cycle is a requirement for
+proper image registration and base calling on Illumina sequencing
+instruments.
 
-When indices have been generated, you can save the selected libraries and
-samples as a pool. For best organization and simple tracking a running number
-is assigned to each pool. The generated pool number is completely independent
-of the pooled/grouped requests. After index generation and pool saving, samples
-will disappear from the right side of the index generator window and appear in
-the next stage of the workflow.
+When indices have been generated, click "Save Pool" to save the selected
+libraries and samples as a pool. For best organization and simple tracking a
+running number is assigned to each pool. The generated pool number is
+completely independent of the pooled/grouped requests. After index
+generation and pool saving, samples will disappear from the right side of the
+index generator window and appear in the next stage of the workflow.
+
+To add libraries/samples to the pool selection without regenerating indices
+for everything already selected, use "Apply to Selected Records" together
+with the "Read Length" and "Index Type" dropdowns and the "Add Selected to
+Pool" button.
 
 To maximize sample throughput, facilitate shallow sequencing and sequencing of
 small sample batches (do not fill complete lanes) the index generator provides

@@ -10,31 +10,33 @@ prepartion step and directly appear in the pooling step. To view all samples
 awaiting preparation of a selected protocol, click on the plus/minus icon to
 expand/collapse the list of samples.
 
-To start sample preparation, mark all samples to be prepared. Either check each
-individual sample or right click on the header to select all samples from the
-respective protocol.
+To start sample preparation, mark all samples to be prepared: check each
+individual sample, or check the box in the protocol group's header row to
+select all samples under that protocol at once.
 
-Click “Download Benchtop Protocol” to generate a spreadsheet with all the
-information. This spreadsheet will be the basis to start sample input
-normalization by amount and volume. The spreadsheet is appointed with formulas
-needed to calculate starting volume of sample and buffer and contains the
-layout for index assignment.
+The page header also offers a search bar to filter samples, a "Select
+Columns" button to show/hide and resize table columns (with a "Reset
+Visibility/Width Settings" option), and a "Toggle Views" button to switch
+between the grouped-by-protocol view and a flat table of all samples.
 
-To edit the records in the Parkour preparation table, mark the respective cell
-and enter or paste a value. Press enter or update to apply the changes. To edit
-the tables column-wise, choose the topmost cell press Esc and paste the data,
-e.g., concentration measurements into the respective column. To fill columns
-with identical values, type in a value press enter, right click, select “Apply
-to All” to fill subsequent cells with identical information.
+Click "Export to Excel" to generate a spreadsheet with all the information.
+This spreadsheet will be the basis to start sample input normalization by
+amount and volume. The spreadsheet is appointed with formulas needed to
+calculate starting volume of sample and buffer and contains the layout for
+index assignment.
+
+To edit the records in the Parkour preparation table, click the cell and
+enter or paste a value. The table also accepts pasting into multiple
+selected cells at once, so you can fill a whole column in one go, for
+example with concentration measurements.
 
 Once all mandatory fields are filled, evaluate the library result and choose
-“passed” to approve library quality or “fail” to stop further processing. To
-evaluate individual or all samples belonging to a sample preparation protocol,
-mark the individual samples or mouse over the protocol header, right click,
-choose “select all” and carry out the evaluation for all marked samples. Once
-evaluated, libraries will disappear from the Preparation tab and appear in the
-Pooling tab. All failed libraries will be rejected and are marked in the
-Libraries and Samples tab with the status “failed”.
+“passed” to approve library quality or “failed” to stop further processing.
+Select the individual samples (or select all samples under a protocol via
+its header checkbox) and apply the status to the whole selection. Once
+evaluated, libraries will disappear from the Preparation page and appear in
+the Pooling page. All failed libraries will be rejected and are marked in
+the Libraries & Samples page with the status “failed”.
 
 .. csv-table:: Editable Preparation parameters
     :header: "Parameter", "Explanation", "Field type"

@@ -2,13 +2,11 @@
 Requests
 ========
 
-This is the main page where you can see all of your requests and create new
-ones. The search bar allows you to quickly filter for requests by name,
-creation date and description. The search retrieves only exact matches to your
-query, so be attentive to what you type. The search is not case sensitive. The
-result of this search will affect all data viewable (ex: if you search for a
-request named ‘1_User’, the only requests that will be displayed in the
-requests view screen will be those that contain ‘1_User’).
+Requests no longer live on a separate tab. They are created and managed from
+the **Libraries & Samples** page, which is also where you review status,
+attachments, and RO-Crate metadata for everything you have submitted. The
+search bar at the top of the page filters the list by name, creation date, or
+description as you type.
 
 .. _requests:
 
@@ -16,39 +14,39 @@ requests view screen will be those that contain ‘1_User’).
     :figwidth: 100 %
     :align: center
 
-    Requests module.
+    Libraries & Samples page.
 
 Request creation
-################
+#################
 
-Login to Parkour, choose requests and select “Add” (top right corner in
-Requests tab) a dialogue “new request” will appear. Use this dialogue to enter
-a request description, add libraries or samples to the request, and attach any
-files if needed.
+Log in to Parkour and go to **Libraries & Samples**. Click **Add Request** in
+the page header to open the "New Request" dialog. Unlike the 2019 version,
+everything happens in this one dialog. There is no separate "add samples"
+step afterward.
+
+The dialog has two parts. A left-hand panel holds the request-level fields:
+**Cost Unit**, **Description**, **Related Project(s)**, and **Files** (use
+the "Add Files" button to attach documents). A right-hand table holds the
+individual libraries or samples.
 
 .. _new-request-window:
 
 .. figure:: img/new_request_window.png
-    :figwidth: 80 %
-    :align: center
-
-    Add new request.
-
-To start adding samples to a request, click the Add button in the bottom right
-corner of the “New Request” dialogue. A request can contain either libraries or
-samples. Choose “library” if samples for sequencing are already prepared by the
-user. Choose “sample” if libraries will be prepared by the sequencing facility.
-
-.. _add-library-sample-window:
-
-.. figure:: img/add_library_sample_window.png
     :figwidth: 100 %
     :align: center
 
-    Add library or sample.
+    New Request dialog.
 
-Depending on the selection (library or sample) different parameters need to be
-filled into the webform.
+In the table's toolbar, toggle **Library** or **Sample**. A request can
+contain either type, not both. Choose "Library" if the user already prepared
+the sequencing libraries. Choose "Sample" if the sequencing facility will
+prepare the libraries.
+
+Enter a count and click "Add Libraries" (or "Add Samples") to add that many
+empty rows. The columns shown depend on which type you picked. Use "Delete
+Selected" to remove rows.
+
+The table below lists the fields you fill in for each library or sample.
 
 .. csv-table:: Request generation, editable parameters, marked fields are mandatory
     :header: "Parameter", "Explanation", "Field type, Restrictions"
@@ -75,77 +73,65 @@ filled into the webform.
     ~Organism*~;~Origin of samples or libraries~;~Select from dropdown menu~
     ~Comment~;~Additional information on libraries or samples~;~String~
 
-The request creation table can be edited in multiple ways.
-
- * **Copy and Paste**. For convenient batch editing (per column editing)
-   select a cell, press Esc (cell turns yellow) and paste your data
-   (ctrl + v).
-
- * **Drop down lists, apply to all function**. Multiple cells provide drop down
-   lists, indicated by little arrows. Choose the desired parameter from the
-   list, press enter or hit the “update” button to fix the parameter into the
-   cell. To assign the chosen parameter to all samples of a request mouse over
-   the selected parameter, right click and choose “apply to all”. To delete a
-   parameter from a column, choose the respective cell, mouse over, right click
-   and press “delete”.
+The table's toolbar has "Cut", "Copy", "Paste", and "Clear" buttons for
+spreadsheet-style bulk editing. Select cells, then use these buttons instead
+of the old copy/paste-by-hand method. An "Apply to All" button copies the
+value of the selected cell to every row.
 
 .. note::
 
-    Invalid cells are marked in **dark red**. If you hover on them, you will see a tooltip with a help message.
+    Invalid cells are marked in **dark red**. Hover on them to see a tooltip
+    with a help message.
 
-Most of the requested fields are mandatory. If all required fields are filled
-the colour of the request form turns from red to white. Click “Save” to save
-the metadata to the database. You will return to the “new request” dialogue.
+Most of the fields are mandatory. The dialog shows how many "valid
+libraries/samples" are ready at the bottom. Fill in a description and choose
+a cost unit in the left-hand panel, then click **Save Request**.
 
-.. _add-samples-window:
+Parkour allocates a request ID and shows the request in the Libraries &
+Samples list. The request ID is a running number followed by the user's last
+name and the last name of the principal investigator. Each sample or library
+gets a barcode: the year, the letter "S" or "L" for sample or library, and a
+running 6-digit number.
 
-.. figure:: img/add_samples_window.png
-    :figwidth: 100 %
-    :align: center
+.. note::
 
-    Add new samples window.
-
-Complete the request submission by adding the description of your experiment
-and choose a cost unit, press “Save”. A request ID is allocated and request
-appears in the request window. The request ID is a a running number followed by
-the users last name and the last name of the principle investigator. All
-samples or libraries are assigned a barcode which is a combination of the year,
-the letter “S” or “L” to indicate either sample or library and a running number
-with 6 placeholders. If needed the counter can be set to “0” by the beginning
-of the year.
+    ``img/add_library_sample_window.png`` and ``img/add_samples_window.png``
+    documented separate "add library/sample" and "add samples" popups. These
+    popups no longer exist: everything shown above now happens in the single
+    New Request dialog (``img/new_request_window.png``, updated). Both files
+    are now unused and can be deleted from ``img/``.
 
 Attaching files to a request
-############################
+#############################
 
-Files can be attached to a request at any time. To attach a file, choose the
-tab Requests and right click on the request of choice to open the context menu,
-select “View”. Use the “Add Files” button to browse the desired files. Click
-“Save” to attach the files to your request. In the Requests table a little
-paper clip icon indicates files attached to a request. Click on the paper clip
-icon to view and download attachments. Both, users as well as laboratory staff
-should use this central position to store any additional files i.e. raw data
+You can attach files to a request at any time. In the Libraries & Samples
+list, click the **Attachments** icon on the request row to open the request
+files window. There you can view attached files, add new ones, download
+existing ones, or remove files you no longer need. Users and laboratory
+staff should both use this to store additional files, for example raw data
 from sample quality assessment.
 
 Request approval
-################
+#################
 
-A request, including all attached samples or libraries, will change its status
-from “Pending submission” to “Submission completed” only when the PI in charge
-has approved the request.
+A request, including all attached samples or libraries, changes status from
+"Pending submission" to "Submission completed" only once the PI in charge has
+approved it. Once approved, a request moves into the "Incoming libraries and
+samples" stage and further processing can start.
 
-Once approved, a request will appear in the stage “Incoming libraries and
-samples” and further processing can start.
+Paperless (email) approval is now the only approval method. The old
+print-sign-scan-upload cycle for general request approval is gone. Click the
+row's **Approval Required: Solicit Approval via Email** action icon to open
+the "New Email for Approval Solicitation" dialog. There you can edit the
+email subject and add a message. Check "Include the list of all libraries
+and samples" to attach that list, then click **Send**. The PI then receives
+an email with an approval link.
 
-To approve a request, choose the tab “Requests” and select the pending request.
-Right click on the request to open the context menu and select “View”. Click
-the button “Download Request” (1) to generate the deep sequencing request form.
-Then, print the downloaded PDF file and ask your PI to sign it.
-
-To upload the signed form, choose the pending request in the Requests tab, open
-context menu by right-clicking on the request, select “View” and click the
-“Upload signed request” button (2) to attach the approval to your request. The
-request status changes from “Pending submission” to “Submission completed” and
-request processing can start.
+Some request types, for example GMO material, still need a signed paper form
+for compliance reasons. This is separate from request approval. Use the
+request editor's "Download Formblatt S1 (GMO)" or "Download the RELACS
+submission form" links to generate the PDF. Sign it, then upload it back as
+a request attachment.
 
 .. _request-approval-window:
 
@@ -153,40 +139,53 @@ request processing can start.
     :figwidth: 80 %
     :align: center
 
-    Downloading (1) and uploading (2) of sequencing requests to approve samples for sequencing.
+    Soliciting PI approval by email.
 
 Request editing
-###############
+################
 
-Until request approval by a PI (submission completed) both, active and staff
-users, can edit samples and libraries in a request. When a request reaches
-status “submission completed” editing is reserved for staff users only.
+Until a request is approved ("Submission completed"), both active and staff
+users can edit its samples and libraries. Once approved, editing is reserved
+for staff users only.
 
-To edit a request, select from the Requests tab the pending request (right
-click, view) Select from the top left corner of the appearing Libraries/Sample
-table (right side of the appearing dialogue) the command “select all libraries
-or samples” and start editing by clicking “edit all items”. A table including
-all requested libraries/samples opens and you can start editing. Press save to
-return to the main request window.
+To edit a request, click the **View / Edit Request** action icon on its row in
+the Libraries & Samples list. This reopens the same dialog used for request
+creation, pre-filled with the request's Cost Unit, Request Owner, Description,
+Related Project(s), Files, and its libraries or samples.
+
+Unlike at creation time, the Library/Sample toggle is locked to the
+request's existing type. If you try to change it, Parkour shows "Switching
+library/sample mode is not available in edit mode." Edit the fields you
+need, then click **Update Request** to save, or **Cancel** to discard your
+changes.
+
+In edit mode, staff users can also change ownership of a request. The
+**Request Owner** field becomes a search box: type to search, then pick a
+different user from the suggestions. This does not affect the request's
+Cost Unit.
+
+Staff users can also use the **Delete Request** action icon on the Libraries
+& Samples list to remove a whole request.
 
 .. _request-editing-window:
 
 .. figure:: img/request_editing_window.png
-    :figwidth: 80 %
+    :figwidth: 100 %
     :align: center
 
-    Editing of samples/libraries.
+    Editing an existing request.
 
 Request status
-##############
+###############
 
-Once a stage in Parkour is completed, libraries and samples change status,
-indicated by changing colour. To view the status of individual samples and
-libraries, go to the “Libraries & Samples” tab and expand the request. In the
-column “status” a coloured dot will appear. Mouse over for further explanation.
-Note that a request can be composed of samples and libraries and
-samples/libraries can be at different stages in the workflow. Therefore, only a
-status per sample/library is shown and not an overall request status.
+When a stage in Parkour finishes, libraries and samples change status. A
+coloured status dot in the "status" column of the Libraries & Samples list
+shows this. Hover over a dot for an explanation. Requests highlighted in
+very light blue are still waiting for approval.
+
+A request can hold samples and libraries at different stages of the
+workflow at the same time. For this reason, Parkour always shows status per
+sample or library, never one overall status for the whole request.
 
 .. _statuses:
 
@@ -194,4 +193,4 @@ status per sample/library is shown and not an overall request status.
     :figwidth: 50 %
     :align: center
 
-    Statuses of samples/libraries.
+    Statuses of samples/libraries (screenshot pending update).

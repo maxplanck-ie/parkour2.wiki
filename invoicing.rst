@@ -2,11 +2,16 @@
 Invoicing
 =========
 
-An automated invoicing system is part of the Parkour LIMS. Each request, that
-reaches status “Sequencing”, will appear in the “Invoicing” tab. Processed
-requests are presented per month. For data editing and sharing information
-needs to be download into a spreadsheet. An upload functions is installed for
-documentation of final cost reports.
+An automated invoicing system is part of the Parkour LIMS. Each request that
+reaches status "Sequencing" will appear on the Invoicing page. Parkour
+groups processed requests by month. Use the Month/Year dropdowns in the
+header to pick the period, and the search and filter controls to narrow by
+request, cost unit, sequencer, or protocol.
+
+A "Costs" side panel lists Fixed, Preparation, and Sequencing cost sections.
+To edit or share the data, use the Excel export button. You can export
+without extra sheets, or upload a custom template to shape the exported
+report.
 
 Price calculation is based on predefined costs for service, consumables and
 reagents. Princes are stored in Parkour and are freely editable.

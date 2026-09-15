@@ -5,26 +5,27 @@ Statistics
 Usage
 #####
 
-At any time a user with the staff permission and higher can access the
-interactive statistics to monitor usage of laboratory and workflows for a
-chosen period of time. Choose “Usage” in the navigation panel on the left side
-and set a date range. Pie charts illustrate proportions of submitted samples
-and libraries, organizations, principal investigators and library types. Bar
-charts represent the number of submitted samples or libraries per principle
-investigator or library type. Any chart can be downloaded as png file.
+A user with the staff permission or higher can access the interactive
+statistics at any time, to monitor laboratory and workflow usage over a
+chosen period. Choose "Usage" in the navigation panel and set a date range.
+Bar charts show the number of submitted samples or libraries by
+organization, principal investigator, and library type.
 
 Runs and Sequences
 ##################
 
-To evaluate the success of a given sequencing run specifications are imported
-into Parkour LIMS and shown in the tabs runs and sequences. Note that Parkour
-mainly imports and displays the listed parameters. Calculations are done using
-non-Parkour software and scripts.
+To evaluate the success of a given sequencing run, Parkour imports run
+specifications and shows them on two separate pages: "Runs Statistics" and
+"Sequenced Samples Statistics". These were previously tabs within one
+Statistics section. Parkour mainly imports and displays these parameters.
+Non-Parkour software and scripts do the calculations.
 
 Runs
 ~~~~
 
-To view run specifications, navigate to the “Runs” tab and select a time range.
+To view run specifications, navigate to "Runs Statistics" and filter by any
+combination of Sequencer, Read Length, Preparation Method, and Analysis
+Type.
 
 .. csv-table:: Run parameters
     :header: "Parameter", "Explanation"
@@ -47,9 +48,11 @@ To view run specifications, navigate to the “Runs” tab and select a time ran
 Sequences
 ~~~~~~~~~
 
-To assess quality of each sequenced sample, navigate to “Sequences” tab. To
-download parameters into a spreadsheet, check samples and click “Download
-Report”.
+To assess the quality of each sequenced sample, navigate to "Sequenced
+Samples Statistics" and filter by any combination of Sequencer, Library
+Protocol, and Analysis Type. To download parameters into a spreadsheet,
+select specific samples and use "Export selected", or use "Export all" for
+everything that matches the current filters.
 
 .. csv-table:: Sequences parameters
     :header: "Parameter", "Explanation"
