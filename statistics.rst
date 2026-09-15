@@ -41,7 +41,7 @@ Type.
     ~Cluster Pass Filter (PF) %*~;~Percentage of clusters passing Illumina's quality filter~
     ~Reads PF (%)*~;~Percentage of reads (read-pairs for paired-end datasets) passing quality filter~
     ~Undetermined Indeces (%)*~;~Percentage of undetermined indeces after demultiplexing~
-    ~Spike-In (%)*~;~Percentage of Spike-In used to accomplish nucleotide diversity (typically PhiX library, Illumina)~
+    ~PhiX %*~;~Percentage of PhiX spike-in used to accomplish nucleotide diversity~
     ~Read 1 % bases >= Q30*~;~Quality measure for read 1, percentage of bases in read 1 having a Phred-scaled score of at least 30~
     ~Read 2 % bases >= Q30*~;~Quality measure for read 2, Êpercentage of bases in read 2 having a Phred-scaled score of at least 30~
 

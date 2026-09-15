@@ -18,6 +18,6 @@ Samples`` page (see :doc:`metadata_export`), which produces a
 selected samples/libraries.
 
 For lab-wide reporting, for example samples and libraries submitted over
-time broken down by organization, PI, or library type, use the ``Usage``
+time broken down by organization, PI, or analysis type, use the ``Usage``
 page. It shows a dashboard of these figures, filterable by date range,
 rather than a per-request document.

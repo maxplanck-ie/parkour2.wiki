@@ -34,7 +34,7 @@ loaded to complete the flowcell loading. Click “Save”. Sample status changes
 
 View the newly generated flowcell in the ``Load Flowcells`` list. Expand the
 flowcell to see all lanes loaded. Edit the loading concentration per lane as
-well as the percentage of Spike-in (i.e. PhiX) in use.
+well as the **PhiX %** in use.
 
 Each flowcell's group header has its own action buttons: "Select All" /
 "Deselect All" for its lanes, "Download Sample Sheet", and (for staff) a
