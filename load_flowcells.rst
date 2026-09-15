@@ -2,7 +2,7 @@
 Load Flowcells
 ==============
 
-In the Load Flowcells page, you can observe all flowcells loaded in a given
+In the ``Load Flowcells`` page, you can see all flowcells loaded in a given
 time period and load pools onto flowcells to start a sequencing run. Use the
 "From"/"To" date filters in the header to narrow the list to a specific date
 range, and "Export to Excel" to download the visible flowcells as a
@@ -32,7 +32,7 @@ be identical (parameters are shown in the pool list). Also, all lanes must be
 loaded to complete the flowcell loading. Click “Save”. Sample status changes to
 “Sequencing”.
 
-View the newly generated flowcell in the Load Flowcells list. Expand the
+View the newly generated flowcell in the ``Load Flowcells`` list. Expand the
 flowcell to see all lanes loaded. Edit the loading concentration per lane as
 well as the percentage of Spike-in (i.e. PhiX) in use.
 

@@ -3,7 +3,7 @@ Invoicing
 =========
 
 An automated invoicing system is part of the Parkour LIMS. Each request that
-reaches status "Sequencing" will appear on the Invoicing page. Parkour
+reaches status "Sequencing" appears on the ``Invoicing`` page. Parkour
 groups processed requests by month. Use the Month/Year dropdowns in the
 header to pick the period, and the search and filter controls to narrow by
 request, cost unit, sequencer, or protocol.

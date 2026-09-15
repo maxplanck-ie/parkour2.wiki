@@ -3,7 +3,7 @@ Requests
 ========
 
 Requests no longer live on a separate tab. They are created and managed from
-the **Libraries & Samples** page, which is also where you review status,
+the ``Libraries & Samples`` page, which is also where you review status,
 attachments, and RO-Crate metadata for everything you have submitted. The
 search bar at the top of the page filters the list by name, creation date, or
 description as you type.
@@ -19,7 +19,7 @@ description as you type.
 Request creation
 #################
 
-Log in to Parkour and go to **Libraries & Samples**. Click **Add Request** in
+Log in to Parkour and go to ``Libraries & Samples``. Click **Add Request** in
 the page header to open the "New Request" dialog. Unlike the 2019 version,
 everything happens in this one dialog. There is no separate "add samples"
 step afterward.
@@ -85,8 +85,8 @@ Most of the fields are mandatory. The dialog shows how many "valid
 libraries/samples" are ready at the bottom. Fill in a description and choose
 a cost unit in the left-hand panel, then click **Save Request**.
 
-Parkour allocates a request ID and shows the request in the Libraries &
-Samples list. The request ID is a running number followed by the user's last
+Parkour allocates a request ID and shows the request in the ``Libraries &
+Samples`` list. The request ID is a running number followed by the user's last
 name and the last name of the principal investigator. Each sample or library
 gets a barcode: the year, the letter "S" or "L" for sample or library, and a
 running 6-digit number.
@@ -102,7 +102,7 @@ running 6-digit number.
 Attaching files to a request
 #############################
 
-You can attach files to a request at any time. In the Libraries & Samples
+You can attach files to a request at any time. In the ``Libraries & Samples``
 list, click the **Attachments** icon on the request row to open the request
 files window. There you can view attached files, add new ones, download
 existing ones, or remove files you no longer need. Users and laboratory
@@ -114,8 +114,8 @@ Request approval
 
 A request, including all attached samples or libraries, changes status from
 "Pending submission" to "Submission completed" only once the PI in charge has
-approved it. Once approved, a request moves into the "Incoming libraries and
-samples" stage and further processing can start.
+approved it. Once approved, a request moves into the ``Incoming Libraries and
+Samples`` stage and further processing can start.
 
 Paperless (email) approval is now the only approval method. The old
 print-sign-scan-upload cycle for general request approval is gone. Click the
@@ -147,7 +147,7 @@ users can edit its samples and libraries. Once approved, editing is reserved
 for staff users only.
 
 To edit a request, click the **View / Edit Request** action icon on its row in
-the Libraries & Samples list. This reopens the same dialog used for request
+the ``Libraries & Samples`` list. This reopens the same dialog used for request
 creation, pre-filled with the request's Cost Unit, Request Owner, Description,
 Related Project(s), Files, and its libraries or samples.
 
@@ -162,8 +162,8 @@ In edit mode, staff users can also change ownership of a request. The
 different user from the suggestions. This does not affect the request's
 Cost Unit.
 
-Staff users can also use the **Delete Request** action icon on the Libraries
-& Samples list to remove a whole request.
+Staff users can also use the **Delete Request** action icon on the
+``Libraries & Samples`` list to remove a whole request.
 
 .. _request-editing-window:
 
@@ -177,8 +177,8 @@ Request status
 ###############
 
 When a stage in Parkour finishes, libraries and samples change status. A
-coloured status dot in the "status" column of the Libraries & Samples list
-shows this. Hover over a dot for an explanation. Requests highlighted in
+coloured status dot in the "status" column of the ``Libraries & Samples``
+list shows this. Hover over a dot for an explanation. Requests highlighted in
 very light blue are still waiting for approval.
 
 A request can hold samples and libraries at different stages of the

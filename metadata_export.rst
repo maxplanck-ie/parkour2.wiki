@@ -15,7 +15,7 @@ Parkour LIMS exports request metadata as an `RO-Crate
 ISA-aligned format for sharing linked metadata with other systems, rather
 than a repository-specific template (for example, an ENA-only one).
 
-To export metadata, go to **Libraries & Samples**, open the request you want
+To export metadata, go to ``Libraries & Samples``, open the request you want
 to export, select the libraries or samples to include (or use "Select
 All"/"Deselect All"), and click the **Export RO-Crate** action. This
 downloads a ``.zip`` package containing:

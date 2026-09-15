@@ -3,8 +3,8 @@ Incoming Libraries and Samples
 ==============================
 
 Once a request is approved by the respective PI, status of all samples or
-libraries changes to “submission completed” and samples/libraries are appearing
-in the “Incoming Libraries and Samples” window. At this stage only users with
+libraries changes to "submission completed" and samples/libraries appear
+in the ``Incoming Libraries and Samples`` page. At this stage only users with
 permission set to “staff” will see the requests and can start conducting
 incoming sample/library quality control.
 
@@ -22,12 +22,12 @@ Editing Incoming Libraries and Samples
 
 Any user with staff permission can see and edit requests awaiting incoming
 quality control and quality approval. To start quality control, choose the
-“Incoming samples/libraries” window. All requests containing samples/libraries
-with status “submission completed” are displayed and can be assessed. Click on
-the plus/minus icon to expand/collapse the requests and list all samples or
-libraries belonging to a request.
+``Incoming Libraries and Samples`` page. All requests containing
+samples/libraries with status "submission completed" are displayed and can
+be assessed. Click the plus/minus icon to expand/collapse the requests and
+list all samples or libraries belonging to a request.
 
-In the Incoming Libraries and Samples window, the table has two column
+In the ``Incoming Libraries and Samples`` page, the table has two column
 groups. "From Users" (left) shows the values the request holder entered and
 is not editable here. "From Facility" (right) is where staff enter the
 facility's own measurements.
@@ -74,9 +74,9 @@ To enter facility measurements, choose a request and select a cell in the
 enter or save to fix values into the database. To paste a series of values into
 multiple cells, mark a cell, press Esc, start pasting data (ctrl + v).
 
-To attach measurement reports to a request, go to Libraries & Samples, click
-the **Attachments** action icon on your request, and upload files from
-there.
+To attach measurement reports to a request, go to ``Libraries & Samples``,
+click the **Attachments** action icon on your request, and upload files
+from there.
 
 Quality Evaluation
 ##################
@@ -97,10 +97,10 @@ icon to apply that result to the selection.
 
     Sample/library quality evaluation.
 
-Once evaluated, all samples or libraries that passed the quality control will
-change status to “quality check approved”, clear from Incoming Libraries and
-Sample window and at the same time appear in the Index Generator window. All
-samples, evaluated as failed, will be rejected and will not appear in any of
-the subsequent steps. Such samples are flagged as failed and can be viewed in
-the window Libraries & Samples, Samples or libraries, evaluated as compromised,
-will move with the approved samples.
+Once evaluated, all samples or libraries that passed quality control change
+status to "quality check approved", clear from the ``Incoming Libraries and
+Samples`` page, and appear in the ``Index Generator`` page. All samples
+evaluated as failed are rejected and do not appear in any of the subsequent
+steps. Such samples are flagged as failed and can be viewed in the
+``Libraries & Samples`` page. Samples or libraries evaluated as compromised
+move on with the approved samples.

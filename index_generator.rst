@@ -5,9 +5,9 @@ Index Generator
 Sample Selection
 ################
 
-Index Generator is one of the central components in Parkour LIMS. The tool
+``Index Generator`` is one of the central components in Parkour LIMS. The tool
 groups samples by compatible index types and run conditions and assigns
-generated indices to them. The Index Generator chooses indices from predefined
+generated indices to them. The ``Index Generator`` chooses indices from predefined
 lists to ensure proper image registration on sequencing devices.
 
 All samples or libraries with status quality approved will appear in the Index
@@ -38,7 +38,7 @@ You can group only those libraries and samples if they have:
 
 Index Type is required to be set for all samples to proceed.
 
-The Index Generator can handle different index types and formats such as
+The ``Index Generator`` can handle different index types and formats such as
 single- and dual-indexing in individual tubes or standard 96-well plates.
 
 Index Generation
@@ -53,13 +53,13 @@ of the window.
     :figwidth: 100 %
     :align: center
 
-    Index Generator.
+    ``Index Generator``.
 
 Now you can click the "Generate Indices" button. If all the requirements to
 the pool size and index types are met, you should be able to see the newly
 generated indices. Otherwise, a corresponding message(s) will appear.
 
-Index Generator shows the colour diversity of the generated indices as
+``Index Generator`` shows the colour diversity of the generated indices as
 "Color Balance (I7, R/G)" and, for dual-indexed pools, "Color Balance (I5,
 R/G)". Each is a red/green percentage pair per sequencing cycle, for
 example "C1: 55% / 45%", rather than a single overall ratio. Balanced
@@ -112,7 +112,7 @@ in a laboratory.
 Subsequent Indices
 ~~~~~~~~~~~~~~~~~~
 
-If the samples are set to have a 96-well plate index type, Index Generator will
+If the samples are set to have a 96-well plate index type, ``Index Generator`` will
 take subsequent index pairs (predefined Index I7 + Index I5 pairs), starting
 from a certain position and direction. By default the start position is A1 and
 the direction is right.
@@ -134,7 +134,7 @@ Assume we have a 9-well plate:
     | C | I7_1 - I5_3 | I7_2 - I5_3 | I7_3 - I5_3 |
     +---+-------------+-------------+-------------+
 
-Depending on the selected direction, Index Generator will consider index pairs
+Depending on the selected direction, ``Index Generator`` will consider index pairs
 in the following order:
 
 * **Right**: A1, A2, A3, B1, … , C3

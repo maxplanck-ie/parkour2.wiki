@@ -7,16 +7,16 @@ samples per year, with laboratory management, sample documentation, tracking,
 and evaluation. The LIMS has a web-based interface to be accessed by different
 user groups, that’ll profit from the software’s functionality. Any *active
 user* (see 2.2 permissions) can access the software, create new requests for
-Next Generation Sequencing (NGS) from the *Libraries & Samples* page, follow
-in real-time the status of the request over the different stages of the
-workflow, store any request related data for documentation, and export
+Next Generation Sequencing (NGS) from the ``Libraries & Samples`` page,
+follow in real-time the status of the request over the different stages of
+the workflow, store any request related data for documentation, and export
 request metadata as an RO-Crate package (see :doc:`metadata_export`). Users
 with *staff* permission and higher (see 2.2 permissions) can access any part
 of the software to edit and process requests and samples through the
-different stages of the workflow including *Libraries & Samples - Incoming
-Libraries and Samples - Index Generator - Preparation - Pooling - Load
-Flowcells - Invoicing - Runs Statistics - Sequenced Samples Statistics -
-Usage - Duties*. Access to the administrators area allows dynamic content
+different stages of the workflow: ``Libraries & Samples``, ``Incoming
+Libraries and Samples``, ``Index Generator``, ``Preparation``, ``Pooling``,
+``Load Flowcells``, ``Invoicing``, ``Runs Statistics``, ``Sequenced Samples
+Statistics``, ``Usage``, and ``Duties``. Access to the administrators area allows dynamic content
 adjustment as well as user management without any software programming
 knowledge.
 
@@ -61,7 +61,7 @@ Parkour as central laboratory management platform.
 
 .. note::
 
-    Requests are created and managed from **Libraries & Samples**, which
+    Requests are created and managed from ``Libraries & Samples``, which
     now doubles as the request list (there is no separate "Requests"
     section). See :doc:`requests`.
 
@@ -75,4 +75,4 @@ Parkour as central laboratory management platform.
 
 .. note::
 
-    Users with the permission *active* will see only **Libraries & Samples**.
+    Users with the permission *active* will see only ``Libraries & Samples``.

@@ -7,7 +7,7 @@ Usage
 
 A user with the staff permission or higher can access the interactive
 statistics at any time, to monitor laboratory and workflow usage over a
-chosen period. Choose "Usage" in the navigation panel and set a date range.
+chosen period. Choose ``Usage`` in the navigation panel and set a date range.
 Bar charts show the number of submitted samples or libraries by
 organization, principal investigator, and analysis type.
 
@@ -15,16 +15,16 @@ Runs and Sequences
 ##################
 
 To evaluate the success of a given sequencing run, Parkour imports run
-specifications and shows them on two separate pages: "Runs Statistics" and
-"Sequenced Samples Statistics". These were previously tabs within one
+specifications and shows them on two separate pages: ``Runs Statistics`` and
+``Sequenced Samples Statistics``. These were previously tabs within one
 Statistics section. Parkour mainly imports and displays these parameters.
 Non-Parkour software and scripts do the calculations.
 
 Runs
 ~~~~
 
-To view run specifications, navigate to "Runs Statistics" and filter by any
-combination of Sequencer, Read Length, Preparation Method, and Analysis
+To view run specifications, navigate to ``Runs Statistics`` and filter by
+any combination of Sequencer, Read Length, Preparation Method, and Analysis
 Type.
 
 .. csv-table:: Run parameters
@@ -48,11 +48,11 @@ Type.
 Sequences
 ~~~~~~~~~
 
-To assess the quality of each sequenced sample, navigate to "Sequenced
-Samples Statistics" and filter by any combination of Sequencer, Library
+To assess the quality of each sequenced sample, navigate to ``Sequenced
+Samples Statistics`` and filter by any combination of Sequencer, Library
 Protocol, and Analysis Type. To download parameters into a spreadsheet,
-select specific samples and use "Export selected", or use "Export all" for
-everything that matches the current filters.
+select specific samples and use **Export selected**, or use **Export all**
+for everything that matches the current filters.
 
 .. csv-table:: Sequences parameters
     :header: "Parameter", "Explanation"

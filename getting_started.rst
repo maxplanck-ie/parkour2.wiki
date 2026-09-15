@@ -16,12 +16,12 @@ existing users.
 
     Parkour site administration. Changing users.
 
-Only users with staff status can enter the administration site to add or edit
-new users and allocate permissions. This is Django's built-in admin site
-(``/admin``). Parkour has not replaced it with a custom panel.
+Only users with staff status can enter the ``/admin`` site to add or edit
+new users and allocate permissions. This is Django's built-in admin site.
+Parkour has not replaced it with a custom panel.
 
-To add a new user, open *Parkour* and go to site administration (/admin) and
-select “add” new user. Enter first name, last name and email address, then
+To add a new user, open Parkour and go to ``/admin`` and
+select "add" new user. Enter first name, last name and email address, then
 click “Save”. No password is set at this point. Instead, the user gets an
 email with a link to log in and set their own password. Specify phone number, organization,
 principal investigator and cost unit. Multiple cost units can be assigned to
@@ -72,13 +72,13 @@ password” on the main login page and change your password accordingly.
 Adjusting Parkour Content
 #########################
 
-To customize Parkour to individual needs a staff user and higher can access the
-site administration and edit shared tables. For instance, to add a new library
-preparation protocol or edit/delete an existing protocol, go to shared tables
-and choose Library Protocols. Choose “Add Library Protocol” to add a new
-protocol. Enter information into the requested fields and save the changes. To
-edit any other parameter i.e. invoicing, sequencers, index types etc. follow
-the same strategy.
+To customize Parkour to individual needs a staff user and higher can access
+``/admin`` and edit shared tables. For instance, to add a new library
+preparation protocol or edit/delete an existing protocol, go to
+``Shared Tables`` and choose **Library Protocols**. Choose **Add Library
+Protocol** to add a new protocol. Enter information into the requested
+fields and save the changes. Follow the same steps for any other shared
+parameter, for example invoicing, sequencers, or index types.
 
 .. _shared-tables:
 
