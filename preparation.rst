@@ -43,15 +43,15 @@ the Libraries & Samples page with the status “failed”.
     :delim: ;
     :quote: ~
 
-    ~ng/µl samples~;~Concentration of sample. Filled with value from quality check. Can get overwritten if needed~;~Float~
-    ~Starting amount (ng)~;~Amount of nucleic acid used for library preparation~;~Float~
-    ~Spike-in~;~Description of Spike-In ~;~Float~
-    ~Spike-in µl~;~Volume of Spike-In (DF * ng/µl * µl)~;~Float~
-    ~Cycles~;~Number of PCR cycles used to enrich sequencing library~;~Integer~
-    ~ng/µl library~;~Concentration library~;~Float~
-    ~bp (mean fragment size)~;~Mean size distribution of library~;~Integer~
-    ~nM~;~Calculation of library yield. Conversion of ng/µl into nM~;~Automatically calculated field~
-    ~Comment~;~Additional information on library~;~String~
+    ~Value~;~Measured amount of sample. Filled with the value from quality check. Can get overwritten if needed~;~Float~
+    ~Unit~;~Measurement unit for Value, for example ng/µl~;~Select from dropdown menu~
+    ~bp Sample~;~Mean size distribution of the input sample~;~Integer~
+    ~Starting Amount~;~Amount of nucleic acid used for library preparation~;~Float~
+    ~Cycles~;~Number of PCR cycles used to enrich the sequencing library~;~Integer~
+    ~ng/µl~;~Concentration of the prepared library~;~Float~
+    ~bp Library~;~Mean size distribution of the prepared library~;~Integer~
+    ~% Total~;~Smear analysis result: percentage of the library within the expected size range~;~Float~
+    ~Comment~;~Additional information on the library~;~String~
 
 .. _preparation:
 

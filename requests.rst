@@ -54,23 +54,21 @@ The table below lists the fields you fill in for each library or sample.
     :quote: ~
 
     ~Name*~;~Meaningful label for your sample~;~String, only A-Za-z0-9 as well as _ and- are allowed; no duplicate entries~
-    ~Nucleic Acid Type*~;~Type of nucleic acid submitted for library preparation i.e. total RNA, genomic DNA.~;~Select from dropdown menu~
+    ~Nucleic/Input Type*~;~Type of material submitted for library preparation, for example total RNA, genomic DNA, or cells~;~Select from dropdown menu~
     ~Protocol*~;~Library preparation protocol used to prepare the sequencing libraries~;~Select from dropdown menu~
-    ~Library Type*~;~Type of sequencing library generated i.e. RNA-Seq, ChIP-Seq.~;~Select from dropdown menu~
-    ~Concentration (ng/µl)*~;~Measured concentration ~;~Float~
-    ~RNA quality (RQN)*~;~RQN or RIN (RNA Quality Number or RNA integrity number), determined by software of capillary electrophoresis device~;~Float in the range 1-10~
+    ~Analysis Type*~;~Type of sequencing analysis to run, for example RNA-Seq, ChIP-Seq~;~Select from dropdown menu~
+    ~Unit*~;~Measurement unit for Value, for example ng/µl for concentration or a cell-count unit~;~Select from dropdown menu~
+    ~Value*~;~Measured amount in the chosen Unit~;~Float~
     ~Size (bp)*~;~Size distribution of submitted samples/libraries in bp (base pairs)~;~Integer~
+    ~Volume (µl)*~;~Volume of the submitted sample or library~;~Float~
     ~Index Type*~;~Predefined compilations of indices, differ per library preparation protocol~;~Select from dropdown menu~
-    ~Index Reads*~;~Total number of index reads to be conducted by the sequencing instrument~;~0,1 or 2~
     ~Index I7*~;~Sequence ID and sequence of index I7 used to construct library~;~Select from dropdown menu~
     ~Index I5*~;~Sequence ID and sequence of index I5 used to construct library~;~Select from dropdown menu~
-    ~Read Length*~;~Number of bases to be sequenced by the sequencing instrument~;~Select from dropdown menu~
-    ~Sequencing Depth*~;~Number of reads that align to known reference bases~;~Integer~
-    ~Amplification cycles~;~Number of PCR amplification cycles~;~Integer~
-    ~Equal representation of nucleotides~;~Technical requirement for sequencing on Illumina sequencing instruments~;~Check = yes, no check = no~
-    ~qPCR result~;~qPCR quantification result~;~Integer~
-    ~Concentration determined by*~;~Specify concentration measurement concept i.e. fluorometry, spectrometry~;~Select from dropdown menu~
+    ~Minimum Read Length*~;~Number of bases to be sequenced by the sequencing instrument~;~Select from dropdown menu~
+    ~Depth (M)*~;~Requested sequencing depth, in millions of reads~;~Integer~
     ~Organism*~;~Origin of samples or libraries~;~Select from dropdown menu~
+    ~Biosafety Level~;~Biosafety level of the sample (samples only)~;~Select from dropdown menu~
+    ~Propagable & GMO~;~Whether the sample is a propagable, genetically modified organism (samples only)~;~Select from dropdown menu~
     ~Comment~;~Additional information on libraries or samples~;~String~
 
 The table's toolbar has "Cut", "Copy", "Paste", and "Clear" buttons for
