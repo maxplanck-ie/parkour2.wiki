@@ -81,6 +81,26 @@ fields and save the changes. Follow the same steps for any other shared
 parameter, for example invoicing, sequencers, index types, or pool sizes
 (see :doc:`index_generator`).
 
+Sequencers and Pool Sizes
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``Sequencers`` and ``Pool Sizes`` under ``Shared Tables`` together define
+what pools can be created in the :doc:`index_generator`.
+
+When adding a new sequencer, provide the number of lanes and the capacity
+of each lane (in reads). Most sequencers support more than one flow cell
+size (loading format); add each size as a separate ``Sequencer`` entry.
+For example, ``NovaSeq SP XP 800M`` (800 M reads total) has 2 lanes of
+400 M reads each, and ``NovaSeq S1 XP 1.6B`` (1600 M reads total) has 2
+lanes of 800 M reads each — these are entered as two distinct sequencer
+entries.
+
+Once lane capacities are defined under ``Sequencers``, go to ``Pool
+Sizes`` and add the available lane or flow cell capacities as pool sizes,
+named **Multiplier x Size**. For the ``NovaSeq SP XP 800M`` example above,
+each of the two 400 M-read lanes can be addressed separately, so you would add both
+``1x400`` (one lane) and ``2x400`` (both lanes, i.e. the whole flow cell).
+
 .. _shared-tables:
 
 .. figure:: img/shared_tables.png

@@ -26,6 +26,21 @@ can add, edit, or archive them under ``/admin`` > ``Shared Tables`` > Pool
 Sizes (see :doc:`getting_started`). Archiving a pool size removes it from
 this dropdown without affecting pools that already use it.
 
+A pool is the set of samples/libraries physically loaded together onto one
+lane or flow cell and sequenced together to a target depth. Pool Sizes
+express this as **Multiplier x Size**, for example ``1x400`` (one full
+400 M-read lane) or ``2x400`` (a two-lane 400 M-read flow cell used as a
+single unit). Pool Sizes are derived from the lane capacities defined in
+the Sequencers shared table (see :doc:`getting_started`) — set up the
+sequencer's lanes and per-lane capacity first, then add the matching Pool
+Size entries. You do not need to fill a pool exactly to its stated size
+(e.g. three 120 M-read requests can share a 1x400 pool), but using the
+full lane capacity is most economical.
+
+Once ``Save Pool`` (see below) creates a pool, it also appears in
+``/admin`` > ``Shared Tables`` > Pools, where a staff user or higher can
+change its pool size or update its loaded status if needed.
+
 If you are generating indices from a 96-well (or similar) plate layout, the
 header also has **Start Coordinate** and **Direction** controls (see
 "Subsequent Indices" below) that must be set before clicking "Generate
