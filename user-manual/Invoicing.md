@@ -1,9 +1,7 @@
-=========
-Invoicing
-=========
+# Invoicing
 
 An automated invoicing system is part of the Parkour LIMS. Each request that
-reaches status "Sequencing" appears on the ``Invoicing`` page. Parkour
+reaches status "Sequencing" appears on the `Invoicing` page. Parkour
 groups processed requests by month. Use the Month/Year dropdowns in the
 header to pick the period, and the search and filter controls to narrow by
 request, cost unit, sequencer, or protocol.
@@ -17,8 +15,8 @@ Price calculation is based on predefined costs for service, consumables and
 reagents. Princes are stored in Parkour and are freely editable.
 
 Prices are calculated for sample preparation or performed quality control by
-multiplication of the number of samples, that reach the status “quality
-approved”, times costs for the respective protocol. If prepared libraries are
+multiplication of the number of samples, that reach the status "quality
+approved", times costs for the respective protocol. If prepared libraries are
 submitted to Parkour, preparation costs are calculated by multiplication of the
 number of approved libraries times preset costs for quality control per sample.
 Prices for sequencing of samples are calculated by multiplication of requested
