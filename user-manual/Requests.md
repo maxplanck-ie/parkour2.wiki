@@ -144,4 +144,14 @@ A request can hold samples and libraries at different stages of the
 workflow at the same time. For this reason, Parkour always shows status per
 sample or library, never one overall status for the whole request.
 
-![Statuses of samples/libraries (screenshot pending update).](img/statuses.png)
+| Code | Status | Dot colour | Meaning |
+|---|---|---|---|
+| 0 | Pending Submission | Gray (`#9e9e9e`) | Request created by user, not yet approved. |
+| 1 | Submission Completed | Brown (`#8d6e63`) | Request approved by the principal investigator. Appears in `Incoming Libraries and Samples`. |
+| 2 | Quality Check Approved | Green (`#66bb6a`) | Incoming quality control passed, ready for preparation. |
+| 3 | Library Prepared | Blue (`#3f51b5`) | Library quality check passed. |
+| 4 | Library Pooled | Pink (`#f48fb1`) | Pooling completed, ready for sequencing. |
+| 5 | Sequencing | Purple (`#ba68c8`) | Sequencing ongoing. |
+| 6 | Delivered | Teal (`#009688`) | Data released to the user. Set automatically when the request's file paths are stored (`put_filepaths`). |
+| -1 | Quality Check Failed | Red (`#ef5350`) | Sample failed the initial quality check or preparation. Does not appear in any later step. |
+| -2 | Quality Check Compromised | Yellow (`#ffc107`) | Quality compromised, but the sample still moves to the next stage. |
