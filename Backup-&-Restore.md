@@ -11,10 +11,21 @@ Essentially, all data resides on the `parkour2_pgdb` docker volume and the media
 > [!NOTE]
 > Get familiar with rsnapshot's [docs](https://rsnapshot.org/rsnapshot/docs/docbook/rest.html#how-it-works). If you wanted to customize the frequency at which these snapshots are taken, and how many of these are kept, check the files under `./misc/rsnapshot/config`; but what we have is of great fading granularity. There's hardly any need to change it.
 
+> [!WARNING]
+> **Media is a host bind mount; losing it is not recoverable from the database.** On the VMs, `./media` is a symlink to `/root/pk2media` and the `parkour2-django` and `parkour2-rsnapshot` containers bind-mount it. Rules:
+>
+> * `make down` and `make clean` never touch it. Nothing in the Makefile deletes it.
+> * Never `rm -rf` `./media/`, `/root/pk2media`, or a release folder whose `media` is a real directory instead of a symlink (see [Updating](Updating)).
+> * `make prod`/`make dev` only *warn* when `./media` is missing and then create an empty local directory. On a VM that means uploads silently land inside the release folder. A dangling symlink (target missing) aborts with an error instead.
+> * `make import-media` rsyncs production `/root/pk2media/` **into** the local `./media`; run it on dev/staging only, never on production.
+> * Check the snapshots really hold the files: `find -L ./media -type f | wc -l` should equal `find ./misc/rsnapshot/backups/halfy.0/localhost/data/parkour2_media -type f | wc -l` (both 10,429 on 2026-10-08).
+> * The legacy Docker volume `parkour2_media` (the pre-bind-mount storage) is no longer mounted by any container. On 2026-10-08 it held no file that was missing from `/root/pk2media`. It is harmless and costs ~4 GB; do not remove it (`docker volume rm`) until the bind mount and its snapshots have been verified as above. The cron `docker system prune -a -f --volumes` does not remove it: with Docker 24 `--volumes` only prunes anonymous volumes, and this one is named. (Verify before relying on that if Docker is upgraded or the cron changes.)
+> * The snapshots live under `/parkour/backups`; check `findmnt -T /parkour/backups`. If it is on the same filesystem as `/` (as on 2026-10-08), they protect against deletion and corruption, not against loss of the disk: keep an off-site copy.
+
 ***
 
 > [!IMPORTANT]
-> When **restoring** a database backup, it is common _(and safe!)_ to ignore these **3** messages:
+> When **restoring** a database backup, `make load-postgres` ignores **4** expected messages on its own:
 > 
 > ```
 > pg_restore: error: COPY failed for table "auth_permission": ERROR: duplicate ke value violates unique constraint "auth_permission_pkey"
@@ -28,4 +39,6 @@ Essentially, all data resides on the `parkour2_pgdb` docker volume and the media
 > CONTEXT: COPY auth_permission, line 1
 > ```
 > 
-> These happen specifically with the DB tables: `auth_permission`, `django_content_type`, and `django_migrations`. It's important that only these 3 tables are mentioned. After such messages, `pg_restore` will report the number of errors that were ignored. If there were more than 3, something else is off. That is to say that any other errors need to be taken care of with special attention (e.g. database schema diverged because of missed migrations), and the Parkour app will run seemingly correct (after all, errors were ignored); but would probably have tables with missing data (e.g. concentration values somewhere).
+> These happen specifically with the DB tables: `auth_permission`, `django_content_type`, `django_migrations` and `common_attachmentfiletype` (these are pre-seeded by the migrations). `make load-postgres` counts them and prints `Info: pg_restore finished; 4 expected duplicate-key error(s) on pre-seeded tables ignored.`. **Any other** `pg_restore` error is printed in full and makes the command exit with an error: since PR #376 it no longer hides them in `/tmp/pg_log_err.txt`. Do not carry on after that: the database would run seemingly correct but with missing data.
+>
+> Typical cause: the dump holds data that does not fit the schema the app has just migrated to. Worked example, 2026-10-08: a library name of 119 characters (`library_library.name` is `varchar(99)`) made `COPY` fail for the whole `library_library` table, so the app came up with **0 libraries** and nothing complained. Before a deploy, compare the dump with the target schema (restore it into a scratch database, or check the longest values of constrained columns), and always re-run `make db` and look at the library/sample counts afterwards. Also, `misc/latest.sqldump` must exist (the command aborts otherwise) and must be a dump made on a schema matching the migrations in the working tree (`db`) or in `misc/migras.tar.gz` (`db-migras`).

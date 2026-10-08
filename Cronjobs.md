@@ -42,8 +42,11 @@ Correspondingly,
 To re-deploy the app with a new database snapshot from production so that staff can access a dev deployment for testing.
 
 ```
-*/30 * * * * make -C /root/parkour2 clean import-pgdb dev-migras
+0 5 * * * make -C /root/parkour2 clean import-pgdb dev-migras
 ```
+
+> [!WARNING]
+> `dev-migras` replays the migrations in `misc/migras.tar.gz` (written by production's last release) against the code checked out on this VM. While the VM runs a `develop` that is ahead of the production release and changed the SQL behind the `complete_*_data` views, that replay fails with `column r.submitted_at does not exist` and the VM stays without data (seen 2026-10-08). Either keep the VM on the production release, or use `make clean import-pgdb dev db` (current migrations) in the cron meanwhile. See [DevOps](DevOps).
 
 > [!NOTE]
 > This 'staging' VM also serve us, bioinformaticians, to test our ([short-](https://github.com/maxplanck-ie/dissectBCL) or [long-reads](https://github.com/maxplanck-ie/nanoporeReads_dataTransfer/)) demultiplexing, and ([secondary](https://github.com/maxplanck-ie/BigRedButton/)) analyses, pipelines that tightly integrate to our LIMS.

@@ -44,6 +44,7 @@ Leave that running. On another shell, `ssh` into production again, and then:
 
 ```
 make --directory ~/parkour2 sweep
+ls -ld ~/pk2_old/media   # MUST start with "l" (symlink to /root/pk2media). If it starts with "d": STOP, read the warning below
 rm -rf ~/pk2_old
 date >> ~/last.txt
 docker ps >> ~/last.txt
@@ -51,20 +52,8 @@ git --git-dir="$HOME/parkour2/.git" --work-tree="$HOME/parkour2" log | head -1 >
 
 ```
 
-> [!NOTE]
-> **One-time migration (do this only during the first release after adopting
-> the media bind mount):** check `df -h` has enough free space to accommodate
-> one full copy of the current media volume, then run
-> `make --directory ~/parkour2 save-media` now, in parallel with the steps
-> below. Once it finishes, confirm `/root/pk2media` does not already exist
-> (e.g. from a previously retried migration — otherwise this `mv` would nest
-> the copy inside it instead of creating it), then run
-> `mv ~/parkour2/media_dump /root/pk2media`. From this release onward, media
-> lives permanently at `/root/pk2media` on the host and the steps below never
-> touch it again.
-
 > [!WARNING]
-> Do not run the `ln -s /root/pk2media ~/parkour2/media` step further down in **New Deployment** until this migration's `mv` has actually finished. Same rule as the `save-media`/`docker compose build` pattern above: only proceed once the parallel background task has completed.
+> **Media must never live inside a release folder.** Uploads live in `/root/pk2media`; every release folder only holds a `media` *symlink* to it. `rm -rf ~/pk2_old` removes a symlink without following it, so the uploads survive. But if `~/pk2_old/media` is a real directory (`ls -ld` shows `d`), that `rm -rf` destroys every upload in it. That happens when the `ln -s /root/pk2media ~/parkour2/media` step of **New Deployment** is skipped: `make prod` only prints a warning and creates an empty local `./media`, and the app then silently stores uploads in the release folder. Never put a trailing slash on it (`~/pk2_old/media/`), and never `rm -rf` anything under `/root/pk2media`.
 
 Meanwhile, go into your development/ staging VM (e.g. `parkour-dev`) and start the app that's a mirror (code and data) of production:
 
@@ -79,6 +68,9 @@ docker exec parkour2-django python manage.py check
 
 ```
 
+> [!NOTE]
+> `db-migras` has a failure mode on releases that change the SQL behind the `complete_*_data` views, see the warning under **Config & Go LIVE!** below.
+
 Open this app in a browser tab, navigate submodules (Library Preparation, Index Generator, Pooling, Load Flowcells, etc.); and confirm that all numbers look the same as production. We'll come back to this mirror to check everything is good, once we finish the whole process...
 
 Now, take some last backup measures, and turn everything off:
@@ -91,6 +83,9 @@ make --directory ~/parkour2 clean
 mv ~/parkour2 ~/pk2_old
 
 ```
+
+> [!IMPORTANT]
+> `tar-old-migras` must run *here*, while the old release is still the one checked out: it packs the migrations that match the schema of the `.sqldump` written just before. The tarball and the dump are a matched pair; never re-run it later against a different checkout. The final block of **New Deployment** re-saves both together for the new release.
 
 The `~/pk2_old` folder is for quick and easy restoration, you will simply need to come back to this folder, rename it, and run the corresponding `make` commands to re-deploy the service with the proper backup data that's in place.
 
@@ -108,8 +103,15 @@ ln -s /root/pk2media ~/parkour2/media
 
 ```
 
+Check that the media link points to the persistent directory, **before** running `make prod`:
+
+```
+readlink -f ~/parkour2/media   # MUST print /root/pk2media
+
+```
+
 > [!NOTE]
-> Our rsnapshot backups goes to the ZFS Volume mounted at `/parkour/backups`, for that matter we're using such a symbolic link ;) Media files work the same way: `/root/pk2media` is the permanent, persistent-across-releases directory, and `~/parkour2/media` is just this release's symlink to it. Because of that, when the *next* release runs `rm -rf ~/pk2_old` (in the Backup section above), it only deletes this release's `media` symlink — not the real, persistent `/root/pk2media` directory it points to — so that `rm -rf` is safe.
+> Our rsnapshot backups go to `/parkour/backups`, for that matter we're using a symbolic link ;) Media files work the same way: `/root/pk2media` is the permanent, persistent-across-releases directory, and `~/parkour2/media` is just this release's symlink to it. rsnapshot backs up the whole `media` directory (see `backup /data/` in `misc/rsnapshot/config`), so every snapshot, e.g. `/parkour/backups/halfy.0/localhost/data/parkour2_media`, holds a full copy of the uploads. Check with `findmnt -T /parkour/backups` that it is a volume separate from `/`: on 2026-10-08 it was a plain directory on the same root filesystem as `/root/pk2media`, so the snapshots guard against deletion and corruption but not against loss of that disk.
 
 #### Config & Go LIVE!
 
@@ -124,11 +126,23 @@ sync
 make --directory ~/parkour2 prod clearpy prod db-migras
 ```
 
-> [!NOTE]
-> In this command, we are now assuming there were changes to any models' field, otherwise just `db` would be enough instead of `db-migras`.
+> [!WARNING]
+> `db-migras` replays the **old** release's migrations (from `migras.tar.gz`) and then applies the new ones. Some old migrations (`library` `complete_library_data_*`, `sample` `complete_sample_data_*`) build their SQL at import time from the **new** checkout's `common/sql.py`. If a release changes that SQL, replaying the old migrations fails with e.g. `ProgrammingError: column r.submitted_at does not exist` (seen with the 26.10.05 tarball on an empty database). The command stops with that traceback and nothing is restored. Do not "fix" it by switching to plain `db` unless the release has no model changes (`db` restores data into the schema of the *new* migrations); ask the developers instead. A failed `db-migras` also leaves the old migrations unpacked in the working tree: run `git checkout -- backend/*/migrations/` before retrying.
+>
+> If the release has no model changes, plain `db` is enough instead of `db-migras`.
 
 > [!IMPORTANT]
 > Check that everything looks "normal" _(e.g. compare to our `parkour-dev` mirror.)_ Once everything checks, we're ready to move forward.
+
+Also confirm the app serves media from the persistent directory and that no upload went missing:
+
+```
+readlink -f ~/parkour2/media                                  # /root/pk2media
+find -L ~/parkour2/media -type f | wc -l                      # must equal the next line
+find /root/pk2media -type f | wc -l
+
+```
+
 
 ```
 make --directory ~/parkour2 save-postgres tar-old-migras
@@ -147,6 +161,5 @@ Just a few last things that need to be taken care of...
 - [ ] Edit the `Pre-release`, switch the checkboxes at bottom of that page, and make it the actual `Latest` release.
 - [x] Update parkour-demo (at least once per year.)
 - [x] If there was a new TLS certificate, check its expiration date and set a calendar reminder.
-- [ ] `parkour-dev` VM is running on the previous release. Fix that: `make down; git switch -; make dev-migras`
-- [ ] **If this was the one-time media migration release:** the old `parkour2_media` Docker volume is now orphaned (media lives at `/root/pk2media` instead). Keep it around as a rollback safety net until this release is confirmed working, then remove it with `docker volume rm parkour2_media`.
+- [ ] `parkour-dev` VM is running on the previous release. Fix that: `make down; git switch -; make dev-migras` _(only while `misc/migras.tar.gz` and `misc/latest.sqldump` belong to the checked-out release; otherwise `make dev db`)_
 - [ ] Develop new features, viel spaß 👍🏽 
