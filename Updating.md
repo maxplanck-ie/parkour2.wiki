@@ -129,8 +129,6 @@ make --directory ~/parkour2 prod clearpy prod db-migras
 > [!WARNING]
 > `db-migras` replays the **old** release's migrations (from `migras.tar.gz`) and then applies the new ones. Some old migrations (`library` `complete_library_data_*`, `sample` `complete_sample_data_*`) build their SQL at import time from the **new** checkout's `common/sql.py`. If a release changes that SQL, replaying the old migrations fails with e.g. `ProgrammingError: column r.submitted_at does not exist` (seen with the 26.10.05 tarball on an empty database). The command stops with that traceback and nothing is restored. Do not "fix" it by switching to plain `db` unless the release has no model changes (`db` restores data into the schema of the *new* migrations); ask the developers instead. A failed `db-migras` also leaves the old migrations unpacked in the working tree: run `git checkout -- backend/*/migrations/` before retrying.
 >
-> On dev/staging VMs the fix is to patch the tarball copy there (never production's), see [DevOps](DevOps).
->
 > If the release has no model changes, plain `db` is enough instead of `db-migras`.
 
 > [!IMPORTANT]
