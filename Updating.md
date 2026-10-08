@@ -68,9 +68,6 @@ docker exec parkour2-django python manage.py check
 
 ```
 
-> [!NOTE]
-> `db-migras` has a failure mode on releases that change the SQL behind the `complete_*_data` views, see the warning under **Config & Go LIVE!** below.
-
 Open this app in a browser tab, navigate submodules (Library Preparation, Index Generator, Pooling, Load Flowcells, etc.); and confirm that all numbers look the same as production. We'll come back to this mirror to check everything is good, once we finish the whole process...
 
 Now, take some last backup measures, and turn everything off:
@@ -111,7 +108,7 @@ readlink -f ~/parkour2/media   # MUST print /root/pk2media
 ```
 
 > [!NOTE]
-> Our rsnapshot backups go to `/parkour/backups`, for that matter we're using a symbolic link ;) Media files work the same way: `/root/pk2media` is the permanent, persistent-across-releases directory, and `~/parkour2/media` is just this release's symlink to it. rsnapshot backs up the whole `media` directory (see `backup /data/` in `misc/rsnapshot/config`), so every snapshot, e.g. `/parkour/backups/halfy.0/localhost/data/parkour2_media`, holds a full copy of the uploads. Check with `findmnt -T /parkour/backups` that it is a volume separate from `/`: on 2026-10-08 it was a plain directory on the same root filesystem as `/root/pk2media`, so the snapshots guard against deletion and corruption but not against loss of that disk.
+> Our rsnapshot backups go to `/parkour/backups`, for that matter we're using a symbolic link ;) Media files work the same way: `/root/pk2media` is the permanent, persistent-across-releases directory, and `~/parkour2/media` is just this release's symlink to it. rsnapshot backs up the whole `media` directory (see `backup /data/` in `misc/rsnapshot/config`), so every snapshot, e.g. `/parkour/backups/halfy.0/localhost/data/parkour2_media`, holds a full copy of the uploads. See [Backup & Restore](Backup-&-Restore) for the media safety rules.
 
 #### Config & Go LIVE!
 
@@ -125,11 +122,6 @@ cp ~/pk2_old/misc/*.pem ~/parkour2/misc/
 sync
 make --directory ~/parkour2 prod clearpy prod db-migras
 ```
-
-> [!WARNING]
-> `db-migras` replays the **old** release's migrations (from `migras.tar.gz`) and then applies the new ones. Some old migrations (`library` `complete_library_data_*`, `sample` `complete_sample_data_*`) build their SQL at import time from the **new** checkout's `common/sql.py`. If a release changes that SQL, replaying the old migrations fails with e.g. `ProgrammingError: column r.submitted_at does not exist` (seen with the 26.10.05 tarball on an empty database). The command stops with that traceback and nothing is restored. Do not "fix" it by switching to plain `db` unless the release has no model changes (`db` restores data into the schema of the *new* migrations); ask the developers instead. A failed `db-migras` also leaves the old migrations unpacked in the working tree: run `git checkout -- backend/*/migrations/` before retrying.
->
-> If the release has no model changes, plain `db` is enough instead of `db-migras`.
 
 > [!IMPORTANT]
 > Check that everything looks "normal" _(e.g. compare to our `parkour-dev` mirror.)_ Once everything checks, we're ready to move forward.
@@ -161,5 +153,5 @@ Just a few last things that need to be taken care of...
 - [ ] Edit the `Pre-release`, switch the checkboxes at bottom of that page, and make it the actual `Latest` release.
 - [x] Update parkour-demo (at least once per year.)
 - [x] If there was a new TLS certificate, check its expiration date and set a calendar reminder.
-- [ ] `parkour-dev` VM is running on the previous release. Fix that: `make down; git switch -; make dev-migras` _(only while `misc/migras.tar.gz` and `misc/latest.sqldump` belong to the checked-out release; otherwise `make dev db`)_
+- [ ] `parkour-dev` VM is running on the previous release. Fix that: `make down; git switch -; make dev-migras`
 - [ ] Develop new features, viel spaß 👍🏽 
