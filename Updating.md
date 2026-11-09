@@ -15,6 +15,7 @@ Preferably, this should be done on the previous day(s). Tasks marked with a tick
 - [x] If there were changes to models. On parkour-dev, `make update-fixtures`. Then, stage and commit anything needed.
   - Formatting will be done by pre-commit hook. (Differences like the JSON values that are lists spanning multiple lines can be staged to commit.)
 - [x] If there was a new TLS certificate issued, replace `misc/cert.pem` with it.
+  - The CA sends only the server cert (`new.pem`). Glue the intermediates (`misc/intermediates.pem`, already on every VM) *after* it, overwriting in place: `cat misc/new.pem misc/intermediates.pem > misc/cert.pem`. Order matters (leaf first), and `>` keeps the same inode. Never `mv`/`cp`/`scp` over `cert.pem`: the nginx container would keep serving the old cert. Check with `openssl verify -untrusted misc/intermediates.pem misc/new.pem`, then `make reload-nginx` (it warns if nginx sees a stale file).
   - Permissions on these files were never an issue, but it's an insidious error if it ever happens. Furthermore, in our case, both key and chain usually stay the same. If that's not the case, check the file `misc/key.pem` with your `cat` 🐱 
 - [x] Look at [Actions](https://github.com/maxplanck-ie/parkour2/actions), everything should be passing.
 - [ ] Proofread [updated `CHANGELOG.md` file contents](https://github.com/maxplanck-ie/parkour2/blob/develop/CHANGELOG.md), it should reflect the most relevant PRs.
