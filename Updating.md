@@ -11,17 +11,8 @@ Steps Overview (TOC)
 
 Preferably, this should be done on the previous day(s). Tasks marked with a tick may be skipped safely.
 
-- [ ] Give a heads-up to both Bioinformatics and Sequencing Facility that you're about to do this.
 - [x] If there were changes to models. On parkour-dev, `make update-fixtures`. Then, stage and commit anything needed.
   - Formatting will be done by pre-commit hook. (Differences like the JSON values that are lists spanning multiple lines can be staged to commit.)
-- [x] If there was a new TLS certificate issued, replace `misc/cert.pem` with it.
-  - The CA sends only the server cert (`new.pem`). Glue the intermediates (`misc/intermediates.pem`, already on every VM) *after* it, overwriting in place: `cat misc/new.pem misc/intermediates.pem > misc/cert.pem`. Order matters (leaf first), and `>` keeps the same inode. Never `mv`/`cp`/`scp` over `cert.pem`: the nginx container would keep serving the old cert. Check with `openssl verify -untrusted misc/intermediates.pem misc/new.pem`, then `make reload-nginx` (it warns if nginx sees a stale file).
-  - Permissions on these files were never an issue, but it's an insidious error if it ever happens. Furthermore, in our case, both key and chain usually stay the same. If that's not the case, check the file `misc/key.pem` with your `cat` 🐱 
-- [x] Look at [Actions](https://github.com/maxplanck-ie/parkour2/actions), everything should be passing.
-- [ ] Proofread [updated `CHANGELOG.md` file contents](https://github.com/maxplanck-ie/parkour2/blob/develop/CHANGELOG.md), it should reflect the most relevant PRs.
-- [ ] `git tag yy.mm.dd && git push --tags`
-- [ ] Make a **pre-release** on GitHub (not a draft), with date/ version number as title and changelog contents as description. A pre-release is visible and can be pulled by tag; a draft cannot. You will promote it to **Latest** in the final step.
-
 ---
 
 > [!NOTE]
@@ -44,6 +35,10 @@ cd parkour2
 
 # OPTIONAL: check free disk space before build (the build added ~22G in 2026-11-26)
 df -h / | tail -1
+
+# Tag current :latest for rollback (do this BEFORE docker compose build)
+docker tag parkour2-parkour2-django:latest parkour2-parkour2-django:prev-$(git --git-dir="$HOME/parkour2/.git" --work-tree="$HOME/parkour2" describe --tags --abbrev=0)
+# repeat for other services if needed: parkour2-parkour2-vite, parkour2-parkour2-nginx, etc.
 
 docker compose build
 ```
@@ -92,7 +87,10 @@ docker exec parkour2-django python manage.py check
 
 Open this app in a browser tab, navigate submodules (Library Preparation, Index Generator, Pooling, Load Flowcells, etc.); and confirm that all numbers look the same as production. We'll come back to this mirror to check everything is good, once we finish the whole process...
 
-Now, take some last backup measures, and turn everything off:
+
+> [!IMPORTANT]
+> **Give a heads-up to both Bioinformatics and Sequencing Facility now** — you're about to stop production. Only send this notice at this point (not during the build), because `docker compose build` takes a long time and there's no need to warn users until you're actually pulling the plug.
+
 
 ```
 docker exec parkour2-rsnapshot rsnapshot halfy
