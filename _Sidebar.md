@@ -7,6 +7,7 @@
   - [Without Containers](https://github.com/maxplanck-ie/parkour2/wiki/Installation-without-docker) [new!]
 - **[Maintenance (DevOps)](https://github.com/maxplanck-ie/parkour2/wiki/DevOps)**
   - [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating)
+  - [Blue/green deployment](https://github.com/maxplanck-ie/parkour2/wiki/Blue-Green-Deployment) [new!]
   - [Cronjobs](https://github.com/maxplanck-ie/parkour2/wiki/Cronjobs)
   - General (or, independent-to-containers)
     - [Import Plate Indeces](https://github.com/maxplanck-ie/parkour2/wiki/ImportPlateIndeces)

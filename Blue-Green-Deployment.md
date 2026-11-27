@@ -1,0 +1,114 @@
+Blue/green deployment (zero downtime)
+=====================================
+
+Replaces the stop-everything flow of [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating) for the **backend**. The new release starts next to the old one, is migrated and checked, and only then gets traffic. The old one finishes its running requests and is stopped. Nobody is logged out, and nobody keeps talking to the old backend afterwards.
+
+1. [How it works](#how-it-works)
+1. [One-time setup](#one-time-setup)
+1. [Every release](#every-release)
+1. [Migrations: the one rule](#migrations-the-one-rule)
+1. [Rollback](#rollback)
+1. [Cron and housekeeping](#cron-and-housekeeping)
+1. [What this does not cover](#what-this-does-not-cover)
+
+## How it works
+
+```
+browser -> parkour2-nginx -- misc/active/backend.conf --> parkour2-django-blue   (or -green)
+                                                     \--> parkour2-postgres (shared by both)
+```
+
+- Two backend containers, `parkour2-django-blue` and `parkour2-django-green`, defined in `misc/bluegreen.yml`. One serves; the other is stopped (it is the rollback target).
+- nginx reads its upstream from `misc/active/backend.conf`. A flip rewrites that file and runs `nginx -s reload`. A bad config fails `nginx -t` and nothing changes.
+- **Sessions survive** because they live in Postgres (`django_session`) and both colors read the same `SECRET_KEY` from `misc/parkour.env`.
+- **No old backend afterwards**: once nginx's old workers are done, the old container is stopped. A client cannot reach it (it would get a 502, not old code).
+- Unlike `docker-compose.yml`, the code is **inside the image** (no `./backend` bind mount). Two releases can run at once, and a `git checkout` on the host cannot change a running backend.
+- `curl -skI https://127.0.0.1/login/ | grep -i x-pk2-color` shows which color nginx serves.
+
+## One-time setup
+
+Do it first on `parkour-dev`. It recreates nginx, so expect a few seconds of downtime. Pick a quiet moment and give the usual heads-up.
+
+1. Deploy the release that contains this feature the old way (the [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating) steps), so `~/parkour2` has `misc/bg-deploy.sh`.
+1. `make --directory ~/parkour2 bg-init`
+   - Creates `misc/active/backend.conf` pointing at the existing `parkour2-django` (color `legacy`), and recreates nginx so it mounts `misc/active/`.
+1. `make --directory ~/parkour2 bg-status` should print `live: parkour2-django` and `HTTP/... 200`.
+1. First blue/green release: `make --directory ~/parkour2 bg-deploy`. The legacy container is stopped and removed at the end (its bind-mounted code is the new checkout, so it is no rollback target). The next releases alternate blue and green.
+
+> [!WARNING]
+> After the setup, never run `make prod`, `make down` or `docker system prune -a` on that host. Postgres, vite and nginx stay in the `parkour2` compose project; only the backend moves to `parkour2-bg`. Targets that hard-code `parkour2-django` (`shell`, `reload-code`, `migrations`, `lint-migras`...) do not apply there: use `make manage CMD="..."` or `docker exec parkour2-django-<color> ...`.
+
+## Every release
+
+Preparation (heads-up, certificate, Actions, changelog, `git tag yy.mm.dd && git push --tags`) is the same as in [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating#preparation). Then, on the VM:
+
+```bash
+cd ~/parkour2
+git fetch --tags
+git checkout yy.mm.dd          # or: git switch --detach yy.mm.dd
+make bg-deploy ARGS=yy.mm.dd
+```
+
+`bg-deploy` refuses to start if `HEAD` is not that tag, or if `backend/`, `shared/` or `backend.Dockerfile` have uncommitted changes (the image is built from this checkout). It then does, in this order:
+
+1. `save-postgres` and `rsnapshot halfy`: backup **before** anything changes.
+1. Builds the image `parkour2-django:<version>` and starts the idle color. The live one keeps serving.
+1. Runs `migrate --plan` on the new container and checks it against the rules below. Asks for a `y` (skip with `--yes`).
+1. `migrate` and `collectstatic` from the new container, then `GET /login/` directly on it.
+1. Flip: rewrites `backend.conf`, `nginx -t`, reload, then 20 requests through nginx must all be `200` with the new `X-Pk2-Color`. Otherwise it restores the old config by itself.
+1. Waits for nginx's old workers (up to 190 s), then `docker stop -t 180` on the old color: gunicorn finishes running requests first.
+1. `save-postgres tar-old-migras`, `rsnapshot halfy`, and an entry in `~/last.txt`.
+
+> [!NOTE]
+> `tar-old-migras` is not the old "before `git checkout`" backup any more: it packs the migrations of the new release. The pre-deploy safety net is the dump from step 1 (`misc/latest.sqldump` points at the latest one, but step 7 makes a new one: keep the one named in step 1's output if you may need to restore).
+
+## Migrations: the one rule
+
+Between the migration and the flip, the **old code runs on the new schema**. So a release's migrations must be additive (new tables, new nullable or defaulted columns, new indexes). Removing or renaming goes into the *next* release (add, switch the code over, remove later).
+
+`bg-deploy` reads each pending migration file and stops when it finds `RemoveField`, `DeleteModel`, `RenameField`, `RenameModel`, `AlterField`, `AlterModelTable`, `AlterUniqueTogether`, `AlterIndexTogether`, `RemoveIndex` or `RemoveConstraint`. `RunPython` and `RunSQL` only print a warning for you to read. Then choose:
+
+| Flag | Meaning | Downtime |
+|---|---|---|
+| `--compatible` | You checked that the old code still works with the new schema (e.g. an `AlterField` that only widens) | none |
+| `--breaking` | Maintenance window: the old backend is stopped *before* `migrate`; users get a 502 until the flip | a few minutes |
+
+The check is a text search, not a proof. A `RunPython` that deletes or rewrites rows passes the gate: read what it prints.
+
+## Rollback
+
+```bash
+make bg-rollback
+```
+
+Starts the stopped previous color, checks it, flips to it, drains and stops the faulty one. **Database migrations are not reverted**, which is fine for additive ones. After a `--breaking` migration, restore the dump taken in step 1 instead (see [Backup & Restore](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore)).
+
+Only one version back is kept. Both colors keep their image until the next deploy replaces one of them.
+
+## Cron and housekeeping
+
+Two lines in the current crontab break this scheme or never worked:
+
+- **Image pruning.** `docker system prune -a -f --volumes` deletes the stopped color's container and image, which kills the rollback. On blue/green hosts use dangling-only:
+
+  ```
+  0 2 * * 6 docker image prune -f
+  ```
+
+  Also remove the `docker system prune -a -f` at the end of the old [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating) flow, and the nightly `docker-compose ... build` (it builds the legacy service, not the blue/green images).
+- **Django commands.** `docker-compose exec -it parkour2-django ...` fails under cron (no TTY, and cron's working directory is `/root`, not the repo), and it names a container that no longer exists after the setup. On `parkour` the rows of `clearsessions` have been piling up since 2023: 2996 rows, 66 still valid, when checked. Use:
+
+  ```
+  0 5 * * 6 make -C /root/parkour2 manage CMD="clearsessions"
+  0 4 * * 6 make -C /root/parkour2 manage CMD="clean_old_history --days 800 --auto"
+  0 * * * * make -C /root/parkour2 manage CMD="clean_duplicate_history --minutes 90 --auto"
+  ```
+
+  `make manage` runs `docker exec` on whichever color is live.
+
+## What this does not cover
+
+- **Frontend (`parkour2-vite`).** `npm run build` still replaces `dist/` in place. A tab opened before the release may ask for a hashed file that is gone until the user reloads.
+- **Static files** are not content-hashed and share one volume: `collectstatic` overwrites them while the old color still serves. Only matters if a release changes admin assets.
+- **Debounced materialized view refresh** is a 2 s in-process timer. The drain wait covers it.
+- **Logs** of both colors go to one volume, `parkour2_bg_logs`. They write the same rotating files for the minutes both are alive.
