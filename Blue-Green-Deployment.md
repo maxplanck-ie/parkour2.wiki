@@ -9,6 +9,7 @@ Replaces the stop-everything flow of [Updating](https://github.com/maxplanck-ie/
 1. [Migrations: the one rule](#migrations-the-one-rule)
 1. [Rollback](#rollback)
 1. [Cron and housekeeping](#cron-and-housekeeping)
+1. [Docker and Podman](#docker-and-podman)
 1. [What this does not cover](#what-this-does-not-cover)
 
 ## How it works
@@ -105,6 +106,22 @@ Two lines in the current crontab break this scheme or never worked:
   ```
 
   `make manage` runs `docker exec` on whichever color is live.
+
+## Docker and Podman
+
+The scripts use only the plain `docker` CLI and compose v2 flags, so they run on both:
+
+- **Docker with compose v2** (>= 2.20), as on `parkour` and `parkour-dev`.
+- **Podman 5 with podman-compose 1.5**, where `docker` is a wrapper and `docker compose` calls podman-compose.
+
+Checked on podman 5.8.2 with a throwaway two-service project that uses the same compose features as `misc/bluegreen.yml`: build with `target`, `up -d --no-deps --force-recreate <service>` (starts only that color, and the stopped one stays stopped), healthcheck, `restart: unless-stopped`, `extra_hosts: host-gateway`, an external network and volume, and a missing `PK2_VERSION` (clear error, exit 1). The `docker inspect` formats and `docker exec -i ... python -` in `bg-deploy.sh` work too.
+
+Differences to know:
+
+- `make bg-status` shows the image as `localhost/parkour2-django:<version>` under podman. Cosmetic.
+- `unless-stopped` only restarts the live color after a host reboot if `podman-restart.service` is enabled.
+- Errors from `docker compose` come from podman-compose (Python tracebacks), not from compose v2.
+- The real `misc/bluegreen.yml` has not run under podman: it needs the `parkour2_default` network and the `parkour2_staticfiles` volume of a Parkour2 host.
 
 ## What this does not cover
 
