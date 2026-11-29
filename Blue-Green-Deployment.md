@@ -90,11 +90,13 @@ Only one version back is kept. Both colors keep their image until the next deplo
 
 Two lines in the current crontab break this scheme or never worked:
 
-- **Image pruning.** `docker system prune -a -f --volumes` deletes the stopped color's container and image, which kills the rollback. On blue/green hosts use dangling-only:
+- **Image pruning.** `docker system prune -a -f --volumes` deletes the stopped color's container and image, which kills the rollback. On blue/green hosts use the `-a` image-only form, which keeps the image of an existing stopped container and never touches stopped containers or volumes:
 
   ```
-  0 2 * * 6 docker image prune -f
+  0 */6 * * * docker image prune -a -f
   ```
+
+  This is already applied on `parkour`, `parkour-dev` and `parkour-test` (changed in place, same schedule).
 
   Also remove the `docker system prune -a -f` at the end of the old [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating) flow, and the nightly `docker-compose ... build` (it builds the legacy service, not the blue/green images).
 - **Django commands.** `docker-compose exec -it parkour2-django ...` fails under cron (no TTY, and cron's working directory is `/root`, not the repo), and it names a container that no longer exists after the setup. On `parkour` the rows of `clearsessions` have been piling up since 2023: 2996 rows, 66 still valid, when checked. Use:
@@ -106,6 +108,10 @@ Two lines in the current crontab break this scheme or never worked:
   ```
 
   `make manage` runs `docker exec` on whichever color is live.
+
+> **THROW-AWAY WARNING, first blue/green deploy on `parkour` only (delete this box after it).**
+> The prod crontab still has `0 0 * * 6 docker-compose exec -it parkour2-django python manage.py clearsessions`. It never worked (no TTY under cron), and after the first flip the container `parkour2-django` is removed, so the line will keep failing. The prune line above is already fixed, but this one is left on purpose until the PR is merged and `parkour` has the `make manage` target.
+> After the first successful `make bg-deploy` on `parkour`, replace that line with `0 5 * * 6 make -C /root/parkour2 manage CMD="clearsessions"`. Ask before you run `clearsessions` by hand: the table holds about 3000 rows, 66 still valid.
 
 ## Docker and Podman
 
