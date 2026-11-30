@@ -151,7 +151,7 @@ Two lines in the current crontab break this scheme or never worked:
 
   This is already applied on `parkour`, `parkour-dev` and `parkour-test` (changed in place, same schedule).
 
-  Also remove the `docker system prune -a -f` at the end of the old [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating) flow, and the nightly `docker-compose ... build` (it builds the legacy service, not the blue/green images).
+  Also remove the `docker system prune -a -f` at the end of the old [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating) flow, and the nightly `docker-compose ... build` (it builds the legacy service, not the blue/green images; removed from `parkour-test`'s crontab).
 - **Django commands.** `docker-compose exec -it parkour2-django ...` fails under cron (no TTY, and cron's working directory is `/root`, not the repo), and it names a container that no longer exists after the setup. On `parkour` the rows of `clearsessions` have been piling up since 2023: 2996 rows, 66 still valid, when checked. Use:
 
   ```
