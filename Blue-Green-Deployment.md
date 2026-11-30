@@ -106,7 +106,7 @@ make prod
 
 1. Updates the checkout (`git checkout -B $BRANCH origin/$BRANCH`, optionally merges `$MERGE_REF`; a conflict stops the run and nothing is deployed).
 2. `make import-pgdb`: dumps production over SSH and copies the dump. The run stops if the dump is older than 60 minutes.
-3. Restores it in one transaction (`pg_restore --clean --single-transaction --exit-on-error`): a broken dump leaves the current data untouched. The dump carries production's schema and `django_migrations`, so the next step applies exactly the migrations of the new code.
+3. Restores it in one transaction (`pg_restore --clean --single-transaction --exit-on-error`, excluding `django_session` so the host keeps its own logins): a broken dump leaves the current data untouched. The dump carries production's schema and `django_migrations`, so the next step applies exactly the migrations of the new code.
 4. `misc/bg-deploy.sh deploy --yes --compatible`: the usual swap. Nobody confirms at 05:00, so the migration gate is skipped (`--compatible`): a schema-breaking migration can briefly break the live color on staging. Use `BG_FLAGS=--breaking` to take a maintenance window instead.
 
 Between steps 3 and 4 the live color runs against production's schema, which can be older than its own code, so it may show errors for the minutes the deploy takes. Any failure after step 3 leaves that color running; read `~/bg-nightly.log`.
