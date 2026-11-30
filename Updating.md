@@ -1,6 +1,9 @@
 Steps Overview (TOC)
 ====================
 
+
+> [!NOTE]
+> This is the default, stop-everything flow. Hosts that have run `make bg-init` deploy instead with near-zero downtime: see [Blue/Green deployment](Blue-Green-Deployment). `make prod` refuses to run on those hosts (it would delete the database volume).
 1. [Preparation](#preparation)
 1. [Backup](#backup)
 1. [New Deployment](#new-deployment)

@@ -9,11 +9,14 @@ Correspondingly,
 
 ```
 0 1 * * 6 find /tmp/ -ctime +180 -exec /bin/rm -rf {} +
-0 2 * * 6 docker system prune -a -f --volumes
+0 2 * * 6 docker image prune -a -f
 0 3 * * * nice -n 5 docker-compose -f /root/parkour2/docker-compose.yml build
 0 4 * * * make -C /root/parkour2 sweep
 0 5 * * * uv cache prune  # only if you have it
 ```
+
+> [!WARNING]
+> Use `docker image prune -a -f`, not `docker system prune -a -f --volumes`: the system form also removes stopped containers and their images, which on a host using [blue/green deployment](Blue-Green-Deployment) would delete the rollback color.
 
 ***
 
@@ -27,11 +30,13 @@ Correspondingly,
 1. `(Optional)` To remove historical records that are duplicated (a record is created on each `Model.save()`, regardless of any changes, so..) if you find a lot, prune 'em at every hour.
 
 ```
-0 5 * * 6 docker-compose exec -it parkour2-django python manage.py clearsessions
-0 4 * * 6 docker-compose exec -it parkour2-django python manage.py clean_old_history --days 800 --auto
-0 * * * * docker-compose exec -it parkour2-django python manage.py clean_duplicate_history --minutes 90 --auto
+0 5 * * 6 make -C /root/parkour2 manage CMD="clearsessions"
+0 4 * * 6 make -C /root/parkour2 manage CMD="clean_old_history --days 800 --auto"
+0 * * * * make -C /root/parkour2 manage CMD="clean_duplicate_history --minutes 90 --auto"
 ```
 
+> [!NOTE]
+> `make manage` runs the command in whichever backend is live. The old `docker-compose exec -it parkour2-django ...` lines fail under cron (no TTY) and name a container that no longer exists on blue/green hosts.
 > [!NOTE]
 > On production, there's also the [backup strategy](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore) with a periodicity of its own that's bundled in the `rsnapshot` container.
 
@@ -42,7 +47,7 @@ Correspondingly,
 To re-deploy the app with a new database snapshot from production so that staff can access a dev deployment for testing.
 
 ```
-0 5 * * * make -C /root/parkour2 clean import-pgdb dev-migras
+0 5 * * * BRANCH=develop /root/parkour2/misc/bg-nightly.sh   # on parkour-test: see [Blue/Green deployment](Blue-Green-Deployment#nightly-refresh-of-a-staging-host)
 ```
 
 > [!NOTE]
