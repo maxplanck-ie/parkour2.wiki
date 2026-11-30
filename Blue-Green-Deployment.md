@@ -93,12 +93,17 @@ Blue/green is a per-host choice. To return a host to the [Updating](https://gith
 
 ```bash
 cd ~/parkour2
+make save-postgres                                                      # make prod deletes the database volume: dump first
 docker compose -f misc/bluegreen.yml --project-name=parkour2-bg down   # stops and removes blue and green
 rm misc/active/backend.conf
 make prod
+docker cp "$(readlink -f misc/latest.sqldump)" parkour2-postgres:/tmp/restore.dump
+docker exec parkour2-postgres pg_restore --clean --if-exists --no-owner --single-transaction --exit-on-error \
+	-U postgres -d postgres /tmp/restore.dump
+docker exec parkour2-postgres rm -f /tmp/restore.dump
 ```
 
-`make prod` is stop-everything: it recreates `parkour2-django` and nginx, and `deploy-nginx` writes `misc/active/backend.conf` again, pointing at `parkour2-django`. Expect the usual short downtime. Not tested yet on any host.
+`make prod` is stop-everything: it deletes the `parkour2_pgdb` volume, recreates `parkour2-django`, nginx and rsnapshot, and `deploy-nginx` writes `misc/active/backend.conf` again, pointing at `parkour2-django`. The dump and restore above bring the data back. Expect the usual downtime. Tested on pk2test: the legacy stack came back, nginx served `parkour2-django` (`x-pk2-color: legacy`), and the restored database matched the dump (same row counts).
 
 ## Nightly refresh of a staging host
 
