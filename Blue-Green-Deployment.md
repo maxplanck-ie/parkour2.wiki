@@ -1,13 +1,14 @@
 Blue/green deployment (zero downtime)
 =====================================
 
-Replaces the stop-everything flow of [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating) for the **backend**. The new release starts next to the old one, is migrated and checked, and only then gets traffic. The old one finishes its running requests and is stopped. Nobody is logged out, and nobody keeps talking to the old backend afterwards.
+**Optional, per host.** An alternative to the stop-everything flow of [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating) for the **backend**, which stays valid and is the default on every host that has not run `make bg-init`. Use this page only on hosts where the team agreed to it (so far `parkour-dev` and `parkour-test`). The new release starts next to the old one, is migrated and checked, and only then gets traffic. The old one finishes its running requests and is stopped. Nobody is logged out, and nobody keeps talking to the old backend afterwards.
 
 1. [How it works](#how-it-works)
 1. [One-time setup](#one-time-setup)
 1. [Every release](#every-release)
 1. [Migrations: the one rule](#migrations-the-one-rule)
 1. [Rollback](#rollback)
+1. [Going back to the old process](#going-back-to-the-old-process)
 1. [Cron and housekeeping](#cron-and-housekeeping)
 1. [Docker and Podman](#docker-and-podman)
 1. [What this does not cover](#what-this-does-not-cover)
@@ -37,7 +38,7 @@ Do it first on `parkour-dev`. It recreates nginx, so expect a few seconds of dow
 1. First blue/green release: `make --directory ~/parkour2 bg-deploy`. The legacy container is stopped and removed at the end (its bind-mounted code is the new checkout, so it is no rollback target). The next releases alternate blue and green.
 
 > [!WARNING]
-> After the setup, never run `make prod`, `make down` or `docker system prune -a` on that host. Postgres, vite and nginx stay in the `parkour2` compose project; only the backend moves to `parkour2-bg`. Targets that hard-code `parkour2-django` (`shell`, `reload-code`, `migrations`, `lint-migras`...) do not apply there: use `make manage CMD="..."` or `docker exec parkour2-django-<color> ...`.
+> After the setup, `make prod` refuses to run on that host (it would leave nginx on the old backend), and `make down` and `docker system prune -a` must not be used. Postgres, vite and nginx stay in the `parkour2` compose project; only the backend moves to `parkour2-bg`. Targets that hard-code `parkour2-django` (`shell`, `reload-code`, `migrations`, `lint-migras`...) do not apply there: use `make manage CMD="..."` or `docker exec parkour2-django-<color> ...`.
 
 ## Every release
 
@@ -85,6 +86,19 @@ make bg-rollback
 Starts the stopped previous color, checks it, flips to it, drains and stops the faulty one. **Database migrations are not reverted**, which is fine for additive ones. After a `--breaking` migration, restore the dump taken in step 1 instead (see [Backup & Restore](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore)).
 
 Only one version back is kept. Both colors keep their image until the next deploy replaces one of them.
+
+## Going back to the old process
+
+Blue/green is a per-host choice. To return a host to the [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating) flow:
+
+```bash
+cd ~/parkour2
+docker compose -f misc/bluegreen.yml --project-name=parkour2-bg down   # stops and removes blue and green
+rm misc/active/backend.conf
+make prod
+```
+
+`make prod` is stop-everything: it recreates `parkour2-django` and nginx, and `deploy-nginx` writes `misc/active/backend.conf` again, pointing at `parkour2-django`. Expect the usual short downtime. Not tested yet on any host.
 
 ## Cron and housekeeping
 
