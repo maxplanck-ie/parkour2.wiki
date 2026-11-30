@@ -23,7 +23,7 @@ browser -> parkour2-nginx -- misc/active/backend.conf --> parkour2-django-blue  
 - Two backend containers, `parkour2-django-blue` and `parkour2-django-green`, defined in `misc/bluegreen.yml`. One serves; the other is stopped (it is the rollback target).
 - nginx reads its upstream from `misc/active/backend.conf`. A flip rewrites that file and runs `nginx -s reload`. A bad config fails `nginx -t` and nothing changes.
 - **Sessions survive** because they live in Postgres (`django_session`) and both colors read the same `SECRET_KEY` from `misc/parkour.env.ignore`. That is the real, untracked env file; the tracked `misc/parkour.env` is only a template that `make clean` restores, so the blue/green containers never read it. `bg-deploy` refuses to start without `parkour.env.ignore`, and compares `SECRET_KEY`, `DATABASE_URL` and `READONLY_DATABASE_URL` of the new container with the live one before migrating.
-- **No old backend afterwards**: once nginx's old workers are done, the old container is stopped. A client cannot reach it (it would get a 502, not old code).
+A bad config fails `nginx -t` and nothing changes. `nginx -s reload` is graceful: old workers finish in-flight requests (up to `worker_shutdown_timeout 180s`) before exiting; the flip waits for the new color to appear, then 20 successful requests through nginx, then drains the old workers.
 - Unlike `docker-compose.yml`, the code is **inside the image** (no `./backend` bind mount). Two releases can run at once, and a `git checkout` on the host cannot change a running backend.
 - `curl -skI https://127.0.0.1/login/ | grep -i x-pk2-color` shows which color nginx serves.
 
