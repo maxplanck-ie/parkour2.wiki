@@ -137,7 +137,7 @@ Between steps 3 and 4 the live color runs against production's schema, which can
 0 5 * * * BRANCH=develop /root/parkour2/misc/bg-nightly.sh
 ```
 
-While blue/green is not merged into `develop`, use `BRANCH=feat/blue-green-deploy MERGE_REF=origin/develop`.
+To test an unmerged branch on a staging host, use `BRANCH=<branch> MERGE_REF=origin/develop`.
 
 ## Cron and housekeeping
 
