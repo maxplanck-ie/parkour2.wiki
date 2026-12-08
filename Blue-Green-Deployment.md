@@ -9,6 +9,8 @@ Blue/green deployment (zero downtime)
 1. [Migrations: the one rule](#migrations-the-one-rule)
 1. [Rollback](#rollback)
 1. [Going back to the old process](#going-back-to-the-old-process)
+1. [Nightly refresh of a staging host](#nightly-refresh-of-a-staging-host)
+1. [Rehearse a release on staging first](#rehearse-a-release-on-staging-first)
 1. [Cron and housekeeping](#cron-and-housekeeping)
 1. [Docker and Podman](#docker-and-podman)
 1. [What this does not cover](#what-this-does-not-cover)
@@ -67,6 +69,9 @@ make bg-deploy ARGS=yy.mm.dd
 > [!NOTE]
 > `tar-old-migras` is not the old "before `git checkout`" backup any more: it packs the migrations of the new release. The pre-deploy safety net is the dump from step 1 (`misc/latest.sqldump` points at the latest one, but step 7 makes a new one: keep the one named in step 1's output if you may need to restore).
 
+> [!NOTE]
+> **Disk space.** `bg-deploy` starts with `misc/check-disk.sh`: it refuses to build when the disk holding Docker has less than `PK2_MIN_FREE_GB` (default 15) free, before it changes anything. After a successful deploy it removes the release images that are neither the live nor the previous color, dangling images, and build cache older than a week. The same check guards `make dev`, `make dev-easy` and `make prod`, which delete the database volume *before* they build. On a host with Docker's `vfs` storage driver (`docker info | grep -i 'storage driver'`; `parkour-dev` is one) every image layer is a full copy and a build needs about 20 GB, so look at `df -h` before a release. A full disk on `parkour-dev` stopped a deploy half-way on 2026-12-08.
+
 ## Migrations: the one rule
 
 Between the migration and the flip, the **old code runs on the new schema**. So a release's migrations must be additive (new tables, new nullable or defaulted columns, new indexes). Removing or renaming goes into the *next* release (add, switch the code over, remove later).
@@ -81,6 +86,23 @@ Between the migration and the flip, the **old code runs on the new schema**. So 
 The check is a text search, not a proof. A `RunPython` that deletes or rewrites rows passes the gate: read what it prints.
 
 Without a flag the deploy stops at the gate: nothing is applied, the live color keeps serving, and the new color is left running with no traffic (the next deploy replaces it).
+
+### Data migrations over many tables: the history baseline (`sample.0027`)
+
+A release that contains `sample.0027_seed_history_baseline` writes, once, a **baseline history row for every object that has none**, in every model that keeps a change history (about 28 models). Without it, the first edit of such an object records only the new values: the history page shows no change, and invoicing prices every earlier date at the new price (reproduced on parkour-test, card #531). Read this before deploying it:
+
+- **Size and time.** Rehearsed on `parkour-dev` on 2026-12-08 with a fresh copy of production (`bg-nightly.sh` on the PR branch): **73,865 baseline rows written in about 16 seconds** by the migration step (97% of all objects had no history). The whole run, import, restore and deploy, took about 2 minutes. The biggest tables: 30,164 libraries, 27,551 samples, 4,081 index I7, 3,593 index I5, 2,948 requests, 2,650 index pairs, 1,917 flowcells, 310 users, and the three cost tables (46, 57, 78). Production holds the same data, so expect the same order; it was not run on production itself.
+- **The gate.** It prints `runs data/SQL code: review it` for this migration. That is expected: it only inserts into history tables, so it needs neither `--compatible` nor `--breaking`. The old code keeps running while it writes. An object that the live color saves in the meantime just gets a change row after its baseline row.
+- **Under `--breaking`**, and in the stop-everything flow of [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating) (where `make migrate` / `make db-migras` runs while the site is down), the writing time is part of the downtime.
+- **The deploy log** gets one line per model that needed anything: `history baseline <app.Model>: N baseline rows written, M objects start with a change (original state unrecorded), K differ from their latest history row`. Keep those lines in the release notes. The `M` and `K` objects are **not repaired**: their earlier state was never recorded (only backups or the old price lists could give it back), so someone has to decide what to do with them. In the rehearsal (objects that start with a change / objects that differ from their latest history row): requests 230 / 627, samples 138 / 4, libraries 52 / 0, users 25 / 0, flowcells 15 / 0, organisms 15 / 8, principal investigators 4 / 0, library protocols 4 / 0, cost units 1 / 1. The 627 requests that differ were changed without a history row (`update()`): nothing was written for them.
+- **The log lines are glued to Django's output.** The last line ends with Django's own ` OK` (`... differ from their latest history row OK`). That is cosmetic.
+- **After the deploy**, `make manage CMD="seed_history_baseline --dry-run"` prints the same counts per model; the `no history` column must be 0. The command (without `--dry-run`) is safe to run again after bulk imports or fixtures. It can **not** be dry-run *before* the migration: it reads columns that the release adds.
+- **Not covered:** many-to-many history (PI approval delegates, request related requests, user cost units). Their first change lists the existing members as added.
+- **Costs archived without history** (for example the NovaSeq SP (XP) entries) get a baseline that is archived too, so they still bill 0 until their older prices are backfilled. The baseline does not change what any invoice shows today.
+
+### Where a data migration lives matters
+
+Django applies the leaf migrations of the apps in alphabetical order. `sample.0025` runs SQL that needs the `request_request_samples` table without declaring a dependency on the request app, so it only works while `request` is applied first. A new migration that is a leaf of an app sorting *before* `request` (`common`, `flowcell`, `index_generator`, `invoicing`, `library`...) and depends on `sample` reorders the plan, and a fresh `migrate` (a new host, the test database) fails with `relation "request_request_samples" does not exist`. That is why the baseline migration lives in `sample`. If you add a cross-app data migration, run a fresh-database `migrate` (the test suite does) before you tag. Declaring the missing dependency in `sample.0025` would remove the trap. It is the same class of bug as the old-tarball ordering problem described in [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating) (`library/0015` and `sample/0020` without the dependency on `request.0016`).
 
 ### How `--breaking` works
 
@@ -102,7 +124,7 @@ make bg-rollback
 
 Starts the stopped previous color, checks it, flips to it, drains and stops the faulty one. **Database migrations are not reverted**, which is fine for additive ones. After a `--breaking` migration, restore the dump taken in step 1 instead (see [Backup & Restore](https://github.com/maxplanck-ie/parkour2/wiki/Backup-&-Restore)).
 
-Only one version back is kept. Both colors keep their image until the next deploy replaces one of them.
+Only one version back is kept. Both colors keep their image; after a successful deploy, release images that belong to neither color are removed (see the disk note under [Every release](#every-release)).
 
 ## Going back to the old process
 
@@ -128,7 +150,7 @@ docker exec parkour2-postgres rm -f /tmp/restore.dump
 
 1. Updates the checkout (`git checkout -B $BRANCH origin/$BRANCH`, optionally merges `$MERGE_REF`; a conflict stops the run and nothing is deployed).
 2. `make import-pgdb`: dumps production over SSH and copies the dump. The run stops if the dump is older than 60 minutes.
-3. Restores it in one transaction (`pg_restore --clean --single-transaction --exit-on-error`, excluding `django_session` so the host keeps its own logins): a broken dump leaves the current data untouched. The dump carries production's schema and `django_migrations`, so the next step applies exactly the migrations of the new code.
+3. Restores it in one transaction: the `public` schema is dropped and rebuilt from the dump (not `pg_restore --clean`, which fails once a deploy has added foreign keys that the dump does not know about), the SQL is written to a file first, so a failing `pg_restore` stops before anything is applied, and the `django_session` rows are kept so the host keeps its own logins. A broken dump leaves the current data untouched. The dump carries production's schema and `django_migrations`, so the next step applies exactly the migrations of the new code.
 4. `misc/bg-deploy.sh deploy --yes --compatible`: the usual swap. Nobody confirms at 05:00, so the migration gate is skipped (`--compatible`): a schema-breaking migration can briefly break the live color on staging. Use `BG_FLAGS=--breaking` to take a maintenance window instead.
 
 Between steps 3 and 4 the live color runs against production's schema, which can be older than its own code, so it may show errors for the minutes the deploy takes. Any failure after step 3 leaves that color running; read `~/bg-nightly.log`.
@@ -138,6 +160,27 @@ Between steps 3 and 4 the live color runs against production's schema, which can
 ```
 
 To test an unmerged branch on a staging host, use `BRANCH=<branch> MERGE_REF=origin/develop`.
+
+## Rehearse a release on staging first
+
+The nightly refresh above is also the rehearsal of a release: it loads a fresh copy of production and deploys the new code on it, so the migrations run on production-shaped data. For a release with data migrations (the history baseline above), run it by hand once and read the log, on `parkour-test` (nightly host) or `parkour-dev`:
+
+```bash
+BRANCH=<the release branch or develop> /root/parkour2/misc/bg-nightly.sh && tail -n 80 ~/bg-nightly.log
+```
+
+> [!WARNING]
+> **The script updates itself, but not in time.** It starts with `git checkout -B $BRANCH origin/$BRANCH`, and the copy of `bg-nightly.sh` that is already running stays the old one. A change to `bg-nightly.sh` (for example its restore step) therefore takes effect from the **next** run. After you merge such a change, run the script twice, or check out the new commit before the first run. This is how the first rehearsal run of 2026-12-08 failed: it ran the old `pg_restore --clean` and stopped at the restore step. The single transaction rolled back, nothing was changed and the live color kept serving. The second run used the new restore and finished.
+
+What to check, and what a release needs on top of the automatic tests (`make djtest`: the whole suite, which also applies all migrations on a fresh database):
+
+1. **The log.** The migration plan, the `history baseline <app.Model>: ...` lines, `[disk] ok`, `done: parkour2-django-<color> serves <version>`. Write down how long the `migrate` step took, for example from `select name, applied from django_migrations order by applied desc limit 5;` (the `applied` time of the migration minus the one before it). That is the number the production window depends on. On 2026-12-08 it was about 16 s for `sample.0027`, and about 2 minutes for the whole run.
+2. **`make manage CMD="seed_history_baseline --dry-run"`**: the `no history` column is 0 for every model. Keep the `starts w/ change` and `drift` columns for the release notes.
+3. **Invoicing, past months.** Note the totals of an old month, for example `/api/invoicing/?start=2026-04&end=2026-04` (sum the `total_costs`). Then, on staging only, change the price of a cost that month bills by 0.02 in the Django admin (`/admin/invoicing/librarypreparationcosts/<id>/change/`). Its **History** page must show the baseline row (`Created`, `Baseline: state before history tracking`) and the edit as `Price: old → new`, and the old month's totals must not move. Change the price back afterwards. Without the baseline, the history shows no change and the old month's price moves to the new one (card #531). Measured on 2026-12-08 on `parkour-dev`: cost `ATAC-SeqUltraLow` 5.38 → 5.40, April 2026: 19 requests, total 28,166.12 before, after the edit and after reverting; the history showed `Price: 5.38 → 5.40` on the edit. Use a throwaway superuser (`createsuperuser` in the live backend with a random password) and delete it, and the history rows of your test, afterwards. Do the clicks in a browser session of their own (or a script with its own cookie jar): another tab that logs in as a different user replaces your admin session and CSRF cookie, and the save fails with `403 CSRF verification failed`.
+4. **Disk.** `df -h` before and after: a build on the `vfs` driver needs about 20 GB, and the cleanup should give most of it back.
+5. **Roll forward and back** once if the release has a breaking migration (`make bg-rollback`).
+
+Do not copy a staging deploy's result to production as proof of timing: staging data is a copy, and the old code that stays live during the migration is the code of the previous release on that host.
 
 ## Cron and housekeeping
 
