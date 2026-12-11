@@ -12,7 +12,12 @@ without extra sheets, or upload a custom template to shape the exported
 report.
 
 Price calculation is based on predefined costs for service, consumables and
-reagents. Princes are stored in Parkour and are freely editable.
+reagents. Prices are stored in Parkour and are freely editable.
+A price change applies to the whole month in which it is made: a month is
+invoiced with the last price set in that month, so changing a price on the 15th
+also changes the invoices of the 1st to the 14th. Earlier months keep their
+price, and the Costs panel and the "Prices" sheet of the Excel export show the
+price in force in the selected month.
 
 Prices are calculated for sample preparation or performed quality control by
 multiplication of the number of samples, that reach the status "quality
