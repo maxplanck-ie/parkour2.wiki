@@ -29,7 +29,7 @@ groups. "From Users" (left) shows the values the request holder entered and
 is not editable here. "From Facility" (right) is where staff enter the
 facility's own measurements.
 
-![Incoming Quality Control module.](img/incoming_libraries_samples.png)
+![Incoming Quality Control module.](user-manual/img/incoming_libraries_samples.png)
 
 "From Users" columns (read-only):
 
@@ -81,7 +81,7 @@ icons to mark the whole request at once. Then click the header's **Mark
 selected as Quality Checked: Passed**, **Failed**, or **Compromised** action
 icon to apply that result to the selection.
 
-![Sample/library quality evaluation.](img/incoming_libraries_samples_qc.png)
+![Sample/library quality evaluation.](user-manual/img/incoming_libraries_samples_qc.png)
 
 Once evaluated, all samples or libraries that passed quality control change
 status to "quality check approved", clear from the `Incoming Libraries and

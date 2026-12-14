@@ -16,7 +16,7 @@ for loading and can not be dragged onto a lane. A pool that holds only
 QC-failed libraries/samples next to fully pooled ones can still be loaded; a
 warning is shown. Pools with any other non-ready status are rejected.
 
-![Load Flowcell window.](img/load_flowcell_window.png)
+![Load Flowcell window.](user-manual/img/load_flowcell_window.png)
 
 To start choose a sequencing instrument using the dropdown menu. Note that
 depending on the sequencer, you will see either one or eight lanes. Enter the

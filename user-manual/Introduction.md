@@ -47,7 +47,7 @@ Sections of Parkour LIMS available for users with permissions "Active" and "Staf
 > now doubles as the request list (there is no separate "Requests"
 > section). See [Requests](Requests).
 
-![Screenshot of Parkour after login for users with the permission *staff*](img/requests.png)
+![Screenshot of Parkour after login for users with the permission *staff*](user-manual/img/requests.png)
 
 > [!NOTE]
 > Users with the permission *active* will see only `Libraries & Samples`.

@@ -24,4 +24,4 @@ Once pooling is completed, select all libraries in a pool and choose
 "passed". Status changes to "Pooling completed, ready for sequencing" and the
 pool is cleared from the `Pooling` page.
 
-![Pooling module.](img/pooling.png)
+![Pooling module.](user-manual/img/pooling.png)

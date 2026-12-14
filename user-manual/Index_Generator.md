@@ -100,7 +100,7 @@ lists are imported and stored separately, not as Index Pairs.
    figure below). Click **Save**. Parkour rejects an index that is already
    assigned to a different Index Type.
 
-![Assigning imported Indices I7 and I5 to an Index Type.](img/index_type_assign_i7_i5.jpg)
+![Assigning imported Indices I7 and I5 to an Index Type.](user-manual/img/index_type_assign_i7_i5.jpg)
 
 ### Plate Format
 
@@ -134,7 +134,7 @@ Type to add them (step 3 above does not apply here).
 After you selected libraries and samples, you should see them on the right side
 of the window.
 
-![`Index Generator`.](img/index_generator.png)
+![`Index Generator`.](user-manual/img/index_generator.png)
 
 Now you can click the "Generate Indices" button. If all the requirements to
 the pool size and index types are met, you should be able to see the newly

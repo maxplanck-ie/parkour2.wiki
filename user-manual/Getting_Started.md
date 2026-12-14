@@ -5,7 +5,7 @@
 Parkour has a central user management to register new users, edit or delete
 existing users.
 
-![Parkour site administration. Changing users.](img/admin_dashboard.png)
+![Parkour site administration. Changing users.](user-manual/img/admin_dashboard.png)
 
 Only users with staff status can enter the `/admin` site to add or edit
 new users and allocate permissions. This is Django's built-in admin site.
@@ -20,7 +20,7 @@ a single user. Depending on the role of the user, set permissions for the
 user; choose between: Active, Staff, and Superuser. Click "Save" again to
 save the changes to the database.
 
-![Parkour site administration. Add user.](img/add_user.png)
+![Parkour site administration. Add user.](user-manual/img/add_user.png)
 
 ## Permissions
 
@@ -95,4 +95,4 @@ named **Multiplier x Size**. For the `NovaSeq SP XP 800M` example above,
 each of the two 400 M-read lanes can be addressed separately, so you would add both
 `1x400` (one lane) and `2x400` (both lanes, i.e. the whole flow cell).
 
-![Parkour site administration. Shared tables.](img/shared_tables.png)
+![Parkour site administration. Shared tables.](user-manual/img/shared_tables.png)

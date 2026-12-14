@@ -57,4 +57,4 @@ evaluated, libraries disappear from the `Preparation` page and appear in
 the `Pooling` page. All failed libraries are rejected and marked in the
 `Libraries & Samples` page with the status "failed".
 
-![Preparation module.](img/preparation.png)
+![Preparation module.](user-manual/img/preparation.png)

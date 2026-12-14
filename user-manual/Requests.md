@@ -6,7 +6,7 @@ attachments, and RO-Crate metadata for everything you have submitted. The
 search bar at the top of the page filters the list by name, creation date, or
 description as you type.
 
-![Libraries & Samples page.](img/requests.png)
+![Libraries & Samples page.](user-manual/img/requests.png)
 
 ## Request creation
 
@@ -20,7 +20,7 @@ The dialog has two parts. A left-hand panel holds the request-level fields:
 the "Add Files" button to attach documents). A right-hand table holds the
 individual libraries or samples.
 
-![New Request dialog.](img/new_request_window.png)
+![New Request dialog.](user-manual/img/new_request_window.png)
 
 In the table's toolbar, toggle **Library** or **Sample**. A request can
 contain either type, not both. Choose "Library" if the user already prepared
@@ -116,7 +116,7 @@ drafts, with the checksum, who uploaded and removed them, and a download link
 for each kept version. It is read-only. Files uploaded before this feature
 existed have no checksum until they are replaced or removed.
 
-![The file history of a request.](img/request_file_history.png)
+![The file history of a request.](user-manual/img/request_file_history.png)
 
 ## Request approval
 
@@ -144,7 +144,7 @@ needed form (for example "Formblatt S1" or the RELACS submission form) from
 the **Submission forms** checklist. Sign it, then upload it back as a request
 attachment. Uploading it does not approve the request.
 
-![Soliciting PI approval by email.](img/request_approval_window.png)
+![Soliciting PI approval by email.](user-manual/img/request_approval_window.png)
 
 ## Request editing
 
@@ -174,7 +174,7 @@ Cost Unit.
 Staff users can also use the **Delete Request** action icon on the
 `Libraries & Samples` list to remove a whole request.
 
-![Editing an existing request.](img/request_editing_window.png)
+![Editing an existing request.](user-manual/img/request_editing_window.png)
 
 ## Request status
 
