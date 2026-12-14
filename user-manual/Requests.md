@@ -97,6 +97,27 @@ existing ones, or remove files you no longer need. Users and laboratory
 staff should both use this to store additional files, for example raw data
 from sample quality assessment.
 
+Every uploaded file is recorded with its SHA-256 checksum, size, uploader and
+time, so the request keeps a traceable record of its documents (for example
+signed biosafety or non-GMO forms). What happens when you remove a file
+depends on the request's status:
+
+- **Before approval** (all libraries and samples still in draft): the file is
+  deleted for good. The deletion is logged, with time, checksum, file name
+  and user.
+- **After approval**: the file is not deleted. It is kept as an earlier
+  version and no longer shows in the file list. If you upload a file with the
+  same name and type, it is linked as the new version of the old one.
+
+To see earlier versions, open the request with **View / Edit Request** and
+click the **File history** button (clock icon) next to **Add Files** in the
+Files section. The window lists replaced and removed versions and deleted
+drafts, with the checksum, who uploaded and removed them, and a download link
+for each kept version. It is read-only. Files uploaded before this feature
+existed have no checksum until they are replaced or removed.
+
+![The file history of a request.](img/request_file_history.png)
+
 ## Request approval
 
 A request, including all attached samples or libraries, changes status from
