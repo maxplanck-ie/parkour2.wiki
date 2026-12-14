@@ -4,9 +4,22 @@
 
 A user with the staff permission or higher can access the interactive
 statistics at any time, to monitor laboratory and workflow usage over a
-chosen period. Choose `Usage` in the navigation panel and set a date range.
-Bar charts show the number of submitted samples or libraries by
-organization, principal investigator, and analysis type.
+chosen period. Choose `Usage` in the navigation panel. The date range
+defaults to the last 6 months; the **Show** selector (All records / Libraries /
+Samples) filters all charts by record type.
+
+Bar charts show the number of submitted samples or libraries by Principal
+Investigator and Analysis Type. Below them, two box plots, "Turnaround Time by
+Sequencer" and "Turnaround Time by Analysis Type", show the spread (min, median,
+max, and individual outliers) of days from request submission to flowcell
+loading. Libraries and Samples use purple and orange, all records dark teal.
+
+Two density plots on top compare Library Concentration (ng/µl) and Optical
+Duplicate Rate (%) for a Library Protocol chosen in the "Protocol statistics"
+selector in the header (green), or for two protocols side by side (purple and
+orange), with one tick per library. The **Filters** popup holds the 2nd
+Protocol, From/To, Show and **Min. data points** (default 3). Min. data points
+applies to every chart: categories with fewer data points are hidden.
 
 ## Runs and Sequences
 
@@ -38,6 +51,11 @@ Run parameters:
 | PhiX %\* | Percentage of PhiX spike-in used to accomplish nucleotide diversity |
 | Read 1 % bases >= Q30\* | Quality measure for read 1, percentage of bases in read 1 having a Phred-scaled score of at least 30 |
 | Read 2 % bases >= Q30\* | Quality measure for read 2, percentage of bases in read 2 having a Phred-scaled score of at least 30 |
+| PhiX Alignment Rate\*, Yield\*, PF\*, Occupied\*, PMG Shift\*, Polony Density\* | Run metrics sent by the pipelines (AVITI) |
+| Custom Recipe, Sequencer Side, Lane Loading Format, Run Outcome | Run settings and outcome sent by the pipelines |
+
+The table and its Excel export show the values the pipelines send; values a
+pipeline does not send stay empty.
 
 ### Sequences
 
@@ -63,3 +81,11 @@ Sequences parameters:
 | Confident off-species reads\* | Percentage of reads uniquely aligned to another, but the target organism |
 | % optical duplictes\* | Percentage of duplicates in nearby wells on patterned flowcells. Reason: During cluster generation a library can occupy two adjacent wells |
 | % dupped reads\* | Percentage of duplicated reads |
+| Fragment size P10, Q1, median, Q3, P90\* | Fragment length distribution (10th percentile, quartiles, 90th percentile), shown in this order |
+| Fragments Counted\* | Number of fragments used for the fragment size values |
+| Peaks\*, FRiP\*, Peak Genome Coverage\* | Peak-calling metrics (for example ChIP-seq) |
+| Hi-C Unique Pairs (%)\* | Percentage of unique read pairs (Hi-C) |
+
+The Excel export leaves out RELACS libraries, which hold one value per
+demultiplexed sample for some metrics, and shows a warning with the number of
+skipped rows.

@@ -61,7 +61,11 @@ its read lengths, and its biosafety level.
 To enter facility measurements, choose a request and select a cell in the
 "From Facility" group. Paste or type individual values into cells and press
 enter or save to fix values into the database. To paste a series of values into
-multiple cells, mark a cell, press Esc, start pasting data (ctrl + v).
+multiple cells, mark a cell, press Esc, start pasting data (ctrl + v). To copy
+one value into several cells only, select them in one column, right-click and
+choose **Apply to Selected**; unlike "Apply to All" it leaves rows hidden by a
+filter untouched. An **Expand all** / **Collapse all** button in the page
+header opens or closes every request at once.
 
 To attach measurement reports to a request, go to `Libraries & Samples`,
 click the **Attachments** action icon on your request, and upload files

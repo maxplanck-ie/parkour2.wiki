@@ -11,9 +11,9 @@ To start pooling, select a Pool and expand the list of associated libraries by
 clicking on the plus/minus icon on the left.
 
 The page header offers the same tools as `Preparation`: a search bar, a
-**Select Columns** button for showing/hiding and resizing columns, and a
-**Toggle Views** button to switch between the grouped-by-pool view and a
-flat table.
+**Select Columns** button for showing/hiding and resizing columns, and an
+**Expand all** / **Collapse all** button that opens or closes every pool at
+once.
 
 To choose all libraries of a pool, check the box in the pool's header row to
 select all, then click "Export to Excel". All pooling-relevant information

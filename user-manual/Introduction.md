@@ -51,3 +51,10 @@ Sections of Parkour LIMS available for users with permissions "Active" and "Staf
 
 > [!NOTE]
 > Users with the permission *active* will see only `Libraries & Samples`.
+
+The top navigation bar switches between full-text buttons and icon-only
+buttons (with a tooltip) as the window is resized. Dates are shown as
+`YYYY.MM.DD` everywhere. In the grouped pages (`Libraries & Samples`,
+`Incoming Libraries and Samples`, `Preparation`, `Pooling`, `Load Flowcells`,
+`Runs Statistics`, `Sequenced Samples Statistics`) an **Expand all** /
+**Collapse all** button opens or closes all groups at once.

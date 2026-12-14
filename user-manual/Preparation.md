@@ -16,8 +16,9 @@ select all samples under that protocol at once.
 
 The page header offers a search bar to filter samples, a **Select Columns**
 button to show/hide and resize table columns (with a **Reset
-Visibility/Width Settings** option), and a **Toggle Views** button to switch
-between the grouped-by-protocol view and a flat table of all samples.
+Visibility/Width Settings** option), and an **Expand all** / **Collapse all**
+button that opens or closes every protocol group at once (its label follows
+manual opening and closing of groups).
 
 Click **Export to Excel** to generate a spreadsheet with all the
 information. This spreadsheet is the basis to start sample input

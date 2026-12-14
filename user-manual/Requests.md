@@ -37,7 +37,7 @@ Request generation, editable parameters, marked fields are mandatory:
 
 | Parameter | Explanation | Field type, Restrictions |
 | --- | --- | --- |
-| Name\* | Meaningful label for your sample | String, only A-Za-z0-9 as well as _ and- are allowed; no duplicate entries |
+| Name\* | Meaningful label for your sample | String, only letters, numbers and underscores (_), up to 99 characters; no duplicate entries |
 | Nucleic/Input Type\* | Type of material submitted for library preparation, for example total RNA, genomic DNA, or cells | Select from dropdown menu |
 | Protocol\* | Library preparation protocol used to prepare the sequencing libraries | Select from dropdown menu |
 | Analysis Type\* | Type of sequencing analysis to run, for example RNA-Seq, ChIP-Seq | Select from dropdown menu |
@@ -49,7 +49,7 @@ Request generation, editable parameters, marked fields are mandatory:
 | Index I7\* | Sequence ID and sequence of index I7 used to construct library | Select from dropdown menu |
 | Index I5\* | Sequence ID and sequence of index I5 used to construct library | Select from dropdown menu |
 | Minimum Read Length\* | Number of bases to be sequenced by the sequencing instrument | Select from dropdown menu |
-| Depth (M)\* | Requested sequencing depth, in millions of reads | Integer |
+| Depth (M)\* | Requested sequencing depth, in millions of reads | Positive number, 1 decimal position |
 | Organism\* | Origin of samples or libraries | Select from dropdown menu |
 | Biosafety Level | Biosafety level of the sample (samples only) | Select from dropdown menu |
 | Propagable & GMO | Whether the sample is a propagable, genetically modified organism (samples only) | Select from dropdown menu |
@@ -58,7 +58,11 @@ Request generation, editable parameters, marked fields are mandatory:
 The table's toolbar has "Cut", "Copy", "Paste", and "Clear" buttons for
 spreadsheet-style bulk editing. Select cells, then use these buttons instead
 of the old copy/paste-by-hand method. An "Apply to All" button copies the
-value of the selected cell to every row.
+value of the selected cell to every row. To change only some rows, select
+several cells in one column (drag or Shift+click), right-click one of them and
+choose **Apply to Selected**. Pasting copied cells (for example a column from
+Excel) works in all editable tables. If a pasted value is rejected, the error
+list shows the value that was pasted into each rejected cell.
 
 > [!NOTE]
 > Invalid cells are marked in **dark red**. Hover on them to see a tooltip
@@ -67,6 +71,16 @@ value of the selected cell to every row.
 Most of the fields are mandatory. The dialog shows how many "valid
 libraries/samples" are ready at the bottom. Fill in a description and choose
 a cost unit in the left-hand panel, then click **Save Request**.
+
+The dialog also has a **Submission forms** checklist with a **Download**
+button. Tick one form to download it, or several to get them in one zip. Each
+form shows its version date (also part of the file name), so outdated templates
+are easy to spot, and forms added in the last 15 days are marked "New!". In
+Libraries mode the dialog offers the submission guidelines.
+
+A library or sample you created but have not put into a request yet can only
+be added to a request by you (or by staff). Libraries and samples that already
+belong to another request are refused.
 
 Parkour allocates a request ID and shows the request in the `Libraries &
 Samples` list. The request ID is a running number followed by the user's last
@@ -96,21 +110,29 @@ row's **Approval Required: Solicit Approval via Email** action icon to open
 the "New Email for Approval Solicitation" dialog. There you can edit the
 email subject and add a message. Check "Include the list of all libraries
 and samples" to attach that list, then click **Send**. The PI then receives
-an email with an approval link.
+an email with an approval link. Opening the link approves the request (it
+only works for a request that was sent to the PI for approval). Approval
+emails also go to the PI's "approval delegates", if the administrators set
+any for that PI; the PI always stays a recipient. The end user gets an
+approval email without a copy to the Deep Sequencing Facility, and the PI's
+email reads "The request NNNN was approved".
 
 Some request types, for example GMO material, still need a signed paper form
-for compliance reasons. This is separate from request approval. Use the
-request editor's "Download Formblatt S1 (GMO)" or "Download the RELACS
-submission form" links to generate the PDF. Sign it, then upload it back as
-a request attachment.
+for compliance reasons. This is separate from request approval. Download the
+needed form (for example "Formblatt S1" or the RELACS submission form) from
+the **Submission forms** checklist. Sign it, then upload it back as a request
+attachment. Uploading it does not approve the request.
 
 ![Soliciting PI approval by email.](img/request_approval_window.png)
 
 ## Request editing
 
-Until a request is approved ("Submission completed"), both active and staff
-users can edit its samples and libraries. Once approved, editing is reserved
-for staff users only.
+Until the libraries and samples of a request are submitted, both active and
+staff users can edit them. Once submitted, only staff can change or delete the
+request; owners and PIs can then only edit its Related Project(s). If your
+session changed in the meantime (for example you logged in again in another
+tab), saving shows a message asking you to reload the page instead of losing
+your changes.
 
 To edit a request, click the **View / Edit Request** action icon on its row in
 the `Libraries & Samples` list. This reopens the same dialog used for request
@@ -139,6 +161,14 @@ When a stage in Parkour finishes, libraries and samples change status. A
 coloured status dot in the "status" column of the `Libraries & Samples`
 list shows this. Hover over a dot for an explanation. Requests highlighted in
 very light blue are still waiting for approval.
+
+The "Date" column shows the latest available request date: submission, else
+PI approval, else creation (the Request PDF follows the same order). All dates
+are shown as `YYYY.MM.DD`. Other columns include Organism, Flowcell Created
+(creation date of each flowcell a library/sample was sequenced on) and, in the
+Excel export, "Input" split into "Input" (number) and "Input Unit". Column
+filters apply 800 ms after you stop typing (2.5 s, or Enter, in this page); the
+tooltip of a filter box names the column and explains the filter.
 
 A request can hold samples and libraries at different stages of the
 workflow at the same time. For this reason, Parkour always shows status per

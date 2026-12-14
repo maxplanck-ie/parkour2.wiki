@@ -63,6 +63,19 @@ fields and save the changes. Follow the same steps for any other shared
 parameter, for example invoicing, sequencers, index types, or pool sizes
 (see [Index Generator](Index_Generator)).
 
+Most shared tables (organisms, protocols, analysis types, read lengths,
+sequencers, PIs, organizations, index types and pairs, and others) archive a
+record instead of deleting it when anything still uses it; permanent deletion
+needs a confirmation checkbox, and records used by a library or sample that
+reached Sequencing are always archived. The change history (button "History"
+on a record) now also covers libraries, samples, users, sequencers, index
+types, indices and the cost tables, including archiving. On a Principal
+Investigator, "Approval delegates" (master accounts of that PI) receive the
+approval emails together with the PI. Each Organism lists the organisms that
+may be used as its optional Secondary Organism. Prices are edited directly in
+the cost tables (Fixed, Library Preparation, Sequencing); see
+[Invoicing](Invoicing).
+
 ### Sequencers and Pool Sizes
 
 `Sequencers` and `Pool Sizes` under `Shared Tables` together define

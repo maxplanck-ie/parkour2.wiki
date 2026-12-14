@@ -13,7 +13,9 @@ ENA-only one).
 
 To export metadata, go to `Libraries & Samples`, open the request you want
 to export, select the libraries or samples to include (or use "Select
-All"/"Deselect All"), and click the **Export RO-Crate** action. This
+All"/"Deselect All"), and click the **Export RO-Crate** action (staff
+only). The export includes the optional Secondary Organism of each library or
+sample. This
 downloads a `.zip` package containing:
 
 * `ro-crate-metadata.json`: the linked metadata that describes the

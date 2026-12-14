@@ -9,7 +9,11 @@ request, cost unit, sequencer, or protocol.
 A "Costs" side panel lists Fixed, Preparation, and Sequencing cost sections.
 To edit or share the data, use the Excel export button. You can export
 without extra sheets, or upload a custom template to shape the exported
-report.
+report. The export also has a "Prices" sheet that lists the Fixed, Sequencing
+and Preparation prices in force in the selected month, one row per price
+period with Valid From / Valid To. With a macro-enabled (.xlsm) template, the
+prices go into an empty "Prices" sheet already present in the template; if
+there is none, the export still works and shows a warning.
 
 Price calculation is based on predefined costs for service, consumables and
 reagents. Prices are stored in Parkour and are freely editable.
@@ -17,7 +21,9 @@ A price change applies to the whole month in which it is made: a month is
 invoiced with the last price set in that month, so changing a price on the 15th
 also changes the invoices of the 1st to the 14th. Earlier months keep their
 price, and the Costs panel and the "Prices" sheet of the Excel export show the
-price in force in the selected month.
+price in force in the selected month, including prices archived afterwards.
+Each flowcell is invoiced with the price in force on its date. An archived
+price counts as 0 only for flowcells dated after it was archived.
 
 Prices are calculated for sample preparation or performed quality control by
 multiplication of the number of samples, that reach the status "quality
