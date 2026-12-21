@@ -98,6 +98,7 @@ Open this app in a browser tab, navigate submodules (Library Preparation, Index 
 ```
 docker exec parkour2-rsnapshot rsnapshot halfy
 make --directory ~/parkour2 save-postgres tar-old-migras
+ls -l ~/parkour2/misc/latest.sqldump   # MUST point at a dump written a minute ago (name has today's date and time)
 cd ~/parkour2; docker compose -f docker-compose.yml -f misc/nginx.yml -f misc/rsnapshot.yml stop; cd -
 make --directory ~/parkour2 clean
 mv ~/parkour2 ~/pk2_old
@@ -108,8 +109,11 @@ mv ~/parkour2 ~/pk2_old
 
 The `~/pk2_old` folder is for quick and easy restoration: you will simply need to come back to this folder, rename it, and run the corresponding `make` commands to re-deploy the service with the proper backup data that's in place.
 
+> [!IMPORTANT]
+> `latest.sqldump` is the dump that `db-migras` restores into the new, empty database. If `save-postgres` failed, the link still points at an older dump and the restore silently loses everything written since then.
+
 > [!NOTE]
-> If the production server carries a hotfix that was never committed to GitHub (e.g. the checked-out commit `5abec95` differs from the tag `26.10.05` at `073d4b6`), document the hotfix in the changelog or in a separate `HOTFIXES.md` file so it isn't lost on the next upgrade.
+> If the production server carries a hotfix that was never committed to GitHub (e.g. the checked-out commit `5abec95` differs from the tag `26.10.05` at `073d4b6`), document the hotfix in the changelog or in a separate `HOTFIXES.md` file so it isn't lost on the next upgrade. Run `git --git-dir="$HOME/pk2_old/.git" --work-tree="$HOME/pk2_old" status --short` after the `mv`: anything it lists is **not** in the new release. On 2026-12-21, `parkour` ran `26.11.26` with uncommitted changes in `frontend/src/components/TabulatorTableFull.vue` and `frontend/src/utilities/utilityFunctions.js`.
 
 ## New Deployment
 
@@ -143,8 +147,18 @@ cp ~/pk2_old/misc/migras.tar.gz ~/parkour2/misc/
 cp -av ~/pk2_old/misc/*.sqldump ~/parkour2/misc/
 cp ~/pk2_old/misc/*.pem ~/parkour2/misc/
 sync
-make --directory ~/parkour2 prod clearpy prod db-migras
+make --directory ~/parkour2 prod clearpy
+docker stop parkour2-nginx              # no traffic until the database is complete (see warning below)
+make --directory ~/parkour2 db-migras
+docker exec parkour2-django python manage.py migrate --check && echo "all migrations applied"
+docker exec parkour2-django python manage.py check
+docker start parkour2-nginx
 ```
+
+> [!WARNING]
+> **Keep nginx stopped until `db-migras` has finished.** `make prod` deletes the database volume and starts gunicorn *and* nginx on an empty database; `db-migras` only fills it afterwards. Any request in between gets a `500` (no `django_session` table yet), with a traceback in the logs. On 2026-11-26 the first `db-migras` stopped halfway (see the migration warning below), and while it was fixed by hand 16 requests got a `500` between 14:31 and 14:34 UTC (card #551). With nginx stopped, users get "connection refused" instead, which the heads-up has announced. The old command was `make prod clearpy prod db-migras`; its second `prod` never ran (make runs a goal only once), so dropping it changes nothing.
+>
+> **Expect a slow start.** `parkour` uses Docker's `vfs` storage driver: on 2026-11-26 it took about 8.5 minutes from creating the containers to starting postgres. That is downtime on top of `db-migras` (about 12 minutes that day, including the manual fix).
 
 > [!IMPORTANT]
 > Check that everything looks "normal" _(e.g. compare to our `parkour-dev` mirror.)_ Once everything checks, we're ready to move forward.
@@ -158,16 +172,13 @@ find /root/pk2media -type f | wc -l
 ```
 
 > [!WARNING]
-> **Migration ordering bug with old tarball:** The `26.10.05` tarball's `library/0015` and `sample/0020` lack the dependency on `request.0016_request_submitted_at`. This causes `make db-migras` to fail on a fresh DB (`column r.submitted_at does not exist`).
-> 
-> **If `make prod clearpy prod db-migras` fails with that error:**
-> 1. Apply the request migrations first:
->    ```bash
->    docker compose exec parkour2-django python manage.py migrate request
->    ```
-> 2. Re-run `make --directory ~/parkour2 db-migras`.
-> 
-> The `parkour-dev` box has a hand-patched tarball (`migras_..._patched.tar.gz`) with the missing dependency added. If you keep a patched tarball on dev, you can copy it to prod instead of the `migrate request` workaround. The `26.11.26` tag adds the dependency in the source, so future upgrades won't hit this.
+> **`db-migras` and old migrations that build their SQL from live code.** `db-migras` replays the *previous* release's migrations (from `misc/migras.tar.gz`) on the empty database, restores the dump, then applies the new ones. Until the frozen-SQL fix (PR #448), ten migrations that rebuild the library and sample tables (`library` 0009, 0011, 0015, 0016, 0019; `sample` 0011, 0015, 0020, 0021, 0025) imported their SQL from `backend/common/sql.py`. During the replay those old files run with the **new** release's `sql.py`, which can name columns that the replay has not created yet. The replay then stops halfway with `column ... does not exist`.
+>
+> - **2026-11-26 (`26.10.05` → `26.11.26`):** the `26.10.05` tarball's `library/0015` and `sample/0020` also lacked the dependency on `request.0016_request_submitted_at`, and `db-migras` stopped with `column r.submitted_at does not exist`. It was fixed with `docker compose exec parkour2-django python manage.py migrate request` and a second `make --directory ~/parkour2 db-migras`.
+> - **Next release (from `26.11.26`):** `26.11.26` added that dependency, but its `library` 0015/0016 and `sample` 0020/0021 still call the live `library_select_sql()` / `sample_select_sql()`. On `develop` these read the secondary-organism columns, which `library.0018` / `sample.0024` only add later in the replay. Without the fix, expect `db-migras` to stop with a missing-column error again. That comes from reading the code: it was not reproduced with the `26.11.26` tarball.
+> - **With the fix:** each migration carries its own SQL, and a test fails if one imports `common.sql` again. For tarballs written before the fix, `put-old-migras` replaces every old migration file that imports `common.sql` with the new release's frozen copy, and prints one line per file (`put-old-migras: backend/... imports common.sql, using its frozen version from HEAD`). It also refuses to start while files under `backend/*/migrations/` have uncommitted changes, because the tarball would overwrite them. Before you deploy, check that the release has the fix: `grep -c 'using its frozen version' ~/parkour2/Makefile` must print `1`.
+>
+> **If `db-migras` still stops halfway:** leave nginx stopped. The traceback names the failing migration and the missing column. The `migrate request` workaround above only fixes the `r.submitted_at` case. Don't edit `django_migrations` by hand (an ad-hoc query on it failed with an SQL error on 2026-11-26). If it cannot be fixed within the announced window, go back to `~/pk2_old` (see [Backup & Restore](Backup-&-Restore)).
 
 ```
 make --directory ~/parkour2 save-postgres tar-old-migras

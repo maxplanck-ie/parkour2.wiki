@@ -39,6 +39,16 @@ Do it first on `parkour-dev`. It recreates nginx, so expect a few seconds of dow
 1. `make --directory ~/parkour2 bg-status` should print `live: parkour2-django` and `HTTP/... 200`.
 1. First blue/green release: `make --directory ~/parkour2 bg-deploy`. The legacy container is stopped and removed at the end (its bind-mounted code is the new checkout, so it is no rollback target). The next releases alternate blue and green.
 
+### On `parkour` (production)
+
+`parkour-dev` and `parkour-test` already run blue/green. On `parkour`, step 1 is the stop-everything deploy from `26.11.26` to the first release that has `misc/bg-deploy.sh` (card #545). That deploy runs `db-migras`, which on 2026-11-26 stopped halfway and gave users 3 minutes of `500` errors (card #551). Before you start:
+
+- **The release must contain the frozen-SQL fix (PR #448).** Without it, replaying the `26.11.26` migrations tarball is expected to fail on the secondary-organism columns. See the `db-migras` warning in [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating#config--go-live). Check: `grep -c 'using its frozen version' ~/parkour2/Makefile` prints `1`.
+- **Keep nginx stopped until `db-migras` has finished**, as the [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating#config--go-live) steps now say. This is the last deploy that empties the database: after `bg-init`, postgres stays up and nothing replays a tarball.
+- **Uncommitted changes in the prod checkout.** On 2026-12-21 `~/parkour2` (`26.11.26`) had local changes in `frontend/src/components/TabulatorTableFull.vue` and `frontend/src/utilities/utilityFunctions.js`. The old-way deploy leaves them behind in `~/pk2_old`. Find out whether they are in the new release before you deploy.
+- **Disk and time.** `parkour` uses the `vfs` storage driver, like `parkour-dev`: the old-way deploy took about 8.5 minutes just to create the containers, and every blue/green build needs about 20 GB. On 2026-12-21 it had 55 GB free of 142 GB. `bg-deploy` keeps two backend images, the live color's and the rollback color's.
+- **Git 1.8.3** on `parkour`: no `git -C` and no `git switch`. Use `cd ~/parkour2` and `git checkout <tag>`. `bg-deploy.sh` only uses `git rev-parse`, `describe` and `status`, which that version has.
+
 > [!WARNING]
 > After the setup, `make prod` refuses to run on that host (it would leave nginx on the old backend), and `make down` and `docker system prune -a` must not be used. Postgres, vite and nginx stay in the `parkour2` compose project; only the backend moves to `parkour2-bg`. Targets that hard-code `parkour2-django` (`shell`, `reload-code`, `migrations`, `lint-migras`...) do not apply there: use `make manage CMD="..."` or `docker exec parkour2-django-<color> ...`.
 
@@ -49,7 +59,7 @@ Preparation (heads-up, certificate, Actions, changelog, `git tag yy.mm.dd && git
 ```bash
 cd ~/parkour2
 git fetch --tags
-git checkout yy.mm.dd          # or: git switch --detach yy.mm.dd
+git checkout yy.mm.dd          # git >= 2.23 also has: git switch --detach yy.mm.dd (not on parkour)
 make bg-deploy ARGS=yy.mm.dd
 ```
 
@@ -103,6 +113,10 @@ A release that contains `sample.0027_seed_history_baseline` writes, once, a **ba
 ### Where a data migration lives matters
 
 Django applies the leaf migrations of the apps in alphabetical order. `sample.0025` runs SQL that needs the `request_request_samples` table without declaring a dependency on the request app, so it only works while `request` is applied first. A new migration that is a leaf of an app sorting *before* `request` (`common`, `flowcell`, `index_generator`, `invoicing`, `library`...) and depends on `sample` reorders the plan, and a fresh `migrate` (a new host, the test database) fails with `relation "request_request_samples" does not exist`. That is why the baseline migration lives in `sample`. If you add a cross-app data migration, run a fresh-database `migrate` (the test suite does) before you tag. Declaring the missing dependency in `sample.0025` would remove the trap. It is the same class of bug as the old-tarball ordering problem described in [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating) (`library/0015` and `sample/0020` without the dependency on `request.0016`).
+
+### A migration carries its own SQL
+
+A data migration must never import SQL (or a function that builds it) from application code such as `common/sql.py` or `common/mviews.py`. That code follows the latest schema, and the migration runs against the schema of its own point in history: on a fresh database, in the test suite, and in every `db-migras` replay of the stop-everything flow. Copy the SQL as a string into the migration. `common/tests/test_migrations_frozen_sql.py` fails when a migration imports one of those modules (PR #448). `bg-deploy` itself never replays old migrations, but the hosts that still use [Updating](https://github.com/maxplanck-ie/parkour2/wiki/Updating) do.
 
 ### How `--breaking` works
 
