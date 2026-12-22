@@ -140,9 +140,9 @@ email reads "The request NNNN was approved".
 
 Some request types, for example GMO material, still need a signed paper form
 for compliance reasons. This is separate from request approval. Download the
-needed form (for example "Formblatt S1" or the RELACS submission form) from
+needed form (for example "GMO Table S1.6" or the RELACS submission form) from
 the **Submission forms** checklist. Sign it, then upload it back as a request
-attachment. "Formblatt S1" is an Excel file: fill it in and upload it as the
+attachment. "GMO Table S1.6" is an Excel file: fill it in and upload it as the
 filled-in Excel file (editable format), not as a scan or PDF. Uploading it
 does not approve the request.
 
